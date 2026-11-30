@@ -1,6 +1,6 @@
 ---
 title: Autoregressive Sampling for Lattice Field Theory
-date: 2026-11-17
+date: 2026-11-15
 links:
   - type: site
     url: https://github.com/OlehSavchuk/AutoregressiveModel
