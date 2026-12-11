@@ -1,24 +1,34 @@
 ---
-title: Curriculum Vitae
+title: Resume & Curriculum Vitae
 type: page
 ---
 
 <style>
-  .cv-actions { margin: 0 0 1.5rem 0; }
-  .cv-btn { display: inline-block; padding: .55rem 1.1rem; border-radius: 8px; background: #6A3FA0; color: #fff !important; text-decoration: none; font-weight: 600; }
-  .cv-btn:hover { background: #55318a; }
+  .cv-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0 0 1.5rem 0; }
+  .cv-btn { display: inline-block; padding: .55rem 1.1rem; border-radius: 8px; background: #0ea5e9; color: #fff !important; text-decoration: none; font-weight: 600; }
+  .cv-btn:hover { background: #0284c7; }
+  .cv-btn-secondary { background: #334155; }
+  .cv-btn-secondary:hover { background: #1e293b; }
   @media print { .cv-actions { display: none; } }
 </style>
 
 <div class="cv-actions">
-<a class="cv-btn" href="/uploads/Oleh_Savchuk_CV.pdf" download>Download PDF</a>
+<a class="cv-btn" href="/uploads/Oleh_Savchuk_Resume.pdf" download>Download 1-Page Quant / ML Resume (PDF)</a>
+<a class="cv-btn cv-btn-secondary" href="/uploads/Oleh_Savchuk_CV.pdf" download>Download Full Academic CV (PDF)</a>
 </div>
 
-**Oleh Savchuk** · savchukolegv@gmail.com · [olehsavchuk.github.io](https://olehsavchuk.github.io) · [LinkedIn](https://www.linkedin.com/in/oleh-savchuk-5640291b9/) · [GitHub](https://github.com/OlehSavchuk)
+**Oleh Savchuk, PhD** · savchukolegv@gmail.com · [olehsavchuk.github.io](https://olehsavchuk.github.io) · [LinkedIn](https://www.linkedin.com/in/oleh-savchuk-5640291b9/) · [GitHub](https://github.com/OlehSavchuk)
 
-## Research Interests
+## Selected Quantitative, ML & GPU Systems
 
-Heavy-Ion Collisions, QCD Equation of State, Relativistic Transport Models, Machine Learning Applications in Physics, Data Science, Bayesian Inference
+- **[RG-FFTFlow](https://github.com/OlehSavchuk/rg-fftflow)** (`PyTorch`, Quant Finance) — Exact isometric `RealFFT` normalizing flows ($\log|\det J| \equiv 0$) with Wilsonian IR–UV scale separation and Student-$t_\nu$ bases (`#1` Peak Volatility CRPS `0.286`, `0.94%` ECE), coupled with Ledoit–Wolf shrinkage & PC1 crash contagion across a 10-asset perpetual-futures universe (`+1.32` OOS Sharpe, `-8.51%` MaxDD vs. `-73.94%` Buy & Hold; `+127.97%` full-cycle net return, `4.44%` CPCV PBO).
+- **[spectralhydro](https://github.com/OlehSavchuk/spectralhydro)** (`JAX`, `cuFFT`, Autodiff) — 3+1D pseudo-spectral linearized Israel–Stewart hydrodynamics & discrete adjoints (`5.4 s` on one RTX 3060 — `~780×` faster than 3D FEM, `~1.6×10⁴×` faster than FD4, `~8.9×10⁵×` faster than Langevin MC; `2.23×10⁻¹⁵` stochastic conservation).
+- **[cuda-cluster-transport](https://github.com/OlehSavchuk/cuda-cluster-transport)** (`CUDA C++17`) — Batched shared-memory GPU QMD & Boltzmann transport achieving `179×–486×` speedups over single-core CPU.
+- **[FFTFlow](https://github.com/OlehSavchuk/FFTFlow)** & **[ML-for-Femtoscopy](https://github.com/OlehSavchuk/ML-for-Femtoscopy)** (`PyTorch`, `TensorFlow Probability`) — Spectral normalizing flows (*Phys. Rev. D* **107**, 056001) and differentiable inverse-problem density estimation.
+
+## Research & Technical Focus
+
+Quantitative Modeling & Time-Series Volatility · Probabilistic Machine Learning & Normalizing Flows · Bayesian Inference · GPU / High-Performance Computing (CUDA, JAX, C++17) · Heavy-Ion Collisions & Dense Nuclear Matter EoS
 
 ## Academic Appointments
 
@@ -51,13 +61,13 @@ Heavy-Ion Collisions, QCD Equation of State, Relativistic Transport Models, Mach
 
 ## Technical & Computer Skills
 
-- **Programming** C++, Python, Pybind11, Java, C, Fortran, OpenMP, MPI, CUDA
-- **Software/Tools** UrQMD, SMASH, Mathematica, ROOT, Keras, TensorFlow, PyTorch, LaTeX, Matlab, COMSOL Multiphysics
-- **Methodologies** Data Analysis & Visualization, Numerical Modeling, Bayesian Inference, Monte Carlo Simulations
+- **Languages & GPU/HPC:** Python, C++17, CUDA, Pybind11, OpenMP, MPI, Fortran, C, Java, Linux, Git, CI/CD
+- **ML & Quant Stack:** PyTorch, JAX (`jit`/`jvp`/`vjp`), TensorFlow Probability, Keras, Normalizing Flows, Bayesian Inference, Gaussian Processes, Time-Series Econometrics (`GARCH-t`, Ledoit–Wolf shrinkage, CPCV/PBO/DSR)
+- **Scientific & Numerical Tools:** Pseudo-Spectral PDEs (`cuFFT`), Discrete Adjoints, Monte Carlo, UrQMD, SMASH, ROOT, Mathematica, MATLAB, LaTeX
 
 ## Academic Metrics & Summary
 
-- **Metrics** Total Citations: 529, h-index: 11 (via INSPIRE-HEP; to be refreshed)
+- **Metrics:** 529+ citations, h-index 11 (INSPIRE-HEP / Google Scholar)
 - **Publications** 23 peer-reviewed articles on QCD properties, dynamics, and equation of state; 2 papers on general relativity; 1 paper on Machine Learning and Normalizing Flows. 3 preprints/manuscripts in preparation (listed separately below).
 - **Presentations** 25 talks and presentations at international conferences, workshops, and institutions.
 - **Teaching** Delivered introductory calculus courses, specialized seminars, and guest lectures covering the phenomenology of heavy-ion collisions, mathematical physics, and numerical modeling for students at Taras Shevchenko National University, Kyiv Academic University, and the Bogolyubov Institute.
@@ -138,5 +148,9 @@ Heavy-Ion Collisions, QCD Equation of State, Relativistic Transport Models, Mach
 - **2018** — **Finite Volume and Lifetime Effects on Secondary-Particle Spectra**, 18th Zimanyi School Winter Workshop on Heavy-Ion Physics, Budapest, Hungary
 
 ## Languages
+
+Ukrainian (Native) · English (Fluent)
+
+*Updated December 2026*
 
 

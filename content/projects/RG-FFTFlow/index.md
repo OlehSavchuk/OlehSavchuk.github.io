@@ -1,6 +1,6 @@
 ---
 title: "RG-FFTFlow: Spectral Normalizing Flows for Market Research"
-date: 2026-11-17
+date: 2026-11-24
 featured: true
 links:
   - type: site

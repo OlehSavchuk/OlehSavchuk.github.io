@@ -1,0 +1,137 @@
+\documentclass[9.5pt,letterpaper]{article}
+
+\usepackage[top=0.44in, bottom=0.44in, left=0.50in, right=0.50in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{tabularx}
+\usepackage{amsmath}
+
+\definecolor{accent}{RGB}{18, 52, 86}
+\definecolor{muted}{RGB}{75, 85, 99}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\newcommand{\ressec}[1]{%
+  \vspace{6.5pt}%
+  {\small\bfseries\color{accent}\MakeUppercase{#1}}\par
+  \vspace{1.5pt}%
+  {\color{accent}\hrule height 0.7pt}%
+  \vspace{3.5pt}%
+}
+
+\newenvironment{reslist}{%
+  \begin{list}{$\bullet$}{%
+    \setlength{\leftmargin}{1.05em}%
+    \setlength{\labelwidth}{0.65em}%
+    \setlength{\labelsep}{0.4em}%
+    \setlength{\itemsep}{1.5pt}%
+    \setlength{\topsep}{1.5pt}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\partopsep}{0pt}%
+  }%
+}{\end{list}}
+
+\newcommand{\projhead}[4]{%
+  \vspace{3pt}\noindent\textbf{#1} {\color{muted}\footnotesize | #2} \hfill {\footnotesize\href{#3}{\color{accent}\texttt{#4}}}\par
+}
+\newcommand{\exphead}[4]{%
+  \vspace{3pt}\noindent\textbf{#1} --- #2 \hfill {\footnotesize\color{muted}#3 $\cdot$ #4}\par
+}
+
+\begin{document}
+
+% Header
+\begin{center}
+  {\LARGE\bfseries\color{accent} OLEH SAVCHUK, PhD}\\[3pt]
+  {\footnotesize\color{muted}
+    East Lansing, MI $\;\cdot\;$
+    \href{mailto:savchukolegv@gmail.com}{savchukolegv@gmail.com} $\;\cdot\;$
+    \href{https://olehsavchuk.github.io}{olehsavchuk.github.io} $\;\cdot\;$
+    \href{https://github.com/OlehSavchuk}{github.com/OlehSavchuk} $\;\cdot\;$
+    \href{https://www.linkedin.com/in/oleh-savchuk-5640291b9/}{LinkedIn}
+  }
+\end{center}
+\vspace{-2pt}
+
+% Profile
+\ressec{Profile}
+{\small
+Quantitative Researcher and Computational Physicist (PhD) building exact-likelihood probabilistic machine learning models, differentiable numerical solvers, and high-throughput GPU/C++ systems for noisy, high-variance data. Proven track record across spectral normalizing flows for intraday financial distributions and systematic portfolio risk (\texttt{PyTorch}), GPU-accelerated adjoint PDE solvers (\texttt{JAX}/\texttt{cuFFT}), shared-memory \texttt{CUDA C++17} simulations (179$\times$--486$\times$ CPU speedups), and 26+ peer-reviewed publications (529+ citations).
+}
+
+% Skills
+\ressec{Technical Stack}
+{\small
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+  \textbf{Languages \& HPC:} & Python, C++17, CUDA (shared memory, warp reductions, SoA), Pybind11, OpenMP, MPI, Fortran, Linux, Git, CI \\[1.5pt]
+  \textbf{ML \& Quant:} & PyTorch, JAX (\texttt{jit}/\texttt{jvp}/\texttt{vjp}), TensorFlow Probability, Normalizing Flows, Bayesian Inference, Gaussian Processes, Time-Series Econometrics (\texttt{GARCH-t}, Ledoit--Wolf shrinkage, CPCV/PBO/DSR audits) \\[1.5pt]
+  \textbf{Numerical Methods:} & Pseudo-Spectral PDEs (\texttt{cuFFT}), Discrete Adjoints, Stochastic Differential Equations, Monte Carlo
+\end{tabularx}
+}
+
+% Flagship Systems
+\ressec{Selected Quantitative, ML \& GPU Systems}
+{\small
+\projhead{RG-FFTFlow: Spectral Normalizing Flows for Markets}{PyTorch $\cdot$ Quant Finance}{https://github.com/OlehSavchuk/rg-fftflow}{github.com/OlehSavchuk/rg-fftflow}
+\begin{reslist}
+  \item Formulated an exact isometric \texttt{RealFFT} normalizing flow ($\log|\det J| \equiv 0$, verified against \texttt{float64} autograd to $<10^{-12}$) with Wilsonian IR--UV scale separation and Student-$t_\nu$ latent bases; achieved \#1 Peak Volatility Spike CRPS ($0.286$, $-16.4\%$ vs.\ ICLR 2021 Fourier Flows) and $0.94\%$ calibration ECE (13$\times$ lower than dense flows) on 30,192 5-min \texttt{BTC-USD} bars with $33\%$ fewer parameters.
+  \item Built an embargoed 10-asset perpetual-futures portfolio backtest and live execution engine (15,273 2h bars, 2023--2026, net of 3\,bps/leg fees) combining pooled \texttt{TF-RG-FFTFlow} forward volatilities with analytical Ledoit--Wolf shrinkage and PC1 crash contagion: improved OOS multivariate NLL by $+6.25$\,nats, cut 99\% VaR breaches ($10.41\% \to 2.31\%$), and delivered $+1.32$ OOS Sharpe ($-8.51\%$ MaxDD vs.\ $-73.94\%$ Buy \& Hold; $+127.97\%$ full-cycle net return, $4.44\%$ CPCV PBO).
+\end{reslist}
+
+\projhead{spectralhydro: 3+1D Spectral Linearized Hydrodynamics}{JAX $\cdot$ cuFFT $\cdot$ Adjoints}{https://github.com/OlehSavchuk/spectralhydro}{github.com/OlehSavchuk/spectralhydro}
+\begin{reslist}
+  \item Built a 3+1D pseudo-spectral relativistic viscous PDE solver (\texttt{ETD2RK}) with forward (\texttt{jax.jvp}) and backward discrete adjoints (\texttt{jax.vjp}), computing 15-bin fluctuation covariance matrices to $<0.5\%$ accuracy in \textbf{5.4\,s} on a single RTX 3060 --- $\sim 780\times$ faster than 3D FEM adjoints, $\sim 1.6\times 10^4\times$ faster than dense FD4, and $\sim 8.9\times 10^5\times$ faster than 3D Langevin Monte Carlo ($\sim 55$\,days).
+  \item Enforced relativistic stochastic noise conservation to $2.23\times 10^{-15}$ (\texttt{float64} machine precision) and reproduced STAR 200\,GeV and ALICE 2.76\,TeV fluctuation data across all centralities in 91.6\,s total.
+\end{reslist}
+
+\projhead{CUDA Ensemble QMD \& Cluster Transport}{CUDA C++17 $\cdot$ GPU HPC}{https://github.com/OlehSavchuk/cuda-cluster-transport}{github.com/OlehSavchuk/cuda-cluster-transport}
+\begin{reslist}
+  \item Engineered batched shared-memory \texttt{CUDA C++17} simulation kernels (one event per SM thread block) coupled to a 4D Cornelius hypersurface integrator, achieving 179$\times$--398$\times$ end-to-end speedups over single-core CPU (500,000-event parameter scan reduced from $\sim 33$ CPU-core days to $\sim 2.5$\,hours; up to 486$\times$ on 39.4M-particle Vlasov--BUU).
+\end{reslist}
+
+\projhead{FFT-Flow \& Differentiable Inverse-Problem Density Estimation}{PyTorch $\cdot$ TF Probability}{https://github.com/OlehSavchuk/FFTFlow}{github.com/OlehSavchuk/FFTFlow}
+\begin{reslist}
+  \item Co-authored Fourier-domain normalizing flows for lattice field theory (\textit{Phys.\ Rev.\ D} \textbf{107}, 056001) and built differentiable normalizing-flow inverse solvers (\texttt{ML-for-Femtoscopy}) recovering 3D latent emission distributions from noisy correlation data.
+\end{reslist}
+}
+
+% Experience
+\ressec{Research Experience}
+{\small
+\exphead{Adjunct / Postdoctoral Research Associate}{FRIB, Michigan State University}{East Lansing, MI}{2022 -- Present}
+\begin{reslist}
+  \item Built GPU-accelerated stochastic PDE/transport solvers (\texttt{CUDA C++17}, \texttt{JAX}), smooth-function Bayesian emulators, and statistical inference pipelines extracting equation-of-state parameters from noisy multi-experiment datasets (STAR, ALICE, HADES).
+  \item Authored \texttt{Hybrid Coarse-Graining Freeze-Out} (\texttt{C++}/\texttt{Python}) and 10+ first-author papers; awarded APS IRTAP Fellowship (2024) for collaborative research at Lawrence Berkeley National Laboratory (LBNL).
+\end{reslist}
+
+\exphead{Visiting Researcher}{CERN (Geneva) \& GSI Helmholtz Centre (Darmstadt)}{Switzerland / Germany}{2022 -- 2023}
+\begin{reslist}
+  \item Quantified experimental sensitivity to dark matter candidates at CERN (Summer 2023) and developed \texttt{C++/OpenMP} spectral integrators for multi-observable heavy-ion data analysis at GSI (2022).
+\end{reslist}
+
+\exphead{Research Scholar}{Frankfurt Institute for Advanced Studies (FIAS)}{Frankfurt, Germany}{2020 -- 2021}
+\begin{reslist}
+  \item Developed Fourier normalizing-flow and MADE autoregressive neural samplers in TensorFlow Probability to accelerate Monte Carlo sampling and detect phase transitions in statistical mechanics, resulting in \textit{Phys.\ Rev.\ D} \textbf{107}, 056001 (2023).
+\end{reslist}
+}
+
+% Education
+\ressec{Education}
+{\small
+\noindent\textbf{Ph.D. in Theoretical Physics}, Bogolyubov Institute for Theoretical Physics, Kyiv, Ukraine \hfill {\color{muted}2021 -- 2024}\\[1.5pt]
+\noindent\textbf{M.S. \& B.S. in Theoretical Physics}, Taras Shevchenko National University of Kyiv, Ukraine \hfill {\color{muted}2014 -- 2020}
+}
+
+% Publications & Honors
+\ressec{Publications \& Recognition}
+{\small
+\noindent\textbf{26+ peer-reviewed articles} (\textit{Phys.\ Rev.\ C/D}, \textit{Phys.\ Lett.\ B}, \textit{Prog.\ Part.\ Nucl.\ Phys.}, \textit{J.\ Phys.\ G}) $\cdot$ \textbf{529+ citations} ($h$-index 11) $\cdot$ \textbf{25+ invited/contributed international talks} (APS DNP, Quark Matter, CIPANP, WPCF) $\cdot$ \textbf{APS IRTAP Award (2024)} $\cdot$ Full bibliography at \href{https://olehsavchuk.github.io/cv/}{olehsavchuk.github.io/cv/}.
+}
+
+\end{document}

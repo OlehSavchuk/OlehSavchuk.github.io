@@ -2,7 +2,7 @@
 # Leave the homepage title empty to use the site title
 title: ''
 summary: ''
-date: 2026-05-18
+date: 2026-12-11
 type: landing
 
 sections:
@@ -13,8 +13,8 @@ sections:
       text: ''
       # Show a call-to-action button under your biography? (optional)
       button:
-        text: Download CV
-        url: uploads/Oleh_Savchuk_CV.pdf
+        text: Download Resume (1-Page PDF)
+        url: uploads/Oleh_Savchuk_Resume.pdf
       headings:
         about: ''
         education: ''
@@ -36,48 +36,19 @@ sections:
 
   - block: markdown
     content:
-      title: '📚 My Research'
+      title: '⚡ Quantitative Research, ML & GPU Systems'
       subtitle: ''
       text: |-
-        I am a theoretical physicist who turns complex, stochastic phenomena into rigorous mathematical models and scalable computational workflows. I design probabilistic models and implement them as optimized, parallelized software.
+        I turn stochastic, high-variance phenomena into exact mathematical models and fast, production-grade software — combining **probabilistic deep learning** (`PyTorch`, `JAX`, normalizing flows, Bayesian inference), **time-series & portfolio risk modeling** (volatility forecasting, Ledoit–Wolf shrinkage, CPCV/DSR validation), and **GPU-accelerated numerical systems** (`CUDA C++17`, `cuFFT`, discrete adjoints).
 
-        Using Bayesian inference and machine learning, I extract signal from noisy, high-variance data. My toolkit is high-performance C++ and Python, with a focus on robust numerical methods, algorithmic optimization, and predictive data analysis.
-
-        If you would like to collaborate, please [get in touch](mailto:savchukolegv@gmail.com).
-    design:
-      columns: '1'
-
-  - block: markdown
-    id: skills
-    content:
-      title: '🛠️ Skills'
-      subtitle: ''
-      text: |-
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;">
-        <div style="border:1px solid rgba(128,128,128,.35);border-radius:12px;padding:1.1rem 1.25rem;">
-        <h3 style="margin:0 0 .6rem;font-size:1.05rem;">Programming &amp; HPC</h3>
-        <p style="margin:0;line-height:1.9;">C++ · Python · Pybind11 · CUDA · OpenMP · MPI · Fortran · Java · C</p>
-        </div>
-        <div style="border:1px solid rgba(128,128,128,.35);border-radius:12px;padding:1.1rem 1.25rem;">
-        <h3 style="margin:0 0 .6rem;font-size:1.05rem;">Statistics &amp; Machine Learning</h3>
-        <p style="margin:0;line-height:1.9;">Bayesian inference · Emulators · Normalizing flows · TensorFlow · Keras · JAX</p>
-        </div>
-        <div style="border:1px solid rgba(128,128,128,.35);border-radius:12px;padding:1.1rem 1.25rem;">
-        <h3 style="margin:0 0 .6rem;font-size:1.05rem;">Physics &amp; Simulation</h3>
-        <p style="margin:0;line-height:1.9;">Transport models (UrQMD, SMASH) · Monte Carlo · Numerical methods</p>
-        </div>
-        <div style="border:1px solid rgba(128,128,128,.35);border-radius:12px;padding:1.1rem 1.25rem;">
-        <h3 style="margin:0 0 .6rem;font-size:1.05rem;">Analysis &amp; Tools</h3>
-        <p style="margin:0;line-height:1.9;">ROOT · Mathematica · MATLAB · Maple · LaTeX · Data visualization</p>
-        </div>
-        </div>
+        Previously a PhD theoretical physicist with **26+ peer-reviewed publications** and **529+ citations** across FRIB/MSU, CERN, GSI, and FIAS. Open to **Quantitative Researcher**, **Quantitative Developer**, and **ML / Research Scientist** roles — [get in touch](mailto:savchukolegv@gmail.com) or view my [full CV](/cv/).
     design:
       columns: '1'
 
   - block: collection
     id: projects
     content:
-      title: Projects
+      title: Featured Systems & Projects
       count: 12
       filters:
         folders:
@@ -87,6 +58,33 @@ sections:
       view: article-grid
       columns: 2
       show_date: false
+
+  - block: markdown
+    id: skills
+    content:
+      title: '🛠️ Technical Stack'
+      subtitle: ''
+      text: |-
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;">
+        <div style="border:1px solid rgba(128,128,128,.35);border-radius:12px;padding:1.1rem 1.25rem;">
+        <h3 style="margin:0 0 .6rem;font-size:1.05rem;">Languages &amp; GPU / HPC</h3>
+        <p style="margin:0;line-height:1.9;">Python · C++17 · CUDA (shared memory, warp reductions) · Pybind11 · OpenMP · MPI · Fortran · C</p>
+        </div>
+        <div style="border:1px solid rgba(128,128,128,.35);border-radius:12px;padding:1.1rem 1.25rem;">
+        <h3 style="margin:0 0 .6rem;font-size:1.05rem;">Probabilistic ML &amp; AI</h3>
+        <p style="margin:0;line-height:1.9;">PyTorch · JAX (jit/jvp/vjp) · TensorFlow Probability · Normalizing Flows · Bayesian Inference · Gaussian Processes</p>
+        </div>
+        <div style="border:1px solid rgba(128,128,128,.35);border-radius:12px;padding:1.1rem 1.25rem;">
+        <h3 style="margin:0 0 .6rem;font-size:1.05rem;">Quantitative &amp; Statistical Modeling</h3>
+        <p style="margin:0;line-height:1.9;">Time-Series &amp; Volatility Modeling · GARCH-t · Ledoit–Wolf Shrinkage · CPCV / PBO / DSR Audits · Walk-Forward Execution</p>
+        </div>
+        <div style="border:1px solid rgba(128,128,128,.35);border-radius:12px;padding:1.1rem 1.25rem;">
+        <h3 style="margin:0 0 .6rem;font-size:1.05rem;">Numerical Methods &amp; Tooling</h3>
+        <p style="margin:0;line-height:1.9;">Pseudo-Spectral PDEs (cuFFT) · Discrete Adjoints · SDEs &amp; Monte Carlo · Linux · Git · CI/CD · LaTeX</p>
+        </div>
+        </div>
+    design:
+      columns: '1'
 
   - block: collection
     id: papers
@@ -104,6 +102,7 @@ sections:
     content:
       title: Recent Publications
       text: ''
+      count: 6
       filters:
         folders:
           - publications
@@ -120,34 +119,4 @@ sections:
           - events
     design:
       view: card
-
-  - block: collection
-    id: news
-    content:
-      title: Recent News
-      subtitle: ''
-      text: ''
-      # Page type to display. E.g. post, talk, publication...
-      page_type: blog
-      # Choose how many pages you would like to display (0 = all pages)
-      count: 10
-      # Filter on criteria
-      filters:
-        author: ''
-        category: ''
-        tag: ''
-        exclude_featured: false
-        exclude_future: false
-        exclude_past: false
-        publication_type: ''
-      # Choose how many pages you would like to offset by
-      offset: 0
-      # Page order: descending (desc) or ascending (asc) date.
-      order: desc
-    design:
-      # Choose a layout view
-      view: card
-      # Reduce spacing
-      spacing:
-        padding: [0, 0, 0, 0]
 ---

@@ -2,7 +2,7 @@ schema: hugoblox/author/v1
 slug: me
 is_owner: true
 name:
-  display: Dr. Oleh Savchuk
+  display: Oleh Savchuk
   given: Oleh
   family: Savchuk
   alternate: ''
@@ -11,12 +11,12 @@ name:
 postnominals:
   - PhD
 status:
-  icon: "☕️"
-role: Postdoctoral Scholar
+  icon: "⚡"
+role: Quantitative Researcher · ML & GPU Systems
 bio: |
-  I am a postdoctoral researcher at IRL NPA/Facility for Rare Isotope Beams. My research focuses on the dynamics of dense nuclear matter created in heavy-ion collisions and neutron star mergers. I use statistical inference on data from colliders and gravitational waves to constrain the properties of strongly interacting matter.
+  I build probabilistic machine learning models, differentiable numerical solvers, and high-throughput GPU/C++ systems for noisy, high-variance data. My work spans exact-likelihood spectral normalizing flows for intraday financial distributions and systematic portfolio risk (PyTorch), GPU-accelerated discrete adjoint PDE solvers (JAX/cuFFT), and shared-memory CUDA C++17 simulations (179×–486× CPU speedups), grounded in a PhD in theoretical physics with 26+ peer-reviewed publications.
 affiliations:
-  - name: IRL NPA/FRIB
+  - name: FRIB / Michigan State University
     url: https://frib.msu.edu
 
 links:
@@ -37,95 +37,97 @@ links:
     label: arXiv
 
 interests:
-  - Theoretical Physics
-  - Statistics and Probability Theory
-  - Machine Learning and Artificial Intelligence
-  - Robotics
+  - Quantitative Research & Time-Series Modeling
+  - Probabilistic ML & Normalizing Flows
+  - Bayesian Inference & Inverse Problems
+  - GPU & High-Performance Computing (CUDA, JAX, C++)
 
 education:
-  - degree: PhD Physics and Astronomy
+  - degree: PhD Theoretical Physics
     institution: Bogolyubov Institute for Theoretical Physics
     start: 2021-11-01
     end: 2024-09-06
     summary: |
-      Thesis on fluctuations and correlations in strongly interacting matter
+      Thesis on statistical fluctuations, correlations, and equation-of-state inference in strongly interacting matter.
     button:
       text: Download dissertation
       url: /thesis.pdf
       icon: hero/arrow-down-tray
   - degree: MS Theoretical Physics
-    institution: Taras Shevchenko National University in Kyiv
+    institution: Taras Shevchenko National University of Kyiv
     start: 2018-09-01
     end: 2020-05-31
   - degree: BS Theoretical Physics
-    institution: Taras Shevchenko National University in Kyiv
+    institution: Taras Shevchenko National University of Kyiv
     start: 2014-09-01
     end: 2018-05-31
 
 experience:
-  - role: Postdoctoral Researcher
-    org: IRL-NPA/Facility for Rare Isotope Beams
+  - role: Adjunct Research Associate (Computational Physics & ML)
+    org: IRL-NPA / Facility for Rare Isotope Beams (MSU)
     start: 2025-11-01
     summary: |
-      Equation of state of strongly interacting matter and statistical formation of light nuclei
+      Built GPU-accelerated CUDA C++17 transport kernels (179×–486× CPU speedup) and JAX/cuFFT 3+1D differentiable adjoint PDE solvers (780×–8.9×10⁵× faster than FEM/MC), alongside PyTorch spectral normalizing flows for intraday financial volatility and systematic portfolio risk.
     button:
-      text: View portfolio
-      url: /
+      text: Download Resume
+      url: /uploads/Oleh_Savchuk_Resume.pdf
       icon: hero/arrow-down-tray
-  - role: Postdoctoral Researcher
-    org: Facility for Rare Isotope Beams
+  - role: Postdoctoral Research Associate
+    org: Facility for Rare Isotope Beams (MSU)
     start: 2024-11-01
     end: 2025-11-01
     summary: |
-      Femtoscopic analysis of vorticity generated in ultra-relativistic collision
-    button:
-      text: View portfolio
-      url: /
-      icon: hero/arrow-down-tray
+      Developed smooth-function Bayesian emulators, normalizing-flow inverse solvers (PyTorch / TensorFlow Probability), and high-throughput C++/Python analysis pipelines extracting physical parameters from noisy multi-experiment datasets (STAR, ALICE, HADES).
   - role: Visiting Scholar
-    org: Facility for Rare Isotope Beams
+    org: Facility for Rare Isotope Beams (MSU) · CERN · GSI
     start: 2022-11-01
     end: 2024-11-01
     summary: |
-      Studied statistical properties of strongly interacting matter and performed femtoscopic analysis of fluctuations and correlations with the aim to constrain vorticity at low collision energies.
+      Engineered C++/OpenMP spectral and linearized hydrodynamics solvers (10× Crank–Nicolson speedup) and statistical fluctuation pipelines across FRIB, CERN (Summer 2023), and GSI (2022); awarded APS IRTAP Fellowship (2024) for collaboration at LBNL.
+  - role: Research Scholar (ML for Statistical Physics)
+    org: Frankfurt Institute for Advanced Studies (FIAS)
+    start: 2020-10-01
+    end: 2021-10-01
+    summary: |
+      Designed Fourier normalizing-flow and MADE autoregressive neural samplers to accelerate Monte Carlo field-theory sampling, co-authoring Phys. Rev. D 107, 056001 (2023).
 
 skills:
-  - name: Science 
+  - name: Quant & Probabilistic ML
     items:
-      - label: Probability and Statistics
+      - label: PyTorch & Normalizing Flows
         level: 5
-      - label: Physics
+      - label: JAX & Differentiable Solvers
         level: 5
-      - label: Simulations
+      - label: Bayesian Inference & Time Series
         level: 5
-  - name: Technical Skills
+  - name: Systems & GPU Computing
     items:
-      - label: Python
+      - label: Python & Numerical Stack
         level: 5
-      - label: Machine Learning
+      - label: C++17 & CUDA
         level: 5
-      - label: Cloud Computing
+      - label: OpenMP / MPI / Pybind11
         level: 5
-  - name: Research & Communication
+  - name: Research & Quantitative Modeling
     items:
-      - label: Academic Writing
+      - label: Stochastic PDEs & Monte Carlo
         level: 5
-      - label: Conference Presentations
+      - label: Covariance Shrinkage & CPCV/DSR
         level: 5
-      - label: Grant Proposals
+      - label: Scientific & Technical Writing
         level: 5
 
 languages:
   - name: English
-    level: 4
+    level: 5
     label: Fluent
   - name: Ukrainian
-    level: 4
+    level: 5
     label: Native
 
 awards:
-  - title: IRTAP-Ukraine
+  - title: IRTAP-Ukraine Fellowship
     awarder: American Physical Society
     date: "2023-12-01"
-    summary: Awarded to facilitate travel and collaboration with Lawrence Berkeley National Laboratory
+    summary: Awarded to support collaborative research at Lawrence Berkeley National Laboratory (LBNL).
     icon: hero/trophy

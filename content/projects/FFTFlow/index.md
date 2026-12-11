@@ -1,6 +1,6 @@
 ---
 title: FFT Normalizing Flow
-date: 2026-11-19
+date: 2026-11-22
 featured: true
 links:
   - type: site

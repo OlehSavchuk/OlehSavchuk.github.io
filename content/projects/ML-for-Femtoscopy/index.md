@@ -1,6 +1,6 @@
 ---
 title: ML for Femtoscopy
-date: 2026-11-15
+date: 2026-11-19
 featured: true
 links:
   - type: site

@@ -1,6 +1,6 @@
 ---
 title: 3+1D Spectral Linearized Relativistic Hydrodynamics
-date: 2026-11-18
+date: 2026-11-23
 featured: true
 links:
   - type: site
