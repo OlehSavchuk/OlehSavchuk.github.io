@@ -1,6 +1,6 @@
 ---
 title: Autoregressive Sampling for Lattice Field Theory
-date: 2026-11-15
+date: 2026-11-13
 featured: true
 links:
   - type: site

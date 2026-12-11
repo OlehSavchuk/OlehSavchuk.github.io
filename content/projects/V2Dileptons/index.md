@@ -1,6 +1,6 @@
 ---
 title: Dilepton Elliptic Flow from Hydrodynamics
-date: 2026-11-14
+date: 2026-11-12
 links:
   - type: site
     url: https://github.com/OlehSavchuk/v2dileptons
