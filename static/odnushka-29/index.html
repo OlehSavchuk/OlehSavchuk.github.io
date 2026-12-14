@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>ODNUSHKA // 29m² — Late-Night Skuf Survival Horror</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+
+  <!-- ==================== IN-GAME HUD ==================== -->
+  <div id="hud">
+    <div class="hud-top-left">
+      <div class="clock-box">
+        <span id="clock-time">23:14</span>
+        <span id="clock-act">ACT I // LATE SHIFT</span>
+      </div>
+      <div id="objective-box">Walk to the kitchen Minsk-15 fridge and drink a cold beer before you dry out.</div>
+    </div>
+
+    <div class="hud-top-right">
+      <strong>[WASD]</strong> Move &nbsp;•&nbsp; <strong>[E]</strong> Interact<br />
+      <strong>[P]</strong> Pause &nbsp;•&nbsp; <strong>[M]</strong> Mute Audio
+    </div>
+
+    <div id="reticle"></div>
+    <div id="interact-prompt">[E] OPEN MINSK-15 FRIDGE</div>
+    <div id="whisper-box"></div>
+
+    <div class="beer-hud">
+      <div class="beer-head">
+        <span>BLOOD-BEER LEVEL</span>
+        <span id="beer-status">78%</span>
+      </div>
+      <div class="beer-track"><div id="beer-fill"></div></div>
+      <div class="beer-sub">
+        <span id="fridge-count">MINSK STOCK: 5 BEERS</span>
+        <span id="power-status">POWER: ON</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== INTERACTIVE CRT TV DIALOGUE ==================== -->
+  <div id="tv-dialogue">
+    <div class="tv-speaker" id="tv-speaker">RUBIN CRT // CHANNEL 04</div>
+    <div id="tv-line">...</div>
+    <div id="tv-choices"></div>
+  </div>
+
+  <!-- ==================== TITLE OVERLAY ==================== -->
+  <div class="overlay" id="title-overlay">
+    <div class="overlay-panel">
+      <div class="eyebrow">29 SQUARE METERS • FLOOR 4 • APT 29</div>
+      <h1 class="title-main">ODNUSHKA <span>// 29</span></h1>
+      <p class="desc">
+        It is 23:14 on a Tuesday. Your tank just blew up on Prokhorovka, the Minsk-15 refrigerator is humming in the kitchen,
+        and your blood-beer level is dropping fast.<br /><br />
+        Walk to the fridge. Drink cold lager so you don't die. Then talk to the glowing CRT television.<br />
+        <strong>Whatever knocks at 01:47 — do not let the apartment stay dark.</strong>
+      </p>
+
+      <div class="controls-list">
+        <div><span>Walk Apartment</span><strong>W A S D</strong></div>
+        <div><span>Look Around</span><strong>MOUSE</strong></div>
+        <div><span>Fridge / Beer / TV / Switch</span><strong>E</strong></div>
+        <div><span>Dialogue Replies</span><strong>1 2 3 / CLICK</strong></div>
+      </div>
+
+      <button class="btn-main" id="btn-start">STAND UP FROM THE SOFA</button>
+    </div>
+  </div>
+
+  <!-- ==================== PAUSE OVERLAY ==================== -->
+  <div class="overlay hidden" id="pause-overlay">
+    <div class="overlay-panel">
+      <div class="eyebrow">PAUSE // APT 29</div>
+      <h2 class="title-main" style="font-size: 30px; margin-bottom: 18px;">PAUSED</h2>
+      <p class="desc" style="margin-bottom: 22px;">
+        The Minsk-15 compressor waits patiently in the dark kitchen.
+      </p>
+      <button class="btn-main" id="btn-resume">RESUME NIGHT</button>
+      <button class="btn-sec" id="btn-restart-pause">RESTART FROM 23:14</button>
+    </div>
+  </div>
+
+  <!-- ==================== ENDING / DEATH OVERLAY ==================== -->
+  <div class="overlay hidden" id="ending-overlay">
+    <div class="overlay-panel">
+      <div id="ending-badge">ENDING</div>
+      <h2 class="title-main" id="ending-title" style="font-size: 30px;">TERMINAL SOBRIETY</h2>
+      <p class="desc" id="ending-text">...</p>
+      <div style="margin-bottom: 22px; font-size: 11px; letter-spacing: 0.2em; color: var(--amber);" id="ending-stats">
+        BEERS CONSUMED: 0
+      </div>
+      <button class="btn-main" id="btn-replay">WAKE UP AT 23:14 AGAIN</button>
+    </div>
+  </div>
+
+  <script src="lib/three.min.js"></script>
+  <script src="js/textures.js"></script>
+  <script src="js/postfx.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/apartment.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
