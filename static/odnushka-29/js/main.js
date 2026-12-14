@@ -88,7 +88,7 @@
         antialias: true,
         powerPreference: 'high-performance',
       });
-      this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+      this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
       this.renderer.setSize(window.innerWidth, window.innerHeight);
       this.renderer.shadowMap.enabled = true;
       this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -96,6 +96,8 @@
 
       const maxAniso = Math.min(8, this.renderer.capabilities.getMaxAnisotropy());
       this.scene = new THREE.Scene();
+      this.envMap = window.ODNUSHKA_TEXTURES.createDarkApartmentEnvMap(this.renderer);
+      this.scene.environment = this.envMap;
       this.camera = new THREE.PerspectiveCamera(72, window.innerWidth / window.innerHeight, 0.06, 45);
 
       this.audio = new window.ODNUSHKA_AUDIO.ApartmentAudio();
@@ -151,6 +153,7 @@
 
     _buildBeerViewmodel() {
       this.vmScene = new THREE.Scene();
+      this.vmScene.environment = this.envMap;
       this.vmCamera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.05, 5);
       this.vmScene.add(new THREE.HemisphereLight(0x9ab8d8, 0x20160c, 1.1));
       const dl = new THREE.DirectionalLight(0xffe0a8, 1.2);

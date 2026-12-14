@@ -1,4 +1,4 @@
-// ODNUSHKA // 29m² — Gritty VHS / CRT Psychological Horror Post-Processing Pipeline
+// ODNUSHKA // 29m² — Multi-Pass Cinematic HDR Bloom + Atmospheric Horror Post-Processing
 
 (function () {
   'use strict';
@@ -11,13 +11,44 @@
     }
   `;
 
-  const FRAG = `
+  const BRIGHT_FRAG = `
+    uniform sampler2D tDiffuse;
+    uniform float uThreshold;
+    varying vec2 vUv;
+
+    void main() {
+      vec3 c = texture2D(tDiffuse, vUv).rgb;
+      float br = max(c.r, max(c.g, c.b));
+      float contrib = smoothstep(uThreshold, uThreshold + 0.55, br);
+      gl_FragColor = vec4(c * contrib, 1.0);
+    }
+  `;
+
+  const BLUR_FRAG = `
+    uniform sampler2D tDiffuse;
+    uniform vec2 uDirection;
+    uniform vec2 uTexelSize;
+    varying vec2 vUv;
+
+    void main() {
+      vec2 stepUv = uDirection * uTexelSize;
+      vec3 sum = texture2D(tDiffuse, vUv).rgb * 0.2270270270;
+      sum += texture2D(tDiffuse, vUv + stepUv * 1.3846153846).rgb * 0.3162162162;
+      sum += texture2D(tDiffuse, vUv - stepUv * 1.3846153846).rgb * 0.3162162162;
+      sum += texture2D(tDiffuse, vUv + stepUv * 3.2307692308).rgb * 0.0702702703;
+      sum += texture2D(tDiffuse, vUv - stepUv * 3.2307692308).rgb * 0.0702702703;
+      gl_FragColor = vec4(sum, 1.0);
+    }
+  `;
+
+  const COMPOSITE_FRAG = `
     uniform sampler2D tScene;
+    uniform sampler2D tBloom;
     uniform float uTime;
-    uniform float uPanic;       // 0..1 when beer/sobriety drops dangerously low
-    uniform float uGlitch;      // 0..1 horror static tear burst
-    uniform float uHorrorTint;  // 0..1 progressive dread desaturation/chill
-    uniform float uBlackout;    // 0..1 sudden blackout flash
+    uniform float uPanic;
+    uniform float uGlitch;
+    uniform float uHorrorTint;
+    uniform float uBlackout;
     varying vec2 vUv;
 
     float hash12(vec2 p) {
@@ -36,63 +67,64 @@
     void main() {
       vec2 uv = vUv;
 
-      // Horizontal VHS tracking tear during horror glitches
+      // VHS tear during horror stings
       if (uGlitch > 0.01) {
-        float row = floor(uv.y * 42.0);
+        float row = floor(uv.y * 44.0);
         float rnd = hash12(vec2(row, floor(uTime * 28.0)));
         if (rnd > 0.72 - uGlitch * 0.45) {
-          uv.x += (rnd - 0.5) * 0.09 * uGlitch;
+          uv.x += (rnd - 0.5) * 0.085 * uGlitch;
         }
       }
 
-      // Slight woozy sobriety wobble when desperately needing beer
+      // Woozy sobriety distortion when beer drops low
       if (uPanic > 0.15) {
-        uv.x += sin(uv.y * 14.0 + uTime * 9.0) * 0.0045 * uPanic;
-        uv.y += cos(uv.x * 11.0 + uTime * 7.5) * 0.003 * uPanic;
+        uv.x += sin(uv.y * 12.0 + uTime * 8.5) * 0.004 * uPanic;
+        uv.y += cos(uv.x * 10.0 + uTime * 7.0) * 0.0028 * uPanic;
       }
 
       vec2 centered = uv - 0.5;
       float dist = length(centered);
 
-      // Chromatic aberration (subtle normally, sharp during panic or horror glitch)
-      float ca = (0.0014 + uGlitch * 0.018 + uPanic * 0.008) * dist;
+      float ca = (0.001 + uGlitch * 0.016 + uPanic * 0.007) * dist;
       vec3 col;
       col.r = texture2D(tScene, uv + centered * ca).r;
       col.g = texture2D(tScene, uv).g;
       col.b = texture2D(tScene, uv - centered * ca).b;
 
-      // ACES tone mapping
-      col = acesFilm(col * 1.15);
+      // Subtle atmospheric HDR bloom halo on CRT glass, tungsten bulb, fridge & stalking eyes
+      vec3 bloom = texture2D(tBloom, uv).rgb;
+      col += bloom * 0.52;
 
-      // Subtle sickly cold horror color grade as acts deepen
+      col = acesFilm(col * 1.18);
+
+      // Subtle cinematic horror cold shift as acts deepen
       float luma = dot(col, vec3(0.299, 0.587, 0.114));
-      vec3 coldGrade = vec3(luma * 0.88, luma * 0.94, luma * 1.04);
-      col = mix(col, coldGrade, uHorrorTint * 0.48);
+      vec3 coldGrade = vec3(luma * 0.88, luma * 0.95, luma * 1.06);
+      col = mix(col, coldGrade, uHorrorTint * 0.42);
 
-      // Claustrophobic dark apartment vignette
-      float vig = smoothstep(0.95, 0.22 - uPanic * 0.1, dist);
-      col *= mix(0.28, 1.0, vig);
+      // Soft photographic dark vignette
+      float vig = smoothstep(0.98, 0.25 - uPanic * 0.08, dist);
+      col *= mix(0.36, 1.0, vig);
 
-      // Throbbing red sobriety-panic edge pulse
+      // Red sobriety panic pulse along edges
       if (uPanic > 0.05) {
         float pulse = 0.65 + 0.35 * sin(uTime * (6.0 + uPanic * 8.0));
-        float edge = smoothstep(0.26, 0.74, dist);
-        col = mix(col, vec3(0.55, 0.04, 0.05), edge * uPanic * 0.65 * pulse);
+        float edge = smoothstep(0.28, 0.76, dist);
+        col = mix(col, vec3(0.52, 0.04, 0.05), edge * uPanic * 0.62 * pulse);
       }
 
-      // Analog VHS static burst during horror stings
+      // Brief static burst during horror stings
       if (uGlitch > 0.01) {
-        float stat = hash12(uv * 520.0 + uTime * 19.3);
-        col = mix(col, vec3(stat), uGlitch * 0.34);
+        float stat = hash12(uv * 540.0 + uTime * 19.3);
+        col = mix(col, vec3(stat), uGlitch * 0.32);
       }
 
       col *= (1.0 - uBlackout);
 
-      // Convert linear -> sRGB first, then apply delicate post-gamma VHS grain & scanlines
+      // Linear -> sRGB first, then delicate clean photographic film grain
       vec3 srgb = pow(clamp(col, 0.0, 1.0), vec3(1.0 / 2.2));
-      float scan = sin(vUv.y * 540.0) * 0.014;
-      float grain = (hash12(vUv * 800.0 + uTime * 13.7) - 0.5) * (0.028 + uHorrorTint * 0.025);
-      srgb = clamp(srgb + grain - scan, 0.0, 1.0);
+      float grain = (hash12(vUv * 920.0 + uTime * 13.7) - 0.5) * (0.018 + uHorrorTint * 0.014);
+      srgb = clamp(srgb + grain, 0.0, 1.0);
 
       gl_FragColor = vec4(srgb, 1.0);
     }
@@ -105,11 +137,35 @@
 
       this.quadScene = new THREE.Scene();
       this.quadCamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-      this.mat = new THREE.ShaderMaterial({
+      this.quadMesh = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), null);
+      this.quadScene.add(this.quadMesh);
+
+      this.brightMat = new THREE.ShaderMaterial({
         vertexShader: VERT,
-        fragmentShader: FRAG,
+        fragmentShader: BRIGHT_FRAG,
+        uniforms: { tDiffuse: { value: null }, uThreshold: { value: 0.75 } },
+        depthTest: false,
+        depthWrite: false,
+      });
+
+      this.blurMat = new THREE.ShaderMaterial({
+        vertexShader: VERT,
+        fragmentShader: BLUR_FRAG,
+        uniforms: {
+          tDiffuse: { value: null },
+          uDirection: { value: new THREE.Vector2(1, 0) },
+          uTexelSize: { value: new THREE.Vector2(1 / 512, 1 / 512) },
+        },
+        depthTest: false,
+        depthWrite: false,
+      });
+
+      this.compMat = new THREE.ShaderMaterial({
+        vertexShader: VERT,
+        fragmentShader: COMPOSITE_FRAG,
         uniforms: {
           tScene: { value: null },
+          tBloom: { value: null },
           uTime: { value: 0 },
           uPanic: { value: 0 },
           uGlitch: { value: 0 },
@@ -119,30 +175,50 @@
         depthTest: false,
         depthWrite: false,
       });
-      this.quadScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), this.mat));
-      this._createTarget(window.innerWidth, window.innerHeight);
+
+      this._createTargets(window.innerWidth, window.innerHeight);
     }
 
-    _createTarget(w, h) {
-      if (this.sceneRT) this.sceneRT.dispose();
-      const pr = Math.min(this.renderer.getPixelRatio(), 1.5);
-      this.sceneRT = new THREE.WebGLRenderTarget(Math.max(2, Math.floor(w * pr)), Math.max(2, Math.floor(h * pr)), {
+    _makeRT(w, h, depth = false) {
+      return new THREE.WebGLRenderTarget(Math.max(2, w), Math.max(2, h), {
         minFilter: THREE.LinearFilter,
         magFilter: THREE.LinearFilter,
         format: THREE.RGBAFormat,
         type: this.rtType,
-        depthBuffer: true,
+        depthBuffer: depth,
         stencilBuffer: false,
       });
     }
 
+    _createTargets(w, h) {
+      ['sceneRT', 'bloomA', 'bloomB'].forEach((k) => {
+        if (this[k]) this[k].dispose();
+      });
+      const pr = Math.min(this.renderer.getPixelRatio(), 1.75);
+      const pw = Math.floor(w * pr);
+      const ph = Math.floor(h * pr);
+      this.sceneRT = this._makeRT(pw, ph, true);
+      this.bloomA = this._makeRT(Math.floor(pw / 3), Math.floor(ph / 3), false);
+      this.bloomB = this._makeRT(Math.floor(pw / 3), Math.floor(ph / 3), false);
+    }
+
     resize(w, h) {
-      this._createTarget(w, h);
+      this._createTargets(w, h);
+    }
+
+    _blur(src, dst, dx, dy) {
+      this.blurMat.uniforms.tDiffuse.value = src.texture;
+      this.blurMat.uniforms.uDirection.value.set(dx, dy);
+      this.blurMat.uniforms.uTexelSize.value.set(1 / src.width, 1 / src.height);
+      this.quadMesh.material = this.blurMat;
+      this.renderer.setRenderTarget(dst);
+      this.renderer.render(this.quadScene, this.quadCamera);
     }
 
     render(scene, camera, vmScene, vmCamera, fx) {
       const r = this.renderer;
       r.toneMapping = THREE.NoToneMapping;
+
       r.setRenderTarget(this.sceneRT);
       r.autoClear = true;
       r.render(scene, camera);
@@ -154,14 +230,27 @@
         r.autoClear = true;
       }
 
-      const u = this.mat.uniforms;
+      // Bright extraction + 2-iteration separable Gaussian bloom
+      this.brightMat.uniforms.tDiffuse.value = this.sceneRT.texture;
+      this.quadMesh.material = this.brightMat;
+      r.setRenderTarget(this.bloomA);
+      r.render(this.quadScene, this.quadCamera);
+
+      this._blur(this.bloomA, this.bloomB, 1.0, 0.0);
+      this._blur(this.bloomB, this.bloomA, 0.0, 1.0);
+      this._blur(this.bloomA, this.bloomB, 1.5, 0.0);
+      this._blur(this.bloomB, this.bloomA, 0.0, 1.5);
+
+      const u = this.compMat.uniforms;
       u.tScene.value = this.sceneRT.texture;
+      u.tBloom.value = this.bloomA.texture;
       u.uTime.value = fx.time || 0;
       u.uPanic.value = fx.panic || 0;
       u.uGlitch.value = fx.glitch || 0;
       u.uHorrorTint.value = fx.horrorTint || 0;
       u.uBlackout.value = fx.blackout || 0;
 
+      this.quadMesh.material = this.compMat;
       r.setRenderTarget(null);
       r.render(this.quadScene, this.quadCamera);
     }
