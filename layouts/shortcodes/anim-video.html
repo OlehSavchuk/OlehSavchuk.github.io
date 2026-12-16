@@ -1,0 +1,9 @@
+{{ $src := .Get "src" | strings.TrimPrefix "/" | relURL }}
+{{ $alt := .Get "alt" | default "Simulation animation" }}
+<figure style="margin: 1.25rem 0 1.75rem;">
+  <video autoplay loop muted playsinline controls preload="metadata" aria-label="{{ $alt }}"
+         style="width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid rgba(128,128,128,0.28); box-shadow: 0 4px 16px rgba(0,0,0,0.12); background: #ffffff;">
+    <source src="{{ $src }}" type="video/mp4">
+    Your browser does not support HTML5 video.
+  </video>
+</figure>
