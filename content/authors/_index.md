@@ -53,7 +53,7 @@ social:
     link: 'https://github.com/OlehSavchuk'
   - icon: linkedin
     icon_pack: fab
-    link: 'https://www.linkedin.com/in/oleh-savchuk-5640291b9/'
+    link: 'https://www.linkedin.com/in/oleh-savchuk-phd/'
 
 # User profile type (leaves it as a regular person profile)
 user_groups:

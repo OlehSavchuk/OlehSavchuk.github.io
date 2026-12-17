@@ -1,6 +1,6 @@
 # Oleh Savchuk
 
-**Contact:** savchukolegv@gmail.com · [olehsavchuk.github.io](https://olehsavchuk.github.io) · [LinkedIn](https://www.linkedin.com/in/oleh-savchuk-5640291b9/) · [GitHub](https://github.com/OlehSavchuk)
+**Contact:** savchukolegv@gmail.com · [olehsavchuk.github.io](https://olehsavchuk.github.io) · [LinkedIn](https://www.linkedin.com/in/oleh-savchuk-phd/) · [GitHub](https://github.com/OlehSavchuk)
 
 ---
 

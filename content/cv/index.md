@@ -17,7 +17,7 @@ type: page
 <a class="cv-btn cv-btn-secondary" href="/uploads/Oleh_Savchuk_CV.pdf" download>Download Full Academic CV (PDF)</a>
 </div>
 
-**Oleh Savchuk, PhD** · savchukolegv@gmail.com · [olehsavchuk.github.io](https://olehsavchuk.github.io) · [LinkedIn](https://www.linkedin.com/in/oleh-savchuk-5640291b9/) · [GitHub](https://github.com/OlehSavchuk)
+**Oleh Savchuk, PhD** · savchukolegv@gmail.com · [olehsavchuk.github.io](https://olehsavchuk.github.io) · [LinkedIn](https://www.linkedin.com/in/oleh-savchuk-phd/) · [GitHub](https://github.com/OlehSavchuk)
 
 ## Selected Quantitative, ML & GPU Systems
 
