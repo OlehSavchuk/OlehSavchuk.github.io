@@ -44,7 +44,7 @@ interests:
 
 education:
   - degree: PhD Theoretical Physics
-    institution: Bogolyubov Institute for Theoretical Physics
+    institution: Bogolyubov Institute for Theoretical Physics, Kyiv, Ukraine
     start: 2021-11-01
     end: 2024-09-06
     summary: |
@@ -54,11 +54,11 @@ education:
       url: /thesis.pdf
       icon: hero/arrow-down-tray
   - degree: MS Theoretical Physics
-    institution: Taras Shevchenko National University of Kyiv
+    institution: Taras Shevchenko National University of Kyiv, Kyiv, Ukraine
     start: 2018-09-01
     end: 2020-05-31
   - degree: BS Theoretical Physics
-    institution: Taras Shevchenko National University of Kyiv
+    institution: Taras Shevchenko National University of Kyiv, Kyiv, Ukraine
     start: 2014-09-01
     end: 2018-05-31
 
