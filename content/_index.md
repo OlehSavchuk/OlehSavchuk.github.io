@@ -39,9 +39,9 @@ sections:
       title: '⚡ Quantitative Research, ML & GPU Systems'
       subtitle: ''
       text: |-
-        I turn stochastic, high-variance phenomena into exact mathematical models and fast, production-grade software — combining **probabilistic deep learning** (`PyTorch`, `JAX`, normalizing flows, Bayesian inference), **time-series & portfolio risk modeling** (volatility forecasting, Ledoit–Wolf shrinkage, CPCV/DSR validation), and **GPU-accelerated numerical systems** (`CUDA C++17`, `cuFFT`, discrete adjoints).
+        My research approaches high-variance physical and financial data the way an empirical quantitative desk approaches markets: formulating **testable, parsimonious statistical hypotheses**, anchoring baseline parameters strictly from independent observables rather than free-parameter curve-fitting, and testing competing regime transitions across variance, skewness, and kurtosis via **Bayesian model evidence (Bayes factors)**, **constrained covariance estimation** (Ledoit–Wolf shrinkage & Schur complements), and **out-of-sample overfitting audits** (`CPCV` / `PBO` / `DSR`).
 
-        Previously a PhD theoretical physicist with **26+ peer-reviewed publications** and **529+ citations** across FRIB/MSU, CERN, GSI, and FIAS. Open to **Quantitative Researcher**, **Quantitative Developer**, and **ML / Research Scientist** roles — [get in touch](mailto:savchukolegv@gmail.com) or view my [full CV](/cv/).
+        I implement these models end-to-end as **exact-likelihood normalizing flows** (`PyTorch`), **differentiable discrete-adjoint solvers** (`JAX`/`cuFFT`), and **GPU-native engines** (`CUDA C++17`) — backed by a PhD in theoretical physics (**4 single-author papers**, **26+ peer-reviewed publications**, **529+ citations** across FRIB/MSU, NSF BAND, CERN, GSI, and FIAS). Open to **Quantitative Researcher**, **Quantitative Strategist**, and **ML Research** roles — [get in touch](mailto:savchukolegv@gmail.com) or view my [full CV](/cv/).
     design:
       columns: '1'
 

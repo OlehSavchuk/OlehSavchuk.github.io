@@ -14,7 +14,7 @@ status:
   icon: "⚡"
 role: Quantitative Researcher · ML & GPU Systems
 bio: |
-  I build probabilistic machine learning models, differentiable numerical solvers, and high-throughput GPU/C++ systems for noisy, high-variance data. My work spans exact-likelihood spectral normalizing flows for intraday financial distributions and systematic portfolio risk (PyTorch), GPU-accelerated discrete adjoint PDE solvers (JAX/cuFFT), and shared-memory CUDA C++17 simulations (179×–486× CPU speedups), grounded in a PhD in theoretical physics with 26+ peer-reviewed publications.
+  I formulate falsifiable statistical and Bayesian models for noisy, non-Gaussian systems — fixing baseline parameters strictly from independent empirical data rather than curve-fitting, testing competing regime hypotheses via Bayes factors and higher-order cumulants, and deploying them as exact-likelihood normalizing flows (PyTorch), differentiable discrete-adjoint solvers (JAX/cuFFT), and CUDA C++17 engines (179×–486× CPU speedups). PhD in Theoretical Physics with 4 single-author papers and 26+ peer-reviewed publications.
 affiliations:
   - name: FRIB / Michigan State University
     url: https://frib.msu.edu
