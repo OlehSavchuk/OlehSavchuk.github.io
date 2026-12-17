@@ -14,7 +14,7 @@ status:
   icon: "⚡"
 role: Quantitative Researcher · ML & GPU Systems
 bio: |
-  I formulate falsifiable statistical and Bayesian models for noisy, non-Gaussian systems — fixing baseline parameters strictly from independent empirical data rather than curve-fitting, testing competing regime hypotheses via Bayes factors and higher-order cumulants, and deploying them as exact-likelihood normalizing flows (PyTorch), differentiable discrete-adjoint solvers (JAX/cuFFT), and CUDA C++17 engines (179×–486× CPU speedups). PhD in Theoretical Physics with 4 single-author papers and 26+ peer-reviewed publications.
+  Quantitative researcher and theoretical physicist (PhD, 2024; 4 single-author papers, 26+ publications) building parsimonious statistical models for noisy, non-Gaussian data. I focus on Bayesian inference, testable hypotheses with data-calibrated parameters, and strict out-of-sample validation, paired with fast production code in Python, Modern C++, PyTorch, JAX, and CUDA.
 affiliations:
   - name: FRIB / Michigan State University
     url: https://frib.msu.edu

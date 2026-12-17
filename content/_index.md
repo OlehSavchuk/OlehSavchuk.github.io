@@ -39,9 +39,9 @@ sections:
       title: '⚡ Quantitative Research, ML & GPU Systems'
       subtitle: ''
       text: |-
-        My research approaches high-variance physical and financial data the way an empirical quantitative desk approaches markets: formulating **testable, parsimonious statistical hypotheses**, anchoring baseline parameters strictly from independent observables rather than free-parameter curve-fitting, and testing competing regime transitions across variance, skewness, and kurtosis via **Bayesian model evidence (Bayes factors)**, **constrained covariance estimation** (Ledoit–Wolf shrinkage & Schur complements), and **out-of-sample overfitting audits** (`CPCV` / `PBO` / `DSR`).
+        I approach noisy, high-variance physical and financial data with an empirical quantitative mindset: formulating **testable, parsimonious hypotheses**, calibrating parameters strictly from data rather than overfitting, and validating competing models out of sample using **Bayesian model selection**, **covariance shrinkage**, and **cross-validation**.
 
-        I implement these models end-to-end as **exact-likelihood normalizing flows** (`PyTorch`), **differentiable discrete-adjoint solvers** (`JAX`/`cuFFT`), and **GPU-native engines** (`CUDA C++17`) — backed by a PhD in theoretical physics (**4 single-author papers**, **26+ peer-reviewed publications**, **529+ citations** across FRIB/MSU, NSF BAND, CERN, GSI, and FIAS). Open to **Quantitative Researcher**, **Quantitative Strategist**, and **ML Research** roles — [get in touch](mailto:savchukolegv@gmail.com) or view my [full CV](/cv/).
+        I implement these models end-to-end in **Python, Modern C++, PyTorch, JAX, and CUDA** — backed by a PhD in theoretical physics (**4 single-author papers**, **26+ peer-reviewed publications**, **529+ citations** across MSU/FRIB, LBNL, CERN, GSI, and FIAS). Open to **Quantitative Researcher**, **Quantitative Strategist**, and **ML Research** roles — [get in touch](mailto:savchukolegv@gmail.com) or view my [full CV](/cv/).
     design:
       columns: '1'
 

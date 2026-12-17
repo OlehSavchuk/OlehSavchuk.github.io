@@ -1,6 +1,6 @@
-\documentclass[9pt,letterpaper]{article}
+\documentclass[10pt,letterpaper]{article}
 
-\usepackage[top=0.35in, bottom=0.35in, left=0.45in, right=0.45in]{geometry}
+\usepackage[top=0.48in, bottom=0.48in, left=0.54in, right=0.54in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
@@ -11,49 +11,46 @@
 \usepackage{amsmath}
 
 \definecolor{accent}{RGB}{18, 52, 86}
-\definecolor{muted}{RGB}{75, 85, 99}
+\definecolor{muted}{RGB}{85, 95, 110}
 
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
-\linespread{0.92}
-
-\newcommand{\bodyfont}{\fontsize{8.75}{10.1}\selectfont}
 
 \newcommand{\ressec}[2][]{%
-  \vspace{4.3pt}%
-  \noindent{\fontsize{9.4}{10.8}\selectfont\bfseries\color{accent}\MakeUppercase{#2}}\hfill{\footnotesize\color{muted}#1}\par
-  \vspace{1.1pt}%
-  {\color{accent}\hrule height 0.65pt}%
-  \vspace{2.3pt}%
+  \vspace{8pt}%
+  \noindent{\normalsize\bfseries\color{accent}\MakeUppercase{#2}}\hfill{\footnotesize\color{muted}#1}\par
+  \vspace{1.8pt}%
+  {\color{accent}\hrule height 0.7pt}%
+  \vspace{4.5pt}%
 }
 
 \newenvironment{reslist}{%
   \begin{list}{$\bullet$}{%
-    \setlength{\leftmargin}{1.02em}%
-    \setlength{\labelwidth}{0.62em}%
-    \setlength{\labelsep}{0.38em}%
-    \setlength{\itemsep}{1.05pt}%
-    \setlength{\topsep}{1.0pt}%
+    \setlength{\leftmargin}{1.15em}%
+    \setlength{\labelwidth}{0.65em}%
+    \setlength{\labelsep}{0.45em}%
+    \setlength{\itemsep}{2.5pt}%
+    \setlength{\topsep}{2pt}%
     \setlength{\parsep}{0pt}%
     \setlength{\partopsep}{0pt}%
   }%
 }{\end{list}}
 
 \newcommand{\projhead}[4]{%
-  \vspace{2.0pt}\noindent\textbf{#1} {\color{muted}\footnotesize | #2} \hfill {\footnotesize\href{#3}{\color{accent}\texttt{#4}}}\par
+  \vspace{3.5pt}\noindent\textbf{#1} {\color{muted}\small | #2} \hfill {\footnotesize\href{#3}{\color{accent}\texttt{#4}}}\par
 }
 \newcommand{\exphead}[4]{%
-  \vspace{2.0pt}\noindent\textbf{#1} --- #2 \hfill {\footnotesize\color{muted}#3 $\cdot$ #4}\par
+  \vspace{3.5pt}\noindent\textbf{#1} {\color{muted}--- #2} \hfill {\small\color{muted}#3 $\cdot$ #4}\par
 }
 
 \begin{document}
-\bodyfont
+\fontsize{9.5}{11.4}\selectfont
 
 % Header
 \begin{center}
-  {\fontsize{17.5}{20}\selectfont\bfseries\color{accent} OLEH SAVCHUK, PhD}\\[2.5pt]
-  {\footnotesize\color{muted}
+  {\fontsize{19}{22}\selectfont\bfseries\color{accent} OLEH SAVCHUK, PhD}\\[3.5pt]
+  {\small\color{muted}
     East Lansing, MI $\;\cdot\;$
     +1 (517) 980-2121 $\;\cdot\;$
     \href{mailto:savchukolegv@gmail.com}{savchukolegv@gmail.com} $\;\cdot\;$
@@ -64,66 +61,65 @@
 \end{center}
 \vspace{-3pt}
 
-% Profile
-\ressec{Profile}
-Empirical Quantitative Researcher (PhD, Theoretical Physics; \textbf{4 single-author papers}, 26+ peer-reviewed articles, 529+ citations) specializing in \textbf{Bayesian model selection, falsifiable regime-switching hypotheses, and non-Gaussian fluctuation modeling} with baseline parameters fixed strictly by empirical data rather than curve-fit. Combines statistical inference (Bayes factors, higher-order cumulants, constrained covariance shrinkage, CPCV/DSR audits) with exact-likelihood generative models (\texttt{PyTorch}), differentiable discrete-adjoint solvers (\texttt{JAX}/\texttt{cuFFT}), and \texttt{CUDA C++17} engines.
+% Summary
+\ressec{Summary}
+Quantitative researcher and theoretical physicist (PhD, 2024; \textbf{4 single-author papers}, 26+ publications) building parsimonious statistical models for noisy, non-Gaussian data. Focuses on \textbf{Bayesian inference, testable hypotheses with data-calibrated parameters, and strict out-of-sample validation}, paired with fast production code in \textbf{Python, Modern C++, PyTorch, JAX, and CUDA}.
 
 % Skills
-\ressec{Technical Stack}
+\ressec{Technical Skills}
 \begin{tabularx}{\textwidth}{@{}l X@{}}
-  \textbf{Bayesian \& Statistical:} & Bayesian Inference \& Model Evidence (Bayes Factors), Falsifiable Hypothesis Testing, Higher-Order Cumulants (Variance, Skewness, Kurtosis), Surrogate Emulators (GP/Polynomial), Constrained Covariances (Ledoit--Wolf, Schur Complements), CPCV/PBO/DSR \\[1pt]
-  \textbf{ML \& Numerical:} & PyTorch, JAX (\texttt{jit}/\texttt{jvp}/\texttt{vjp}), TensorFlow Probability, Spectral Normalizing Flows, MCMC, SDEs, Pseudo-Spectral PDEs, Adjoints \\[1pt]
-  \textbf{Languages \& HPC:} & Python (\texttt{NumPy}, \texttt{SciPy}, \texttt{Pandas}, \texttt{Polars}), Modern C++ (17/20), CUDA (shared memory, warp reductions), Pybind11, OpenMP, MPI, Linux, Git
+  \textbf{Statistical Modeling:} & Bayesian Inference \& Model Selection, Hypothesis Testing, Time-Series \& Volatility Modeling, Linear \& Regularized Regression, Covariance Shrinkage, Monte Carlo, Out-of-Sample Cross-Validation \\[2pt]
+  \textbf{Machine Learning:} & PyTorch, JAX, TensorFlow Probability, Normalizing Flows, Gaussian Processes, Surrogates, MCMC \\[2pt]
+  \textbf{Programming \& HPC:} & Python (\texttt{NumPy}, \texttt{SciPy}, \texttt{Pandas}, \texttt{Polars}), Modern C++ (17/20), CUDA, Pybind11, OpenMP, MPI, Linux, Git
 \end{tabularx}
 
 % Experience
-\ressec{Empirical Modeling \& Quantitative Research Experience}
-\exphead{Postdoctoral / Adjunct Research Associate}{FRIB, Michigan State Univ.\ (NSF BAND)}{East Lansing, MI}{Nov 2022 -- Present}
+\ressec{Research Experience}
+\exphead{Postdoctoral / Adjunct Research Associate}{FRIB, Michigan State University}{East Lansing, MI}{Nov 2024 -- Present}
 \begin{reslist}
-  \item \textbf{Bayesian Hypothesis Testing \& Regime Falsification:} Built hierarchical Bayesian inference pipelines (\texttt{JAX}, MCMC, log-Bayes-factor $\ln B$ selection) testing competing regime-crossover vs.\ parsimonious models on noisy empirical variance, skewness, and kurtosis series --- estimating unobserved cross-moment covariances self-consistently and rejecting overparameterized transitions when 3-parameter models matched out-of-sample evidence.
-  \item \textbf{Data-Anchored Baselines \& Excess-Variance Isolation (Solo-Author Program):} Authored \textbf{4 single-author studies} formulating analytical cumulant-generating-function and Schur-complement constrained-covariance baselines with \textbf{zero uncalibrated free parameters} (all inputs fixed from independent observables) to isolate structural shocks (3$\times$--6.5$\times$ excess correlation) from mean-reverting noise and conservation drag.
-  \item \textbf{Surrogate Bayesian Emulation \& GPU Computing:} Co-developed optimal smooth-function surrogate emulators for the \textbf{NSF BAND} Bayesian framework to accelerate expensive likelihood evaluations, and open-sourced \texttt{C++17}/\texttt{Python} (\texttt{Pybind11}) and \texttt{CUDA} engines (179$\times$--486$\times$ GPU speedups).
+  \item Formulate and test competing Bayesian regime models against high-variance empirical data, estimating cross-observable covariances and using Bayes factors to reject overparameterized models out of sample.
+  \item Lead a \textbf{single-author research track} (4 solo papers) building analytical baseline models with parameters fixed strictly from independent data to separate structural signal (3$\times$--6.5$\times$ excess variance) from background noise.
+  \item Build fast surrogate emulators (NSF BAND collaboration) to accelerate Bayesian parameter estimation, alongside \texttt{C++17}, \texttt{Python}, and \texttt{CUDA} simulation libraries delivering 180$\times$--480$\times$ GPU speedups.
 \end{reslist}
 
-\exphead{Visiting Researcher (APS IRTAP Fellow)}{LBNL $\cdot$ CERN $\cdot$ GSI}{US / Switzerland / Germany}{2022 -- 2024}
+\exphead{Visiting Doctoral Researcher}{MSU $\cdot$ Lawrence Berkeley Lab (IRTAP Fellow) $\cdot$ CERN}{US \& Switzerland}{2022 -- 2024}
 \begin{reslist}
-  \item Modeled stochastic advection-diffusion of correlated shocks and rare-signal anomaly detection in high-noise datasets (\texttt{C++/OpenMP}), quantifying finite-window sampling biases, binomial acceptance filters, and local-conservation covariance drag across multi-experiment benchmarks.
+  \item Modeled stochastic signal propagation and higher-order moments (variance, skewness, kurtosis) across large multi-experiment datasets, correcting for sampling bias and global conservation constraints.
+  \item Designed \texttt{C++/OpenMP} numerical solvers and anomaly-detection pipelines at CERN (Summer 2023) and LBNL (2024).
 \end{reslist}
 
-\exphead{Research Scholar (Probabilistic ML)}{Frankfurt Institute for Advanced Studies (FIAS)}{Frankfurt, Germany}{2020 -- 2021}
+\exphead{Research Scholar (Machine Learning)}{Frankfurt Institute for Advanced Studies}{Frankfurt, Germany}{2020 -- 2021}
 \begin{reslist}
-  \item Designed Fourier normalizing-flow and MADE autoregressive neural samplers in TensorFlow Probability to sample multimodal fat-tailed distributions and detect phase transitions in stochastic lattice systems (\textit{Phys.\ Rev.\ D} \textbf{107}, 056001).
+  \item Built Fourier-domain normalizing flows and autoregressive neural samplers in TensorFlow Probability to sample multimodal, fat-tailed distributions (\textit{Phys.\ Rev.\ D} \textbf{107}, 056001).
 \end{reslist}
 
-% Flagship Systems
-\ressec{Selected Quantitative Market \& GPU Inference Systems}
-\projhead{RG-FFTFlow: Spectral Normalizing Flows for Intraday Markets}{PyTorch $\cdot$ Quant Finance}{https://github.com/OlehSavchuk/rg-fftflow}{github.com/OlehSavchuk/rg-fftflow}
+% Projects
+\ressec{Selected Quantitative \& ML Projects}
+\projhead{Probabilistic Volatility \& Multi-Asset Risk Engine}{PyTorch $\cdot$ Time Series}{https://github.com/OlehSavchuk/rg-fftflow}{github.com/OlehSavchuk/rg-fftflow}
 \begin{reslist}
-  \item Tested time--frequency representation hypotheses via an isometric \texttt{RealFFT} normalizing flow ($\log|\det J| \equiv 0$) with Wilsonian IR--UV scale separation and Student-$t_\nu$ tails (33\% fewer parameters): won \#1 Peak Volatility Spike CRPS ($0.286$, $-16.4\%$ vs.\ ICLR 2021 Fourier Flows) and $0.94\%$ calibration ECE (13$\times$ lower than dense flows) across 30,192 embargoed 5-min \texttt{BTC-USD} bars.
-  \item Separated sparse multi-scale momentum regimes (91\% cash) from entry-locked generative covariance sizing (\texttt{TF-RG-FFTFlow} + Ledoit--Wolf shrinkage + PC1 crash contagion) across 10 perpetual futures (15,273 2h bars, 2023--2026, net of 3\,bps/leg fees): improved OOS multivariate NLL by $+6.25$\,nats, cut 99\% VaR breaches ($10.41\% \to 2.31\%$), and achieved $+1.32$ OOS Sharpe ($-8.51\%$ MaxDD vs.\ $-73.94\%$ B\&H; $+127.97\%$ full-cycle net return, $4.44\%$ CPCV PBO).
+  \item Built exact-likelihood spectral normalizing flows with heavy-tailed latent bases for intraday volatility forecasting, cutting calibration error 13$\times$ ($0.94\%$ ECE) with 33\% fewer parameters across 30,000+ 5-minute bars.
+  \item Combined generative volatility forecasts with Ledoit--Wolf covariance shrinkage across 10 futures markets in a walk-forward backtest (2023--2026, net of fees): achieved \textbf{1.32 OOS Sharpe} ($-8.5\%$ MaxDD) and passed purged cross-validation audits.
 \end{reslist}
 
-\projhead{spectralhydro: 3+1D Differentiable Spectral PDEs \& Adjoints}{JAX $\cdot$ cuFFT}{https://github.com/OlehSavchuk/spectralhydro}{github.com/OlehSavchuk/spectralhydro}
+\projhead{Differentiable GPU PDE \& Sensitivity Solver}{JAX $\cdot$ cuFFT $\cdot$ Autodiff}{https://github.com/OlehSavchuk/spectralhydro}{github.com/OlehSavchuk/spectralhydro}
 \begin{reslist}
-  \item Built a 3+1D pseudo-spectral solver (\texttt{ETD2RK} + \texttt{jax.vjp} backward adjoints) computing 15-bin fluctuation covariance matrices to $<0.5\%$ accuracy with zero Monte Carlo noise in \textbf{5.4\,s} on 1 GPU ($\sim 780\times$ faster than 3D FEM, $\sim 8.9\times 10^5\times$ faster than Langevin MC; $2.23\times 10^{-15}$ stochastic noise conservation).
+  \item Built a GPU-accelerated spectral solver using backward automatic differentiation (\texttt{jax.vjp}) to compute exact covariance sensitivities in \textbf{5.4\,s} --- $780\times$ faster than finite-element methods and $>10^5\times$ faster than Monte Carlo.
 \end{reslist}
 
-\projhead{Bayesian Inverse Solvers \& Batched CUDA Engines}{JAX $\cdot$ PyTorch $\cdot$ CUDA C++17}{https://github.com/OlehSavchuk}{github.com/OlehSavchuk}
+\projhead{GPU Simulation Kernels \& Bayesian Inverse Solvers}{CUDA C++17 $\cdot$ JAX $\cdot$ PyTorch}{https://github.com/OlehSavchuk}{github.com/OlehSavchuk}
 \begin{reslist}
-  \item Built \texttt{JAX}-accelerated Bayesian correlation inference (\texttt{JAX-accelerated-Bayesian}), normalizing-flow inverse solvers (\texttt{ML-for-Femtoscopy}), and shared-memory \texttt{CUDA C++17} kernels (\texttt{cuda-cluster-transport}, cutting 500k-event parameter scans from $\sim 33$ CPU-core days to $\sim 2.5$\,hours).
+  \item Engineered batched shared-memory \texttt{CUDA C++17} kernels (cutting 500k-run parameter scans from $\sim$33 CPU-days to 2.5\,hours) and differentiable normalizing-flow / \texttt{JAX} MCMC solvers for noisy inverse problems.
 \end{reslist}
 
-% Single-Author & Bayesian Papers
-\ressec[26+ Peer-Reviewed $\cdot$ 529+ Citations $\cdot$ $h$-index 11]{Single-Author \& Bayesian Publications}
-\begin{reslist}
-  \item \textbf{O.\ Savchuk} \textit{(single author)}, ``Net-proton fluctuations influenced by baryon stopping and quark deconfinement,'' \textit{Phys.\ Rev.\ C} \textbf{111}, 024913 (2025) --- Tested competing regime hypotheses on variance, skewness \& kurtosis with all baseline parameters fixed by independent empirical observables.
-  \item \textbf{O.\ Savchuk} \textit{(single author)}, ``Sensitivity of transverse momentum correlations to early-stage and thermal fluctuations,'' \textit{J.\ Phys.\ G} \textbf{52}, 035106 (2025) --- Stochastic shock-propagation model isolating persistent early-stage variance from mean-reverting noise; \textbf{O.\ Savchuk} \textit{(single author)}, \textit{arXiv:2510.22456} (2025).
-  \item \textbf{O.\ Savchuk} \& O.\ Stashko, ``Bayesian constraints on baryon stopping and quark deconfinement from net-proton fluctuations'' (2026) --- Full posterior calibration \& Bayes-factor model selection ($\ln B$) on non-Gaussian cumulants with self-consistent cross-moment covariance; S.\ Pratt, \textbf{O.\ Savchuk} et al., ``Optimally Emulating Smooth Functions for Bayesian Analyses'' (2026); S.\ Chen, \textbf{O.\ Savchuk} et al., \textit{Phys.\ Rev.\ D} \textbf{107}, 056001 (2023).
-\end{reslist}
-
-% Education
+% Education & Publications
 \ressec{Education}
-\noindent\textbf{Ph.D. in Theoretical Physics} (\textit{Statistical Fluctuations \& Correlations}), Bogolyubov Institute for Theoretical Physics \hfill {\color{muted}2021 -- 2024}\\[1pt]
+\noindent\textbf{Ph.D. in Theoretical Physics}, Bogolyubov Institute for Theoretical Physics, Kyiv \hfill {\color{muted}2021 -- Sept 2024}\\[2pt]
 \noindent\textbf{M.S. \& B.S. in Theoretical Physics}, Taras Shevchenko National University of Kyiv \hfill {\color{muted}2014 -- 2020}
+
+\ressec[26+ Peer-Reviewed Articles $\cdot$ 529+ Citations $\cdot$ $h$-index 11]{Selected Publications \& Honors}
+\begin{reslist}
+  \item \textbf{Single-Author Papers (4):} \textit{Phys.\ Rev.\ C} \textbf{111}, 024913 (2025) [regime hypothesis testing on higher-order moments]; \textit{J.\ Phys.\ G} \textbf{52}, 035106 (2025) [stochastic shock propagation vs.\ thermal noise]; \textit{arXiv:2510.22456} (2025); plus 2026 constrained-covariance study.
+  \item \textbf{Bayesian \& ML Papers:} ``Bayesian constraints on baryon stopping and quark deconfinement'' (2026, Bayes-factor model selection); ``Optimally Emulating Smooth Functions for Bayesian Analyses'' (2026); ``Fourier-flow model generating Feynman paths,'' \textit{Phys.\ Rev.\ D} \textbf{107}, 056001 (2023). \textbf{Award:} APS IRTAP Fellowship (LBNL, 2024).
+\end{reslist}
 
 \end{document}
