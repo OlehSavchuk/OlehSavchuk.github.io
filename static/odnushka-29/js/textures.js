@@ -1,5 +1,6 @@
-// ODNUSHKA // 29m² — High-Resolution PBR Post-Soviet Textures (Albedo + Bump + Roughness),
-// Procedural Nocturnal Apartment PMREM Reflections, and High-Detail Live CRT Broadcast Screen
+// ODNUSHKA // MIDWEST 1924 — High-Resolution PBR Textures for an Old Midwest House
+// (Oak wainscoting, faded parlor wallpaper, wet basement concrete, cinderblock, attic timber,
+//  Ukrainian rushnyk, moving boxes, 1980s Whirlpool fridge, and Live Zenith CRT Broadcast)
 
 (function () {
   'use strict';
@@ -33,28 +34,26 @@
     return tex;
   }
 
-  function addMicroGrain(ctx, w, h, seed, alpha = 0.14) {
+  function addGrime(ctx, w, h, seed, alpha = 0.14) {
     const rand = mulberry32(seed);
-    for (let i = 0; i < w * 3.0; i++) {
+    for (let i = 0; i < w * 2.6; i++) {
       const x = rand() * w;
       const y = rand() * h;
       const s = 1 + rand() * 3.5;
       ctx.fillStyle = rand() > 0.5
         ? `rgba(0,0,0,${alpha * rand()})`
-        : `rgba(85,72,50,${alpha * 0.55 * rand()})`;
+        : `rgba(75,62,44,${alpha * 0.5 * rand()})`;
       ctx.fillRect(x, y, s, s);
     }
   }
 
-  // Procedural Nocturnal Apartment PMREM Environment Map for realistic glossy glass, chrome, tiles & wood!
-  function createDarkApartmentEnvMap(renderer) {
+  // Nocturnal Midwest Old-House PMREM Environment Map (dark chilly night + TV blue + fireplace amber)
+  function createDarkHouseEnvMap(renderer) {
     const pmrem = new THREE.PMREMGenerator(renderer);
     pmrem.compileEquirectangularShader();
-
     const envScene = new THREE.Scene();
-    envScene.background = new THREE.Color(0x06070a);
+    envScene.background = new THREE.Color(0x040508);
 
-    // Subtle colored virtual bounce cards representing the CRT TV, streetlamp, ceiling lamp & icy fridge
     const addBounce = (color, pos, scale) => {
       const m = new THREE.Mesh(
         new THREE.PlaneGeometry(scale[0], scale[1]),
@@ -64,188 +63,119 @@
       m.lookAt(0, 0, 0);
       envScene.add(m);
     };
-    addBounce('#6ea8ff', [0, 0.5, -6], [3.5, 2.2]);  // CRT blue glow
-    addBounce('#ff9a3c', [-6, 1.5, 0], [3.2, 4.0]);  // Window sodium streetlamp
-    addBounce('#ffd699', [0, 6, 0], [2.4, 2.4]);     // Ceiling warm lamp
-    addBounce('#d9f5e8', [6, 0.8, -3], [2.4, 3.6]);  // Kitchen / Minsk glow
-    addBounce('#2e1a12', [0, -6, 0], [10, 10]);      // Warm dark parquet floor bounce
+    addBounce('#5b94e8', [-4, 0.5, -5], [3.0, 2.2]); // Zenith CRT blue
+    addBounce('#7098c2', [-6, 1.8, 2], [3.5, 4.0]);  // Cold Midwest moonlight through frost window
+    addBounce('#d98434', [0, 5.5, 0], [2.0, 2.0]);   // Dim old house warm bulb
+    addBounce('#c9e6d8', [6, 0.8, -3], [2.4, 3.2]);  // Whirlpool fridge glow
+    addBounce('#1a120c', [0, -6, 0], [10, 10]);
 
     const rt = pmrem.fromScene(envScene, 0.04);
     pmrem.dispose();
     return rt.texture;
   }
 
-  // 1024px Embossed Peeling Soviet Floral Damask Wallpaper + Bump + Roughness
-  function createSovietWallpaperMaterial(aniso, rx = 3.5, ry = 1.4) {
+  // "Landlord Special" Flat Roller-Painted Cool-Grey Walls over Old 1924 Plaster + Painted-Over Baseboard!
+  function createMidwestParlorWallMaterial(aniso, rx = 3.5, ry = 1.0) {
     const size = 1024;
-    const c = makeCanvas(size);
-    const b = makeCanvas(size);
-    const r = makeCanvas(size);
-    const ctx = c.getContext('2d');
-    const bCtx = b.getContext('2d');
-    const rCtx = r.getContext('2d');
+    const c = makeCanvas(size), b = makeCanvas(size);
+    const ctx = c.getContext('2d'), bCtx = b.getContext('2d');
+    const rand = mulberry32(119);
 
-    ctx.fillStyle = '#47412e';
+    // Flat matte "landlord grey" latex coat
+    ctx.fillStyle = '#6c7076';
     ctx.fillRect(0, 0, size, size);
-    bCtx.fillStyle = '#787878';
+    bCtx.fillStyle = '#7e7e7e';
     bCtx.fillRect(0, 0, size, size);
-    rCtx.fillStyle = '#d4d4d4';
-    rCtx.fillRect(0, 0, size, size);
 
-    // Vertical wallpaper strip seams with subtle peeling dark edges
-    for (let x = 0; x < size; x += 256) {
-      ctx.fillStyle = 'rgba(18, 15, 10, 0.45)';
-      ctx.fillRect(x, 0, 4, size);
-      ctx.fillStyle = 'rgba(112, 102, 74, 0.22)';
-      ctx.fillRect(x + 4, 0, 3, size);
-      bCtx.fillStyle = '#202020';
-      bCtx.fillRect(x, 0, 5, size);
-      bCtx.fillStyle = '#c8c8c8';
-      bCtx.fillRect(x + 5, 0, 3, size);
+    // Subtle uneven paint-roller bands & bumpy painted-over plaster stipple
+    for (let x = 0; x < size; x += 96) {
+      ctx.fillStyle = rand() > 0.5 ? 'rgba(255,255,255,0.025)' : 'rgba(18,22,26,0.032)';
+      ctx.fillRect(x, 0, 72, size);
+    }
+    for (let i = 0; i < 6500; i++) {
+      const px = rand() * size, py = rand() * size, s = 1 + rand() * 3;
+      const v = 106 + Math.floor(rand() * 14);
+      ctx.fillStyle = `rgba(${v},${v + 2},${v + 6},0.16)`;
+      ctx.fillRect(px, py, s, s);
+      const bv = 112 + Math.floor(rand() * 34);
+      bCtx.fillStyle = `rgb(${bv},${bv},${bv})`;
+      bCtx.fillRect(px, py, s, s);
     }
 
-    // Intricate embossed floral-diamond Soviet pattern
-    const step = 128;
-    for (let y = 0; y <= size; y += step) {
-      for (let x = 0; x <= size; x += step) {
-        // Diamond lattice
-        ctx.strokeStyle = 'rgba(104, 93, 62, 0.48)';
-        ctx.lineWidth = 3;
-        bCtx.strokeStyle = '#a8a8a8';
-        bCtx.lineWidth = 3;
-        for (const tCtx of [ctx, bCtx]) {
-          tCtx.beginPath();
-          tCtx.moveTo(x, y - 48);
-          tCtx.lineTo(x + 48, y);
-          tCtx.lineTo(x, y + 48);
-          tCtx.lineTo(x - 48, y);
-          tCtx.closePath();
-          tCtx.stroke();
-        }
-        // Subtle 4-petal damask rosette in center
-        for (let k = 0; k < 4; k++) {
-          const ang = (k * Math.PI) / 2;
-          const px = x + Math.cos(ang) * 16;
-          const py = y + Math.sin(ang) * 16;
-          ctx.fillStyle = 'rgba(118, 104, 68, 0.36)';
-          ctx.beginPath();
-          ctx.ellipse(px, py, 10, 6, ang, 0, Math.PI * 2);
-          ctx.fill();
-          bCtx.fillStyle = '#bcbcbc';
-          bCtx.beginPath();
-          bCtx.ellipse(px, py, 9, 5, ang, 0, Math.PI * 2);
-          bCtx.fill();
-        }
-      }
-    }
+    // Subtle painted-over plaster crack & ceiling shadow gradient
+    ctx.strokeStyle = 'rgba(34,36,40,0.22)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(310, 40); ctx.lineTo(324, 210); ctx.lineTo(314, 390); ctx.stroke();
+    const topStain = ctx.createLinearGradient(0, 0, 0, 150);
+    topStain.addColorStop(0, 'rgba(18, 20, 24, 0.45)');
+    topStain.addColorStop(1, 'rgba(18, 20, 24, 0)');
+    ctx.fillStyle = topStain; ctx.fillRect(0, 0, size, 150);
 
-    // Damp ceiling stains & lower yellowing
-    const topG = ctx.createLinearGradient(0, 0, 0, 240);
-    topG.addColorStop(0, 'rgba(16, 14, 10, 0.68)');
-    topG.addColorStop(1, 'rgba(16, 14, 10, 0)');
-    ctx.fillStyle = topG;
-    ctx.fillRect(0, 0, size, 240);
+    // Landlord-painted thick gloss-white/pale-grey baseboard at bottom (with painted-over trim seam!)
+    const baseY = Math.floor(size * 0.91);
+    ctx.fillStyle = '#8b8f94'; ctx.fillRect(0, baseY, size, size - baseY);
+    ctx.fillStyle = '#4c5056'; ctx.fillRect(0, baseY - 4, size, 5);
+    ctx.fillStyle = '#9ea2a8'; ctx.fillRect(0, baseY + 6, size, 8);
+    bCtx.fillStyle = '#d8d8d8'; bCtx.fillRect(0, baseY, size, size - baseY);
 
-    const botG = ctx.createLinearGradient(0, size - 180, 0, size);
-    botG.addColorStop(0, 'rgba(12, 10, 8, 0)');
-    botG.addColorStop(1, 'rgba(12, 10, 8, 0.62)');
-    ctx.fillStyle = botG;
-    ctx.fillRect(0, size - 180, size, 180);
-
-    addMicroGrain(ctx, size, size, 101, 0.16);
-    addMicroGrain(bCtx, size, size, 102, 0.12);
-
+    addGrime(ctx, size, size, 111, 0.08);
     return new THREE.MeshStandardMaterial({
       map: toTex(c, { rx, ry, aniso }),
       bumpMap: toTex(b, { rx, ry, isColor: false, aniso }),
-      bumpScale: 0.018,
-      roughnessMap: toTex(r, { rx, ry, isColor: false, aniso }),
-      roughness: 0.92,
+      bumpScale: 0.016,
+      roughness: 0.91,
       metalness: 0.02,
     });
   }
 
-  // 1024×640 Woven Ornate Soviet Wall Carpet (Ковёр) + Wool Weave Bump
-  function createWallCarpetMaterial(aniso) {
-    const w = 1024, h = 640;
-    const c = makeCanvas(w, h);
-    const b = makeCanvas(w, h);
-    const ctx = c.getContext('2d');
-    const bCtx = b.getContext('2d');
+  // "Landlord Special" Low-Pile Rental Apartment Carpet (Taupe-Grey Weave, Vacuum Lines & Worn Footpaths)
+  function createLandlordCarpetMaterial(aniso, rx = 5, ry = 5) {
+    const size = 512;
+    const c = makeCanvas(size), b = makeCanvas(size);
+    const ctx = c.getContext('2d'), bCtx = b.getContext('2d');
+    const rand = mulberry32(227);
 
-    ctx.fillStyle = '#521515';
-    ctx.fillRect(0, 0, w, h);
-    bCtx.fillStyle = '#707070';
-    bCtx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#625e57';
+    ctx.fillRect(0, 0, size, size);
+    bCtx.fillStyle = '#787878';
+    bCtx.fillRect(0, 0, size, size);
 
-    // Ornate layered geometric borders
-    const rects = [
-      [24, '#b88f42', 18],
-      [50, '#1d0a0a', 12],
-      [78, '#85221d', 26],
-      [104, '#cfa455', 6],
-      [122, '#2d0c0c', 8],
-    ];
-    for (const [inset, col, lw] of rects) {
-      ctx.strokeStyle = col;
-      ctx.lineWidth = lw;
-      ctx.strokeRect(inset, inset, w - inset * 2, h - inset * 2);
-      bCtx.strokeStyle = '#a0a0a0';
-      bCtx.lineWidth = lw * 0.6;
-      bCtx.strokeRect(inset, inset, w - inset * 2, h - inset * 2);
+    // Subtle alternating vacuum stripes
+    for (let x = 0; x < size; x += 128) {
+      ctx.fillStyle = (x / 128) % 2 === 0 ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.035)';
+      ctx.fillRect(x, 0, 128, size);
     }
-
-    // Repeating geometric border stars
-    ctx.fillStyle = '#c49b4e';
-    for (let x = 44; x < w - 44; x += 36) {
-      ctx.fillRect(x, 44, 14, 10);
-      ctx.fillRect(x, h - 54, 14, 10);
+    // Dense low-pile Berber carpet tuft fibers (speckled beige/grey/charcoal loops)
+    for (let y = 0; y < size; y += 3) {
+      for (let x = 0; x < size; x += 3) {
+        const n = rand();
+        const shade = n < 0.25 ? 74 : n < 0.72 ? 98 : 118;
+        const warm = Math.floor((rand() - 0.35) * 10);
+        ctx.fillStyle = `rgb(${shade + warm},${shade + warm - 2},${shade - 6})`;
+        ctx.fillRect(x, y, 2, 2);
+        const bv = 70 + Math.floor(rand() * 115);
+        bCtx.fillStyle = `rgb(${bv},${bv},${bv})`;
+        bCtx.fillRect(x, y, 2, 2);
+      }
     }
-    for (let y = 44; y < h - 44; y += 36) {
-      ctx.fillRect(44, y, 10, 14);
-      ctx.fillRect(w - 54, y, 10, 14);
+    // Subtle worn dark rental-carpet traffic smudges
+    for (let i = 0; i < 18; i++) {
+      const px = rand() * size, py = rand() * size, pr = 35 + rand() * 85;
+      const g = ctx.createRadialGradient(px, py, 4, px, py, pr);
+      g.addColorStop(0, 'rgba(30,28,24,0.16)'); g.addColorStop(1, 'rgba(30,28,24,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(px, py, pr, 0, Math.PI * 2); ctx.fill();
     }
-
-    // Center Medallion with intricate stepped Soviet-Persian geometry
-    ctx.save();
-    ctx.translate(w / 2, h / 2);
-    const drawDiamond = (rx, ry, fill, stroke, lw = 6) => {
-      ctx.beginPath();
-      ctx.moveTo(0, -ry);
-      ctx.lineTo(rx, 0);
-      ctx.lineTo(0, ry);
-      ctx.lineTo(-rx, 0);
-      ctx.closePath();
-      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
-      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
-    };
-    drawDiamond(290, 175, '#2b0b0b', '#c49a4e', 8);
-    drawDiamond(220, 130, '#661a18', '#dbb060', 6);
-    drawDiamond(140, 82, '#1e0808', '#c49a4e', 5);
-    drawDiamond(70, 42, '#7d241c', '#e6be6c', 4);
-    drawDiamond(28, 16, '#cfa455', null);
-    ctx.restore();
-
-    // Fine horizontal & vertical wool loom ribbing
-    for (let y = 0; y < h; y += 3) {
-      ctx.fillStyle = 'rgba(0,0,0,0.16)';
-      ctx.fillRect(0, y, w, 1);
-      bCtx.fillStyle = y % 6 === 0 ? '#989898' : '#585858';
-      bCtx.fillRect(0, y, w, 1.5);
-    }
-    addMicroGrain(ctx, w, h, 202, 0.12);
 
     return new THREE.MeshStandardMaterial({
-      map: toTex(c, { rx: 1, ry: 1, aniso }),
-      bumpMap: toTex(b, { rx: 1, ry: 1, isColor: false, aniso }),
-      bumpScale: 0.025,
-      roughness: 0.96,
+      map: toTex(c, { rx, ry, aniso }),
+      bumpMap: toTex(b, { rx, ry, isColor: false, aniso }),
+      bumpScale: 0.022,
+      roughness: 0.98,
       metalness: 0.0,
     });
   }
 
-  // 1024px Varnished Scuffed Herringbone Wooden Parquet + Bump + Gloss/Scuff Roughness Map!
-  function createParquetFloorMaterial(aniso, rx = 3, ry = 3) {
+  // Old Creaking Midwest Dark Oak Plank Floorboards + Glossy/Worn Roughness Map
+  function createOakFloorMaterial(aniso, rx = 4, ry = 4) {
     const size = 1024;
     const c = makeCanvas(size);
     const b = makeCanvas(size);
@@ -254,47 +184,38 @@
     const bCtx = b.getContext('2d');
     const rCtx = r.getContext('2d');
 
-    ctx.fillStyle = '#291a0e';
+    ctx.fillStyle = '#26170d';
     ctx.fillRect(0, 0, size, size);
     bCtx.fillStyle = '#808080';
     bCtx.fillRect(0, 0, size, size);
-    rCtx.fillStyle = '#585858'; // Semi-glossy old Soviet wood lacquer!
+    rCtx.fillStyle = '#686868';
     rCtx.fillRect(0, 0, size, size);
 
-    const rand = mulberry32(303);
-    const plankW = 128, plankH = 38;
+    const rand = mulberry32(222);
+    const plankW = 256, plankH = 44;
     for (let y = 0; y < size; y += plankH) {
-      const off = ((Math.floor(y / plankH)) % 2) * 64;
-      for (let x = -64; x < size + 64; x += plankW) {
-        const shade = 30 + Math.floor(rand() * 24);
-        ctx.fillStyle = `rgb(${shade + 18}, ${shade + 4}, ${Math.max(8, shade - 10)})`;
+      const off = Math.floor(rand() * 180);
+      for (let x = -256; x < size + 256; x += plankW) {
+        const s = 26 + Math.floor(rand() * 22);
+        ctx.fillStyle = `rgb(${s + 18}, ${s + 4}, ${Math.max(6, s - 10)})`;
         ctx.fillRect(x + off + 2, y + 2, plankW - 4, plankH - 4);
-
-        // Fine wood grain fibers along each plank
         for (let g = 0; g < 6; g++) {
-          const gy = y + 4 + rand() * (plankH - 8);
-          ctx.fillStyle = rand() > 0.5 ? 'rgba(0,0,0,0.16)' : 'rgba(130,85,40,0.12)';
-          ctx.fillRect(x + off + 3, gy, plankW - 6, 1.5);
+          ctx.fillStyle = rand() > 0.5 ? 'rgba(0,0,0,0.18)' : 'rgba(120,76,38,0.12)';
+          ctx.fillRect(x + off + 3, y + 4 + rand() * (plankH - 8), plankW - 6, 1.5);
         }
-
-        // Per-plank lacquer sheen variation (some worn matte, some glossy catching CRT light!)
-        const roughVal = 52 + Math.floor(rand() * 90);
-        rCtx.fillStyle = `rgb(${roughVal},${roughVal},${roughVal})`;
+        const rv = 48 + Math.floor(rand() * 92);
+        rCtx.fillStyle = `rgb(${rv},${rv},${rv})`;
         rCtx.fillRect(x + off + 3, y + 3, plankW - 6, plankH - 6);
 
-        // Deep dark plank bevels
-        ctx.strokeStyle = 'rgba(8, 5, 3, 0.85)';
+        ctx.strokeStyle = '#090503';
         ctx.lineWidth = 3;
         ctx.strokeRect(x + off, y, plankW, plankH);
         bCtx.strokeStyle = '#181818';
         bCtx.lineWidth = 4;
         bCtx.strokeRect(x + off, y, plankW, plankH);
-        rCtx.strokeStyle = '#e8e8e8';
-        rCtx.lineWidth = 3;
-        rCtx.strokeRect(x + off, y, plankW, plankH);
       }
     }
-    addMicroGrain(ctx, size, size, 304, 0.14);
+    addGrime(ctx, size, size, 223, 0.14);
 
     return new THREE.MeshStandardMaterial({
       map: toTex(c, { rx, ry, aniso }),
@@ -302,12 +223,45 @@
       bumpScale: 0.025,
       roughnessMap: toTex(r, { rx, ry, isColor: false, aniso }),
       roughness: 0.85,
-      metalness: 0.08,
+      metalness: 0.06,
     });
   }
 
-  // 1024px Glazed Cracked Soviet Ceramic Kitchen Tiles (Slick tile faces vs rough dark grout!)
-  function createKitchenTileMaterial(aniso, rx = 2.5, ry = 2) {
+  // Worn Midwest Country Kitchen Checkered Vinyl Floor
+  function createKitchenCheckeredMaterial(aniso, rx = 3.5, ry = 4) {
+    const size = 512;
+    const c = makeCanvas(size);
+    const r = makeCanvas(size);
+    const ctx = c.getContext('2d');
+    const rCtx = r.getContext('2d');
+    const step = 64;
+    const rand = mulberry32(333);
+
+    for (let y = 0; y < size; y += step) {
+      for (let x = 0; x < size; x += step) {
+        const light = ((x / step) + (y / step)) % 2 === 0;
+        ctx.fillStyle = light ? '#6d6858' : '#262b26';
+        ctx.fillRect(x, y, step, step);
+        ctx.strokeStyle = 'rgba(0,0,0,0.45)';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(x, y, step, step);
+        const rv = light ? 60 + Math.floor(rand() * 45) : 45 + Math.floor(rand() * 35);
+        rCtx.fillStyle = `rgb(${rv},${rv},${rv})`;
+        rCtx.fillRect(x + 2, y + 2, step - 4, step - 4);
+      }
+    }
+    addGrime(ctx, size, size, 334, 0.18);
+
+    return new THREE.MeshStandardMaterial({
+      map: toTex(c, { rx, ry, aniso }),
+      roughnessMap: toTex(r, { rx, ry, isColor: false, aniso }),
+      roughness: 0.78,
+      metalness: 0.06,
+    });
+  }
+
+  // Damp Poured-Concrete Basement Floor with Glossy Dark Water Puddles!
+  function createBasementFloorMaterial(aniso, rx = 3, ry = 3) {
     const size = 1024;
     const c = makeCanvas(size);
     const b = makeCanvas(size);
@@ -316,250 +270,345 @@
     const bCtx = b.getContext('2d');
     const rCtx = r.getContext('2d');
 
-    ctx.fillStyle = '#202220';
+    ctx.fillStyle = '#252628';
     ctx.fillRect(0, 0, size, size);
-    bCtx.fillStyle = '#141414';
+    bCtx.fillStyle = '#7c7c7c';
     bCtx.fillRect(0, 0, size, size);
-    rCtx.fillStyle = '#f0f0f0'; // Rough matte grout
+    rCtx.fillStyle = '#d8d8d8'; // Rough dry concrete
     rCtx.fillRect(0, 0, size, size);
 
-    const rand = mulberry32(404);
-    const step = 128;
-    for (let y = 0; y < size; y += step) {
-      for (let x = 0; x < size; x += step) {
-        const v = 64 + Math.floor(rand() * 18);
-        ctx.fillStyle = `rgb(${v}, ${v + 8}, ${v + 5})`;
-        ctx.fillRect(x + 5, y + 5, step - 10, step - 10);
+    const rand = mulberry32(444);
+    // Damp puddle blotches (darker albedo + super low roughness = glossy wet sheen under flashlight!)
+    for (let i = 0; i < 16; i++) {
+      const px = rand() * size, py = rand() * size, pr = 60 + rand() * 140;
+      const g1 = ctx.createRadialGradient(px, py, 10, px, py, pr);
+      g1.addColorStop(0, 'rgba(8, 10, 12, 0.58)');
+      g1.addColorStop(1, 'rgba(8, 10, 12, 0)');
+      ctx.fillStyle = g1;
+      ctx.beginPath(); ctx.arc(px, py, pr, 0, Math.PI * 2); ctx.fill();
 
-        // Raised glazed ceramic tile surface
-        bCtx.fillStyle = '#c8c8c8';
-        bCtx.fillRect(x + 6, y + 6, step - 12, step - 12);
-
-        // Glossy ceramic glaze catching sharp Minsk fridge reflections!
-        const rv = 30 + Math.floor(rand() * 34);
-        rCtx.fillStyle = `rgb(${rv},${rv},${rv})`;
-        rCtx.fillRect(x + 6, y + 6, step - 12, step - 12);
-
-        // Occasional hairline crack on aged tiles
-        if (rand() < 0.16) {
-          ctx.strokeStyle = 'rgba(18, 16, 14, 0.55)';
-          ctx.lineWidth = 1.5;
-          ctx.beginPath();
-          ctx.moveTo(x + 12, y + 14 + rand() * 40);
-          ctx.lineTo(x + step * 0.5, y + step * 0.55);
-          ctx.lineTo(x + step - 14, y + step - 16);
-          ctx.stroke();
-        }
-      }
+      const g2 = rCtx.createRadialGradient(px, py, 8, px, py, pr * 0.85);
+      g2.addColorStop(0, 'rgba(18, 18, 18, 0.95)'); // Mirror-wet puddle!
+      g2.addColorStop(1, 'rgba(216, 216, 216, 0)');
+      rCtx.fillStyle = g2;
+      rCtx.beginPath(); rCtx.arc(px, py, pr * 0.85, 0, Math.PI * 2); rCtx.fill();
     }
-    addMicroGrain(ctx, size, size, 405, 0.14);
+
+    // Cracks in concrete slab
+    ctx.strokeStyle = 'rgba(5,5,6,0.75)';
+    ctx.lineWidth = 2.5;
+    bCtx.strokeStyle = '#101010';
+    bCtx.lineWidth = 4;
+    for (let k = 0; k < 7; k++) {
+      let cx = rand() * size, cy = rand() * size;
+      ctx.beginPath(); bCtx.beginPath();
+      ctx.moveTo(cx, cy); bCtx.moveTo(cx, cy);
+      for (let s = 0; s < 6; s++) {
+        cx += (rand() - 0.5) * 140;
+        cy += (rand() - 0.5) * 140;
+        ctx.lineTo(cx, cy); bCtx.lineTo(cx, cy);
+      }
+      ctx.stroke(); bCtx.stroke();
+    }
+    addGrime(ctx, size, size, 445, 0.2);
 
     return new THREE.MeshStandardMaterial({
       map: toTex(c, { rx, ry, aniso }),
       bumpMap: toTex(b, { rx, ry, isColor: false, aniso }),
-      bumpScale: 0.03,
+      bumpScale: 0.035,
       roughnessMap: toTex(r, { rx, ry, isColor: false, aniso }),
-      roughness: 0.9,
-      metalness: 0.1,
+      roughness: 0.92,
+      metalness: 0.08,
     });
   }
 
-  // Mottled Soviet kitchen/hallway linoleum with scuff roughness
-  function createLinoleumMaterial(aniso, rx = 2, ry = 3) {
-    const size = 512;
-    const c = makeCanvas(size);
-    const r = makeCanvas(size);
-    const ctx = c.getContext('2d');
-    const rCtx = r.getContext('2d');
-    ctx.fillStyle = '#2d251b';
-    ctx.fillRect(0, 0, size, size);
-    rCtx.fillStyle = '#707070';
-    rCtx.fillRect(0, 0, size, size);
-    const rand = mulberry32(505);
-    for (let i = 0; i < 3200; i++) {
-      const x = rand() * size;
-      const y = rand() * size;
-      ctx.fillStyle = rand() > 0.5 ? 'rgba(72,60,40,0.34)' : 'rgba(14,11,8,0.45)';
-      ctx.fillRect(x, y, 2 + rand() * 6, 2 + rand() * 3);
-      rCtx.fillStyle = rand() > 0.5 ? 'rgba(40,40,40,0.3)' : 'rgba(160,160,160,0.3)';
-      rCtx.fillRect(x, y, 6 + rand() * 14, 4 + rand() * 8);
-    }
-    return new THREE.MeshStandardMaterial({
-      map: toTex(c, { rx, ry, aniso }),
-      roughnessMap: toTex(r, { rx, ry, isColor: false, aniso }),
-      roughness: 0.8,
-      metalness: 0.06,
-    });
-  }
-
-  // Dark varnished walnut Soviet Stenka wood grain
-  function createSovietWoodMaterial(aniso) {
+  // Damp Cinderblock Basement Foundation Walls
+  function createCinderblockMaterial(aniso, rx = 4, ry = 2) {
     const size = 512;
     const c = makeCanvas(size);
     const b = makeCanvas(size);
     const ctx = c.getContext('2d');
     const bCtx = b.getContext('2d');
-    ctx.fillStyle = '#24130a';
+
+    ctx.fillStyle = '#2d2f30';
     ctx.fillRect(0, 0, size, size);
-    bCtx.fillStyle = '#808080';
+    bCtx.fillStyle = '#909090';
     bCtx.fillRect(0, 0, size, size);
-    const rand = mulberry32(777);
-    for (let i = 0; i < 420; i++) {
-      const y = rand() * size;
-      ctx.fillStyle = rand() > 0.5 ? 'rgba(58, 30, 14, 0.35)' : 'rgba(8, 4, 2, 0.45)';
-      ctx.fillRect(0, y, size, 1 + rand() * 3);
-      bCtx.fillStyle = rand() > 0.5 ? '#909090' : '#6a6a6a';
-      bCtx.fillRect(0, y, size, 1.5);
+
+    const rand = mulberry32(555);
+    const bw = 128, bh = 64;
+    for (let y = 0; y < size; y += bh) {
+      const off = ((y / bh) % 2) * 64;
+      for (let x = -64; x < size + 64; x += bw) {
+        const v = 38 + Math.floor(rand() * 14);
+        ctx.fillStyle = `rgb(${v}, ${v + 2}, ${v + 3})`;
+        ctx.fillRect(x + off + 3, y + 3, bw - 6, bh - 6);
+        ctx.strokeStyle = '#121314';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(x + off, y, bw, bh);
+        bCtx.strokeStyle = '#181818';
+        bCtx.lineWidth = 6;
+        bCtx.strokeRect(x + off, y, bw, bh);
+      }
     }
+    // Mineral moisture streaks weeping down basement blocks
+    for (let i = 0; i < 12; i++) {
+      const mx = rand() * size;
+      const g = ctx.createLinearGradient(mx, 0, mx, size * 0.7);
+      g.addColorStop(0, 'rgba(10,12,10,0.52)');
+      g.addColorStop(1, 'rgba(10,12,10,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(mx, 0, 14 + rand() * 24, size * 0.7);
+    }
+    addGrime(ctx, size, size, 556, 0.22);
+
     return new THREE.MeshStandardMaterial({
-      map: toTex(c, { rx: 1, ry: 1, aniso }),
-      bumpMap: toTex(b, { rx: 1, ry: 1, isColor: false, aniso }),
-      bumpScale: 0.012,
-      roughness: 0.32, // Glossy Soviet polished lacquer!
-      metalness: 0.08,
+      map: toTex(c, { rx, ry, aniso }),
+      bumpMap: toTex(b, { rx, ry, isColor: false, aniso }),
+      bumpScale: 0.05,
+      roughness: 0.94,
+      metalness: 0.02,
     });
   }
 
-  // Glossy Aged Enamel Minsk-15 Fridge Front (MeshPhysicalMaterial with clearcoat!)
-  function createMinskFridgeMaterial(aniso) {
+  // Raw Aged Dusty Attic Timber Planks & Roof Sheathing
+  function createAtticTimberMaterial(aniso, rx = 3, ry = 3) {
+    const size = 512;
+    const c = makeCanvas(size);
+    const b = makeCanvas(size);
+    const ctx = c.getContext('2d');
+    const bCtx = b.getContext('2d');
+
+    ctx.fillStyle = '#312316';
+    ctx.fillRect(0, 0, size, size);
+    bCtx.fillStyle = '#808080';
+    bCtx.fillRect(0, 0, size, size);
+
+    const rand = mulberry32(666);
+    for (let y = 0; y < size; y += 64) {
+      const s = 34 + Math.floor(rand() * 18);
+      ctx.fillStyle = `rgb(${s + 14}, ${s + 2}, ${Math.max(8, s - 12)})`;
+      ctx.fillRect(0, y + 2, size, 60);
+      ctx.fillStyle = '#0e0905';
+      ctx.fillRect(0, y, size, 3);
+      bCtx.fillStyle = '#181818';
+      bCtx.fillRect(0, y, size, 4);
+      for (let g = 0; g < 8; g++) {
+        ctx.fillStyle = 'rgba(0,0,0,0.16)';
+        ctx.fillRect(0, y + 5 + rand() * 52, size, 1.5);
+      }
+    }
+    addGrime(ctx, size, size, 667, 0.16);
+
+    return new THREE.MeshStandardMaterial({
+      map: toTex(c, { rx, ry, aniso }),
+      bumpMap: toTex(b, { rx, ry, isColor: false, aniso }),
+      bumpScale: 0.032,
+      roughness: 0.93,
+      metalness: 0.02,
+    });
+  }
+
+  // Embroidered Ukrainian Rushnyk (traditional woven white linen with red & black geometric cross-stitch)
+  function createRushnykMaterial(aniso) {
+    const w = 512, h = 256;
+    const c = makeCanvas(w, h);
+    const ctx = c.getContext('2d');
+
+    ctx.fillStyle = '#c4baa6';
+    ctx.fillRect(0, 0, w, h);
+
+    // Traditional geometric red & black cross-stitch bands on both ends
+    const drawBand = (bx) => {
+      ctx.fillStyle = '#8c161b';
+      ctx.fillRect(bx, 0, 12, h);
+      ctx.fillRect(bx + 76, 0, 12, h);
+      ctx.fillStyle = '#1a1414';
+      ctx.fillRect(bx + 16, 0, 6, h);
+      ctx.fillRect(bx + 66, 0, 6, h);
+
+      for (let y = 24; y < h - 16; y += 36) {
+        ctx.fillStyle = '#99181e';
+        ctx.beginPath();
+        ctx.moveTo(bx + 44, y - 14);
+        ctx.lineTo(bx + 60, y);
+        ctx.lineTo(bx + 44, y + 14);
+        ctx.lineTo(bx + 28, y);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#1a1414';
+        ctx.fillRect(bx + 40, y - 4, 8, 8);
+      }
+    };
+    drawBand(28);
+    drawBand(w - 116);
+    addGrime(ctx, w, h, 701, 0.08);
+
+    return new THREE.MeshStandardMaterial({
+      map: toTex(c, { rx: 1, ry: 1, aniso }),
+      roughness: 0.95,
+      side: THREE.DoubleSide,
+    });
+  }
+
+  // Cardboard Moving Box with hand-written Sharpie label ("KHARKIV 2022" / "КНИГИ / BOOKS" / "WINTER")
+  function createMovingBoxMaterial(aniso, labelText = 'KHARKIV 2022') {
+    const size = 256;
+    const c = makeCanvas(size);
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#6c5439';
+    ctx.fillRect(0, 0, size, size);
+    // Packing tape seam across center
+    ctx.fillStyle = 'rgba(186, 166, 122, 0.55)';
+    ctx.fillRect(0, 114, size, 28);
+    ctx.strokeStyle = '#3b2b1a';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(4, 4, size - 8, size - 8);
+
+    // Handwritten Sharpie marker label
+    ctx.fillStyle = '#151412';
+    ctx.font = 'bold 24px monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText(labelText, size / 2, 84);
+    ctx.font = '16px monospace';
+    ctx.fillText('FRAGILE', size / 2, 185);
+    addGrime(ctx, size, size, labelText.length * 73, 0.14);
+
+    return new THREE.MeshStandardMaterial({
+      map: toTex(c, { rx: 1, ry: 1, aniso }),
+      roughness: 0.94,
+    });
+  }
+
+  // 1980s Beige American Whirlpool Top-Freezer Fridge with Ukrainian Magnets & Reminder Note!
+  function createWhirlpoolFridgeMaterial(aniso) {
     const w = 512, h = 1024;
     const c = makeCanvas(w, h);
     const ctx = c.getContext('2d');
 
-    ctx.fillStyle = '#b4b1a3';
+    // Classic 1980s Midwest almond/harvest-beige enamel
+    ctx.fillStyle = '#bfb69e';
     ctx.fillRect(0, 0, w, h);
 
-    // Subtle vintage fridge contour shading + bottom rust edge
-    const rust = ctx.createLinearGradient(0, h - 180, 0, h);
-    rust.addColorStop(0, 'rgba(72, 42, 22, 0)');
-    rust.addColorStop(1, 'rgba(66, 36, 18, 0.48)');
-    ctx.fillStyle = rust;
-    ctx.fillRect(0, h - 180, w, 180);
+    // Freezer seam divider near top
+    ctx.fillStyle = '#24211c';
+    ctx.fillRect(0, 300, w, 12);
 
-    // Chrome badge "МИНСК-15"
-    ctx.fillStyle = '#1f2022';
-    ctx.fillRect(96, 108, 320, 58);
-    ctx.strokeStyle = '#e0ded2';
-    ctx.lineWidth = 4;
-    ctx.strokeRect(96, 108, 320, 58);
-    ctx.fillStyle = '#eceae0';
-    ctx.font = 'bold 34px monospace';
+    // Brushed chrome Whirlpool badge
+    ctx.fillStyle = '#202224';
+    ctx.fillRect(140, 124, 232, 46);
+    ctx.strokeStyle = '#dedad0';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(140, 124, 232, 46);
+    ctx.fillStyle = '#eeeae0';
+    ctx.font = 'italic bold 26px Georgia, serif';
     ctx.textAlign = 'center';
-    ctx.fillText('МИНСК-15', w / 2, 148);
+    ctx.fillText('Whirlpool', w / 2, 155);
 
-    // Yellowed sticky note & red circular fridge magnet
+    // Little blue-and-yellow magnet & handwritten note ("COLD LAGER — STAY CALM")
     ctx.save();
-    ctx.translate(152, 390);
-    ctx.rotate(-0.07);
-    ctx.fillStyle = '#c4ae54';
-    ctx.fillRect(-74, -68, 148, 136);
-    ctx.fillStyle = '#241c10';
-    ctx.font = 'bold 21px monospace';
-    ctx.fillText('COLD BEER', 0, -18);
-    ctx.fillText('DO NOT', 0, 14);
-    ctx.fillText('DRY OUT', 0, 44);
-    ctx.fillStyle = '#992222';
-    ctx.beginPath();
-    ctx.arc(0, -54, 14, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.translate(155, 465);
+    ctx.rotate(-0.06);
+    ctx.fillStyle = '#d6c87a';
+    ctx.fillRect(-82, -74, 164, 148);
+    ctx.fillStyle = '#1f1a12';
+    ctx.font = 'bold 20px monospace';
+    ctx.fillText('COLD LAGER', 0, -18);
+    ctx.fillText('BREATHING', 0, 14);
+    ctx.fillText('DON\'T PANIC', 0, 46);
+    // Blue-and-yellow Ukrainian flag magnet holding note!
+    ctx.fillStyle = '#1c5fb8';
+    ctx.fillRect(-20, -68, 40, 13);
+    ctx.fillStyle = '#e5bc22';
+    ctx.fillRect(-20, -55, 40, 13);
     ctx.restore();
 
-    // Vintage 1998 tear-off calendar card on right side
-    ctx.fillStyle = '#d6d0be';
-    ctx.fillRect(280, 320, 150, 185);
-    ctx.fillStyle = '#8c1e1e';
-    ctx.fillRect(280, 320, 150, 42);
-    ctx.fillStyle = '#fff5e0';
-    ctx.font = 'bold 20px monospace';
-    ctx.fillText('DEC 1998', 355, 348);
-    ctx.fillStyle = '#1c1a16';
-    ctx.font = 'bold 64px monospace';
-    ctx.fillText('13', 355, 445);
+    // Midwest local clinic / emergency number slip
+    ctx.fillStyle = '#d9d6cc';
+    ctx.fillRect(284, 385, 160, 135);
+    ctx.fillStyle = '#26344a';
+    ctx.fillRect(284, 385, 160, 32);
+    ctx.fillStyle = '#eef2f8';
+    ctx.font = 'bold 15px monospace';
+    ctx.fillText('COUNTY LINE', 364, 406);
+    ctx.fillStyle = '#222';
+    ctx.font = '14px monospace';
+    ctx.fillText('WINTER STORM', 364, 444);
+    ctx.fillText('BREAKER:', 364, 474);
+    ctx.fillText('IN BASEMENT', 364, 496);
 
-    addMicroGrain(ctx, w, h, 606, 0.11);
+    addGrime(ctx, w, h, 808, 0.1);
 
     return new THREE.MeshPhysicalMaterial({
       map: toTex(c, { rx: 1, ry: 1, aniso }),
       roughness: 0.28,
-      metalness: 0.12,
+      metalness: 0.1,
       clearcoat: 0.65,
       clearcoatRoughness: 0.22,
     });
   }
 
-  // Quilted Leatherette Soviet Front Door + Tufted Pillow Bump
-  function createFrontDoorMaterial(aniso) {
-    const w = 512, h = 1024;
-    const c = makeCanvas(w, h);
-    const b = makeCanvas(w, h);
+  // Dark Varnished Oak Wood for cabinets, stair banisters, TV shell, fireplace mantel
+  function createDarkOakMaterial(aniso) {
+    const size = 512;
+    const c = makeCanvas(size);
+    const b = makeCanvas(size);
     const ctx = c.getContext('2d');
     const bCtx = b.getContext('2d');
-
-    ctx.fillStyle = '#2b1910';
-    ctx.fillRect(0, 0, w, h);
-    bCtx.fillStyle = '#b0b0b0';
-    bCtx.fillRect(0, 0, w, h);
-
-    const step = 128;
-    for (let y = 0; y <= h; y += step) {
-      for (let x = 0; x <= w; x += step) {
-        // Quilted diagonal crease grooves
-        for (const [tCtx, col, lw] of [[ctx, '#110804', 5], [bCtx, '#1a1a1a', 9]]) {
-          tCtx.strokeStyle = col;
-          tCtx.lineWidth = lw;
-          tCtx.beginPath();
-          tCtx.moveTo(x, y);
-          tCtx.lineTo(x + step, y + step);
-          tCtx.moveTo(x + step, y);
-          tCtx.lineTo(x, y + step);
-          tCtx.stroke();
-        }
-        // Brass upholstery button
-        ctx.fillStyle = '#8f7036';
-        ctx.beginPath();
-        ctx.arc(x, y, 7, 0, Math.PI * 2);
-        ctx.fill();
-      }
+    ctx.fillStyle = '#26160b';
+    ctx.fillRect(0, 0, size, size);
+    bCtx.fillStyle = '#808080';
+    bCtx.fillRect(0, 0, size, size);
+    const rand = mulberry32(909);
+    for (let i = 0; i < 420; i++) {
+      const y = rand() * size;
+      ctx.fillStyle = rand() > 0.5 ? 'rgba(64,34,16,0.34)' : 'rgba(8,4,2,0.42)';
+      ctx.fillRect(0, y, size, 1 + rand() * 3);
+      bCtx.fillStyle = rand() > 0.5 ? '#909090' : '#686868';
+      bCtx.fillRect(0, y, size, 1.5);
     }
-
     return new THREE.MeshStandardMaterial({
       map: toTex(c, { rx: 1, ry: 1, aniso }),
       bumpMap: toTex(b, { rx: 1, ry: 1, isColor: false, aniso }),
-      bumpScale: 0.045,
-      roughness: 0.62,
-      metalness: 0.12,
+      bumpScale: 0.015,
+      roughness: 0.36,
+      metalness: 0.06,
     });
   }
 
-  // Valera's glowing PC monitor showing frozen tank match
-  function createPCMonitorMaterial() {
-    const w = 512, h = 320;
-    const c = makeCanvas(w, h);
+  // Red Aged Brick Fireplace Masonry
+  function createBrickMaterial(aniso) {
+    const size = 512;
+    const c = makeCanvas(size);
+    const b = makeCanvas(size);
     const ctx = c.getContext('2d');
-    ctx.fillStyle = '#091014';
-    ctx.fillRect(0, 0, w, h);
-
-    ctx.fillStyle = '#8c1e1e';
-    ctx.fillRect(32, 28, w - 64, 64);
-    ctx.fillStyle = '#ffdfc8';
-    ctx.font = 'bold 34px monospace';
-    ctx.textAlign = 'center';
-    ctx.fillText('DEFEAT', w / 2, 72);
-
-    ctx.fillStyle = '#6da67b';
-    ctx.font = 'bold 20px monospace';
-    ctx.fillText('PROKHOROVKA // TIER VIII HEAVY', w / 2, 134);
-    ctx.fillStyle = '#b4c2b8';
-    ctx.font = '18px monospace';
-    ctx.fillText('CHAT: "valera uninstall pls"', w / 2, 186);
-    ctx.fillStyle = '#e89634';
-    ctx.font = 'bold 20px monospace';
-    ctx.fillText('GET A COLD ONE FROM MINSK-15', w / 2, 250);
-
-    return new THREE.MeshBasicMaterial({ map: toTex(c, { rx: 1, ry: 1, aniso: 4 }) });
+    const bCtx = b.getContext('2d');
+    ctx.fillStyle = '#292522';
+    ctx.fillRect(0, 0, size, size);
+    bCtx.fillStyle = '#1c1c1c';
+    bCtx.fillRect(0, 0, size, size);
+    const rand = mulberry32(919);
+    const bw = 96, bh = 38;
+    for (let y = 0; y < size; y += bh) {
+      const off = ((y / bh) % 2) * 48;
+      for (let x = -48; x < size + 48; x += bw) {
+        const r = 68 + Math.floor(rand() * 28);
+        ctx.fillStyle = `rgb(${r}, ${Math.floor(r * 0.42)}, ${Math.floor(r * 0.32)})`;
+        ctx.fillRect(x + off + 4, y + 4, bw - 8, bh - 8);
+        bCtx.fillStyle = '#b4b4b4';
+        bCtx.fillRect(x + off + 4, y + 4, bw - 8, bh - 8);
+      }
+    }
+    addGrime(ctx, size, size, 920, 0.18);
+    return new THREE.MeshStandardMaterial({
+      map: toTex(c, { rx: 1.4, ry: 1.8, aniso }),
+      bumpMap: toTex(b, { rx: 1.4, ry: 1.8, isColor: false, aniso }),
+      bumpScale: 0.045,
+      roughness: 0.92,
+    });
   }
 
-  // High-Detail LIVE PROCEDURAL CRT SCREEN (384×288 with curved glass vignette & phosphor glow!)
+  // LIVE ZENITH 1989 CRT TELEVISION SCREEN (Midwest Weather Alert -> Staring Eyes -> Attic CCTV -> Red Siren!)
   class LiveCRTScreen {
     constructor() {
       this.w = 384;
@@ -570,8 +619,8 @@
       if (THREE.SRGBColorSpace) this.texture.colorSpace = THREE.SRGBColorSpace;
       this.material = new THREE.MeshBasicMaterial({ map: this.texture });
 
-      this.mode = 'broadcast';
-      this.subtitle = 'CH-04 // LATE NIGHT';
+      this.mode = 'broadcast'; // 'broadcast' | 'eyes' | 'attic_cam' | 'red_alert' | 'off'
+      this.subtitle = 'NWS MIDWEST // SNOW ADVISORY';
       this.accum = 0;
       this.frame = 0;
     }
@@ -591,139 +640,120 @@
       const w = this.w, h = this.h;
 
       if (this.mode === 'off') {
-        ctx.fillStyle = '#050608';
+        ctx.fillStyle = '#040507';
         ctx.fillRect(0, 0, w, h);
         this.texture.needsUpdate = true;
         return;
       }
 
-      ctx.fillStyle = this.mode === 'red_alert' ? '#200305' : this.mode === 'camera' ? '#070e09' : '#08121e';
+      ctx.fillStyle = this.mode === 'red_alert' ? '#220205' : this.mode === 'attic_cam' ? '#070f09' : '#081424';
       ctx.fillRect(0, 0, w, h);
 
-      // Fine analog static snow
-      const noiseCount = this.mode === 'static' ? 2200 : 480 + Math.floor(horrorLevel * 550);
+      const noiseCount = 460 + Math.floor(horrorLevel * 650);
       for (let i = 0; i < noiseCount; i++) {
-        const nx = Math.random() * w;
-        const ny = Math.random() * h;
-        const v = Math.floor(75 + Math.random() * 180);
+        const nx = Math.random() * w, ny = Math.random() * h;
+        const v = Math.floor(70 + Math.random() * 185);
         ctx.fillStyle = this.mode === 'red_alert'
-          ? `rgba(${v}, 22, 26, 0.55)`
-          : `rgba(${v - 18}, ${v}, ${Math.min(255, v + 22)}, 0.42)`;
+          ? `rgba(${v}, 18, 22, 0.56)`
+          : `rgba(${v - 15}, ${v}, ${Math.min(255, v + 22)}, 0.4)`;
         ctx.fillRect(nx, ny, 2 + Math.random() * 4, 2);
       }
 
       if (this.mode === 'broadcast') {
-        ctx.fillStyle = 'rgba(130, 185, 240, 0.16)';
-        ctx.fillRect(0, 18, w, 32);
-        ctx.fillStyle = '#aad8ff';
-        ctx.font = 'bold 17px monospace';
-        ctx.textAlign = 'left';
-        ctx.fillText('RUBIN CH-04  LIVE', 18, 40);
-
-        const wobble = Math.sin(time * 2.4) * 5;
-        ctx.fillStyle = '#03060a';
-        ctx.beginPath();
-        ctx.arc(w / 2 + wobble, 120, 36, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.beginPath();
-        ctx.ellipse(w / 2 + wobble, 212, 74, 54, 0, Math.PI, Math.PI * 2);
-        ctx.fill();
-
-        // Glinting glasses on nocturnal anchor
-        ctx.fillStyle = '#d9eeff';
-        ctx.fillRect(w / 2 - 19 + wobble, 113, 13, 6);
-        ctx.fillRect(w / 2 + 6 + wobble, 113, 13, 6);
-      } else if (this.mode === 'eyes') {
-        const jx = (Math.random() - 0.5) * (3 + horrorLevel * 5);
-        const jy = (Math.random() - 0.5) * (2 + horrorLevel * 4);
-        const blinking = Math.sin(time * 0.68) > 0.965;
-
-        for (const side of [-1, 1]) {
-          const ex = w / 2 + side * 82 + jx;
-          const ey = 128 + jy;
-          // Dark orbital shadow around eye
-          const og = ctx.createRadialGradient(ex, ey, 16, ex, ey, 68);
-          og.addColorStop(0, 'rgba(0,0,0,0.85)');
-          og.addColorStop(1, 'rgba(0,0,0,0)');
-          ctx.fillStyle = og;
-          ctx.beginPath();
-          ctx.arc(ex, ey, 68, 0, Math.PI * 2);
-          ctx.fill();
-
-          ctx.fillStyle = '#edf3fa';
-          ctx.beginPath();
-          ctx.ellipse(ex, ey, 50, blinking ? 2.5 : 27, 0, 0, Math.PI * 2);
-          ctx.fill();
-
-          if (!blinking) {
-            const lookX = Math.sin(time * 1.2) * 8;
-            ctx.fillStyle = '#090a0e';
-            ctx.beginPath();
-            ctx.arc(ex + lookX, ey, 14, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.fillStyle = '#ff282e';
-            ctx.beginPath();
-            ctx.arc(ex + lookX, ey, 4.5, 0, Math.PI * 2);
-            ctx.fill();
-            // Wet glossy eye catchlight
-            ctx.fillStyle = '#ffffff';
-            ctx.beginPath();
-            ctx.arc(ex + lookX - 5, ey - 5, 2.5, 0, Math.PI * 2);
-            ctx.fill();
-          }
-        }
-      } else if (this.mode === 'camera') {
-        ctx.strokeStyle = 'rgba(130, 230, 155, 0.58)';
-        ctx.lineWidth = 2.5;
-        ctx.strokeRect(14, 14, w - 28, h - 28);
-
-        if (Math.floor(time * 2) % 2 === 0) {
-          ctx.fillStyle = '#ff2424';
-          ctx.beginPath();
-          ctx.arc(36, 36, 7, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        ctx.fillStyle = '#b9f0c4';
+        ctx.fillStyle = '#183868';
+        ctx.fillRect(0, 14, w, 34);
+        ctx.fillStyle = '#d4eaff';
         ctx.font = 'bold 16px monospace';
         ctx.textAlign = 'left';
-        ctx.fillText('REC  APT-29  01:47  CAM-01', 52, 42);
+        ctx.fillText('LOCAL 07 // MIDWEST WEATHER', 16, 36);
 
-        // Room silhouette & tall stalking figure standing right behind Valera's sofa!
-        ctx.strokeStyle = 'rgba(130, 210, 150, 0.35)';
-        ctx.strokeRect(72, 74, 240, 142);
-        ctx.fillStyle = 'rgba(85, 130, 95, 0.35)';
-        ctx.fillRect(102, 166, 180, 48);
-        ctx.fillStyle = '#020403';
-        ctx.fillRect(172, 78, 40, 108);
+        // Creepy silhouette newsman leaning close to camera
+        const wob = Math.sin(time * 2.2) * 5;
+        ctx.fillStyle = '#03060b';
+        ctx.beginPath(); ctx.arc(w / 2 + wob, 122, 36, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(w / 2 + wob, 214, 76, 54, 0, Math.PI, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#d4ecff';
+        ctx.fillRect(w / 2 - 18 + wob, 114, 12, 5);
+        ctx.fillRect(w / 2 + 6 + wob, 114, 12, 5);
+      } else if (this.mode === 'eyes') {
+        const jx = (Math.random() - 0.5) * (3 + horrorLevel * 6);
+        const jy = (Math.random() - 0.5) * (2 + horrorLevel * 5);
+        const blinking = Math.sin(time * 0.65) > 0.968;
+        for (const side of [-1, 1]) {
+          const ex = w / 2 + side * 82 + jx;
+          const ey = 126 + jy;
+          const og = ctx.createRadialGradient(ex, ey, 16, ex, ey, 68);
+          og.addColorStop(0, 'rgba(0,0,0,0.9)');
+          og.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = og;
+          ctx.beginPath(); ctx.arc(ex, ey, 68, 0, Math.PI * 2); ctx.fill();
+
+          ctx.fillStyle = '#eff5fc';
+          ctx.beginPath(); ctx.ellipse(ex, ey, 50, blinking ? 2 : 26, 0, 0, Math.PI * 2); ctx.fill();
+          if (!blinking) {
+            const lx = Math.sin(time * 1.1) * 9;
+            ctx.fillStyle = '#07080b';
+            ctx.beginPath(); ctx.arc(ex + lx, ey, 14, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#ff2028';
+            ctx.beginPath(); ctx.arc(ex + lx, ey, 4.5, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath(); ctx.arc(ex + lx - 5, ey - 5, 2.4, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+      } else if (this.mode === 'attic_cam') {
+        ctx.strokeStyle = 'rgba(130, 235, 160, 0.58)';
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(14, 14, w - 28, h - 28);
+        if (Math.floor(time * 2) % 2 === 0) {
+          ctx.fillStyle = '#ff2222';
+          ctx.beginPath(); ctx.arc(36, 36, 7, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.fillStyle = '#bbf2c8';
+        ctx.font = 'bold 16px monospace';
+        ctx.textAlign = 'left';
+        ctx.fillText('REC // ATTIC RAFTERS // 03:14', 52, 42);
+
+        // Pitched A-frame attic rafters silhouette + moving boxes + tall standing figure!
+        ctx.strokeStyle = 'rgba(130, 215, 150, 0.45)';
+        ctx.lineWidth = 3;
         ctx.beginPath();
-        ctx.arc(192, 68, 17, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.moveTo(40, 220); ctx.lineTo(w / 2, 58); ctx.lineTo(w - 40, 220);
+        ctx.stroke();
+
+        // Stacked moving boxes
+        ctx.fillStyle = 'rgba(85, 130, 95, 0.42)';
+        ctx.fillRect(72, 168, 56, 48);
+        ctx.fillRect(256, 174, 52, 42);
+
+        // Tall hunched horror silhouette staring straight into camera
+        ctx.fillStyle = '#020403';
+        ctx.fillRect(172, 92, 40, 124);
+        ctx.beginPath(); ctx.arc(192, 82, 18, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = '#ffffff';
-        ctx.fillRect(184, 65, 4, 4);
-        ctx.fillRect(196, 65, 4, 4);
+        ctx.fillRect(184, 79, 4, 4);
+        ctx.fillRect(196, 79, 4, 4);
       } else if (this.mode === 'red_alert') {
         ctx.fillStyle = '#ff2832';
-        ctx.font = 'bold 28px monospace';
+        ctx.font = 'bold 26px monospace';
         ctx.textAlign = 'center';
-        const msg = Math.floor(time * 3) % 2 === 0 ? 'DO NOT LOOK BACK' : 'OPEN THE FRIDGE';
-        ctx.fillText(msg, w / 2 + (Math.random() - 0.5) * 9, 140);
+        const msg = Math.floor(time * 3) % 2 === 0 ? 'AIR RAID // IT FOLLOWED YOU' : 'CHECK THE ATTIC';
+        ctx.fillText(msg, w / 2 + (Math.random() - 0.5) * 9, 136);
       }
 
       if (this.subtitle) {
-        ctx.fillStyle = 'rgba(0, 0, 0, 0.76)';
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.78)';
         ctx.fillRect(0, h - 46, w, 46);
         ctx.fillStyle = this.mode === 'red_alert' ? '#ff444c' : '#e8f4ff';
-        ctx.font = 'bold 17px monospace';
+        ctx.font = 'bold 16px monospace';
         ctx.textAlign = 'center';
         ctx.fillText(this.subtitle, w / 2, h - 17);
       }
 
-      // Curved CRT tube edge vignette + scanlines
       ctx.fillStyle = 'rgba(0, 0, 0, 0.28)';
       for (let y = 0; y < h; y += 3) ctx.fillRect(0, y, w, 1);
       const vg = ctx.createRadialGradient(w / 2, h / 2, h * 0.35, w / 2, h / 2, w * 0.65);
       vg.addColorStop(0, 'rgba(0,0,0,0)');
-      vg.addColorStop(1, 'rgba(0,0,0,0.68)');
+      vg.addColorStop(1, 'rgba(0,0,0,0.72)');
       ctx.fillStyle = vg;
       ctx.fillRect(0, 0, w, h);
 
@@ -731,17 +761,153 @@
     }
   }
 
+  // Exterior 1924 Midwest Weathered Horizontal Clapboard Timber Siding
+  function createClapboardSidingMaterial(aniso, rx = 3, ry = 2) {
+    const size = 512, c = makeCanvas(size), b = makeCanvas(size);
+    const ctx = c.getContext('2d'), bCtx = b.getContext('2d');
+    const rand = mulberry32(901);
+    const rows = 10, rh = size / rows;
+    for (let i = 0; i < rows; i++) {
+      const y = i * rh, shade = 74 + Math.floor(rand() * 14);
+      const g = ctx.createLinearGradient(0, y, 0, y + rh);
+      g.addColorStop(0, `rgb(${shade + 8},${shade + 12},${shade + 15})`);
+      g.addColorStop(0.86, `rgb(${shade - 6},${shade - 2},${shade + 2})`);
+      g.addColorStop(1, '#1a1f24');
+      ctx.fillStyle = g; ctx.fillRect(0, y, size, rh);
+      const bg = bCtx.createLinearGradient(0, y, 0, y + rh);
+      bg.addColorStop(0, '#c8c8c8'); bg.addColorStop(0.88, '#707070'); bg.addColorStop(1, '#181818');
+      bCtx.fillStyle = bg; bCtx.fillRect(0, y, size, rh);
+    }
+    addGrime(ctx, size, size, 902, 0.22);
+    return new THREE.MeshStandardMaterial({
+      map: toTex(c, { rx, ry, aniso }),
+      bumpMap: toTex(b, { rx, ry, isColor: false, aniso }),
+      bumpScale: 0.032, roughness: 0.86, metalness: 0.04,
+    });
+  }
+
+  // Weathered Frosted Timber Porch Deck Planks
+  function createPorchPlankMaterial(aniso, rx = 4, ry = 2) {
+    const size = 512, c = makeCanvas(size), b = makeCanvas(size);
+    const ctx = c.getContext('2d'), bCtx = b.getContext('2d');
+    const rand = mulberry32(911);
+    const planks = 8, ph = size / planks;
+    for (let i = 0; i < planks; i++) {
+      const y = i * ph, base = 54 + Math.floor(rand() * 16);
+      ctx.fillStyle = `rgb(${base + 6},${base + 2},${base - 4})`;
+      ctx.fillRect(0, y, size, ph - 3);
+      ctx.fillStyle = 'rgba(195,212,232,0.16)';
+      ctx.fillRect(0, y + ph - 9, size, 6); // Frost dust along plank cracks
+      ctx.fillStyle = '#0e0c0a'; ctx.fillRect(0, y + ph - 3, size, 3);
+      bCtx.fillStyle = '#a0a0a0'; bCtx.fillRect(0, y, size, ph - 3);
+      bCtx.fillStyle = '#141414'; bCtx.fillRect(0, y + ph - 3, size, 3);
+    }
+    addGrime(ctx, size, size, 912, 0.16);
+    return new THREE.MeshStandardMaterial({
+      map: toTex(c, { rx, ry, aniso }),
+      bumpMap: toTex(b, { rx, ry, isColor: false, aniso }),
+      bumpScale: 0.024, roughness: 0.88, metalness: 0.03,
+    });
+  }
+
+  // Moonlit Snow-Dusted Midwest Forest Floor Terrain
+  function createSnowGroundMaterial(aniso, rx = 14, ry = 14) {
+    const size = 512, c = makeCanvas(size), b = makeCanvas(size);
+    const ctx = c.getContext('2d'), bCtx = b.getContext('2d');
+    ctx.fillStyle = '#6f8096'; ctx.fillRect(0, 0, size, size);
+    bCtx.fillStyle = '#808080'; bCtx.fillRect(0, 0, size, size);
+    const rand = mulberry32(921);
+    for (let i = 0; i < 420; i++) {
+      const x = rand() * size, y = rand() * size, r = 6 + rand() * 34;
+      const g = ctx.createRadialGradient(x, y, 1, x, y, r);
+      const darkPatch = rand() < 0.32;
+      g.addColorStop(0, darkPatch ? 'rgba(26,34,42,0.42)' : 'rgba(196,214,234,0.28)');
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+      bCtx.fillStyle = darkPatch ? 'rgba(60,60,60,0.2)' : 'rgba(210,210,210,0.2)';
+      bCtx.beginPath(); bCtx.arc(x, y, r * 0.7, 0, Math.PI * 2); bCtx.fill();
+    }
+    return new THREE.MeshStandardMaterial({
+      map: toTex(c, { rx, ry, aniso }),
+      bumpMap: toTex(b, { rx, ry, isColor: false, aniso }),
+      bumpScale: 0.04, roughness: 0.92, metalness: 0.02,
+    });
+  }
+
+  // Custom Animated Moonlit Dark Winter River Shader (Silvery Moon Reflections + Icy Banks + Fog)
+  function createMoonlitRiverMaterial() {
+    return new THREE.ShaderMaterial({
+      uniforms: {
+        uTime: { value: 0 },
+        uMoonDir: { value: new THREE.Vector3(-0.28, 0.42, 0.86).normalize() },
+        uFogColor: { value: new THREE.Color(0x04070f) },
+        uFogDensity: { value: 0.022 },
+      },
+      vertexShader: `
+        varying vec3 vWorldPos;
+        varying vec2 vUv;
+        void main() {
+          vUv = uv;
+          vec4 wp = modelMatrix * vec4(position, 1.0);
+          vWorldPos = wp.xyz;
+          gl_Position = projectionMatrix * viewMatrix * wp;
+        }
+      `,
+      fragmentShader: `
+        uniform float uTime;
+        uniform vec3 uMoonDir;
+        uniform vec3 uFogColor;
+        uniform float uFogDensity;
+        varying vec3 vWorldPos;
+        varying vec2 vUv;
+        void main() {
+          vec2 p = vWorldPos.xz;
+          float t = uTime;
+          float w1 = sin(p.x * 1.4 + t * 1.35 + sin(p.y * 0.7) * 1.5);
+          float w2 = cos(p.y * 2.1 - t * 1.05 + p.x * 0.6);
+          float w3 = sin((p.x - p.y) * 3.4 + t * 2.1);
+          vec3 N = normalize(vec3((w1 + w3 * 0.5) * 0.075, 1.0, (w2 - w3 * 0.5) * 0.075));
+          vec3 V = normalize(cameraPosition - vWorldPos);
+          float fresnel = pow(1.0 - max(dot(N, V), 0.0), 3.2);
+          vec3 deepCol = vec3(0.014, 0.024, 0.042);
+          vec3 skyRefl = vec3(0.09, 0.15, 0.25);
+          vec3 col = mix(deepCol, skyRefl, fresnel * 0.82);
+
+          vec3 H = normalize(uMoonDir + V);
+          float moonSpec = pow(max(dot(N, H), 0.0), 72.0) * 1.85;
+          float moonShimmer = pow(max(dot(N, H), 0.0), 14.0) * 0.28;
+          col += vec3(0.76, 0.88, 1.0) * (moonSpec + moonShimmer);
+
+          float bankIce = smoothstep(0.39, 0.495, abs(vUv.y - 0.5));
+          col = mix(col, vec3(0.32, 0.40, 0.50), bankIce * 0.58);
+
+          float dist = length(cameraPosition - vWorldPos);
+          float fogFactor = 1.0 - exp(-uFogDensity * uFogDensity * dist * dist);
+          col = mix(col, uFogColor, clamp(fogFactor, 0.0, 1.0));
+          gl_FragColor = vec4(col, 1.0);
+        }
+      `,
+    });
+  }
+
   window.ODNUSHKA_TEXTURES = {
-    createDarkApartmentEnvMap,
-    createSovietWallpaperMaterial,
-    createWallCarpetMaterial,
-    createParquetFloorMaterial,
-    createKitchenTileMaterial,
-    createLinoleumMaterial,
-    createSovietWoodMaterial,
-    createMinskFridgeMaterial,
-    createFrontDoorMaterial,
-    createPCMonitorMaterial,
+    createDarkHouseEnvMap,
+    createMidwestParlorWallMaterial,
+    createLandlordCarpetMaterial,
+    createOakFloorMaterial,
+    createKitchenCheckeredMaterial,
+    createBasementFloorMaterial,
+    createCinderblockMaterial,
+    createAtticTimberMaterial,
+    createRushnykMaterial,
+    createMovingBoxMaterial,
+    createWhirlpoolFridgeMaterial,
+    createDarkOakMaterial,
+    createBrickMaterial,
+    createClapboardSidingMaterial,
+    createPorchPlankMaterial,
+    createSnowGroundMaterial,
+    createMoonlitRiverMaterial,
     LiveCRTScreen,
   };
 })();

@@ -1,0 +1,101 @@
+/* COUNTY LINE // 1924 — Diegetic Puzzle Modals, Inventory, Clue Journal & Tactile Mechanisms */
+
+#puzzle-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(4, 6, 10, 0.82);
+  backdrop-filter: blur(5px);
+  font-family: 'Courier New', Courier, monospace;
+  color: #e4ded0;
+}
+#puzzle-modal.open { display: flex; }
+
+.pm-card {
+  width: min(640px, 92vw);
+  max-height: 86vh;
+  overflow-y: auto;
+  background: linear-gradient(180deg, #13161b 0%, #0b0d11 100%);
+  border: 1px solid rgba(212, 162, 86, 0.38);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.85), inset 0 0 36px rgba(212, 162, 86, 0.05);
+  padding: 24px 26px;
+  position: relative;
+}
+.pm-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+.pm-title { font-size: 15px; letter-spacing: 0.16em; color: #e2a442; text-transform: uppercase; font-weight: bold; }
+.pm-close {
+  background: transparent; border: 1px solid rgba(255, 255, 255, 0.25); color: #ccc;
+  padding: 5px 11px; cursor: pointer; font: inherit; font-size: 11px; letter-spacing: 0.12em;
+}
+.pm-close:hover { border-color: #e2a442; color: #fff; }
+.pm-sub { font-size: 12px; color: #9aa2ad; margin-bottom: 16px; line-height: 1.5; }
+.pm-msg { margin-top: 14px; font-size: 12px; min-height: 18px; letter-spacing: 0.08em; color: #e2a442; }
+.pm-msg.ok { color: #5ce68a; }
+.pm-msg.err { color: #ff5858; }
+
+.pm-paper {
+  background: #1b1914; border: 1px solid rgba(212, 184, 132, 0.28);
+  padding: 18px 20px; white-space: pre-wrap; line-height: 1.65; font-size: 13.5px; color: #ddd2bc;
+}
+.pm-loc { font-size: 10.5px; letter-spacing: 0.18em; color: #8c96a4; margin-bottom: 10px; text-transform: uppercase; }
+
+/* Tumblers (Padlock / Safe / Clock) */
+.pm-row { display: flex; gap: 12px; justify-content: center; align-items: center; margin: 18px 0; flex-wrap: wrap; }
+.pm-dial {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  background: #0d1014; border: 1px solid rgba(226, 164, 66, 0.3); padding: 10px 14px; min-width: 68px;
+}
+.pm-digit { font-size: 32px; font-weight: bold; color: #f5e6c8; letter-spacing: 0.06em; }
+.pm-btn {
+  background: #1a2028; border: 1px solid rgba(226, 164, 66, 0.45); color: #f0e4cc;
+  padding: 8px 16px; cursor: pointer; font: inherit; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+}
+.pm-btn:hover { background: #262f3b; border-color: #f4bd60; }
+.pm-btn.primary { background: #6b4314; border-color: #e2a442; color: #fff; }
+.pm-btn.primary:hover { background: #8a561a; }
+
+/* Furnace Pressure Gauges & 200A Fuse Slots */
+.pm-gauge {
+  flex: 1; min-width: 112px; background: #0c0f13; border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 12px 10px; text-align: center;
+}
+.pm-bar-track { height: 10px; background: #1e2228; margin: 8px 0 10px; overflow: hidden; }
+.pm-bar-fill { height: 100%; transition: width 0.2s ease, background 0.2s ease; }
+.pm-slot {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  background: #0e1116; border: 1px solid rgba(255, 255, 255, 0.14); padding: 11px 14px; margin-bottom: 10px;
+}
+
+/* Analog Shortwave Radio Tuner */
+.pm-radio-readout {
+  text-align: center; font-size: 30px; letter-spacing: 0.14em; color: #ffaa44;
+  background: #090b0d; border: 1px solid rgba(255, 170, 68, 0.35); padding: 12px; margin-bottom: 12px;
+}
+.pm-slider { width: 100%; accent-color: #e2a442; cursor: pointer; height: 26px; }
+.pm-signal-meter { height: 10px; background: #171b20; margin: 10px 0 14px; border: 1px solid rgba(255, 255, 255, 0.1); }
+.pm-signal-fill { height: 100%; background: #48e582; width: 0%; transition: width 0.08s linear; }
+
+/* Inventory & Clue Journal Tabs */
+.pm-tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+.pm-tab {
+  flex: 1; background: #10141a; border: 1px solid rgba(255, 255, 255, 0.16); color: #9ea6b2;
+  padding: 9px; cursor: pointer; font: inherit; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+}
+.pm-tab.active { border-color: #e2a442; color: #fff; background: #221b12; }
+.pm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+.pm-item-card {
+  background: #0e1217; border: 1px solid rgba(255, 255, 255, 0.14); padding: 11px 13px; cursor: pointer;
+}
+.pm-item-card:hover { border-color: #e2a442; }
+.pm-item-name { font-size: 12.5px; color: #f0d7a2; font-weight: bold; margin-bottom: 5px; }
+.pm-item-desc { font-size: 11.5px; color: #9ea6b2; line-height: 1.45; }

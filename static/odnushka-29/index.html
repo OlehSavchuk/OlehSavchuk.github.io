@@ -4,47 +4,50 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>ODNUSHKA // 29m² — Late-Night Skuf Survival Horror</title>
+  <title>COUNTY LINE // 1924 — Midwest Survival Horror Mystery</title>
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/puzzles.css" />
 </head>
 <body>
   <canvas id="game-canvas"></canvas>
+  <div id="puzzle-modal"></div>
 
   <!-- ==================== IN-GAME HUD ==================== -->
   <div id="hud">
     <div class="hud-top-left">
       <div class="clock-box">
         <span id="clock-time">23:14</span>
-        <span id="clock-act">ACT I // LATE SHIFT</span>
+        <span id="clock-act">ACT I // COUNTY LINE</span>
+        <span id="location-tag" style="color:#e29d34;font-size:11px;letter-spacing:0.14em;">PARLOR (1F)</span>
       </div>
-      <div id="objective-box">Walk to the kitchen Minsk-15 fridge and drink a cold beer before you dry out.</div>
+      <div id="objective-box">Walk east across the hall to the kitchen Whirlpool fridge [E] and drink a cold lager.</div>
     </div>
 
     <div class="hud-top-right">
-      <strong>[WASD]</strong> Move &nbsp;•&nbsp; <strong>[E]</strong> Interact<br />
-      <strong>[P]</strong> Pause &nbsp;•&nbsp; <strong>[M]</strong> Mute Audio
+      <strong>[WASD]</strong> Move &nbsp;•&nbsp; <strong>[E]</strong> Interact &nbsp;•&nbsp; <strong>[F/RMB]</strong> Flashlight<br />
+      <strong>[I / TAB]</strong> Inventory &nbsp;•&nbsp; <strong>[J]</strong> Journal &nbsp;•&nbsp; <strong>[P]</strong> Pause &nbsp;•&nbsp; <strong>[M]</strong> Mute
     </div>
 
     <div id="reticle"></div>
-    <div id="interact-prompt">[E] OPEN MINSK-15 FRIDGE</div>
+    <div id="interact-prompt">[E] OPEN WHIRLPOOL FRIDGE</div>
     <div id="whisper-box"></div>
 
     <div class="beer-hud">
       <div class="beer-head">
-        <span>BLOOD-BEER LEVEL</span>
-        <span id="beer-status">78%</span>
+        <span>NERVES / COLD LAGER</span>
+        <span id="beer-status">76%</span>
       </div>
       <div class="beer-track"><div id="beer-fill"></div></div>
       <div class="beer-sub">
-        <span id="fridge-count">MINSK STOCK: 5 BEERS</span>
-        <span id="power-status">POWER: ON</span>
+        <span id="fridge-count">WHIRLPOOL: 5 LAGERS</span>
+        <span id="power-status">FLASHLIGHT [F]: OFF</span>
       </div>
     </div>
   </div>
 
-  <!-- ==================== INTERACTIVE CRT TV DIALOGUE ==================== -->
+  <!-- ==================== INTERACTIVE ZENITH CRT DIALOGUE ==================== -->
   <div id="tv-dialogue">
-    <div class="tv-speaker" id="tv-speaker">RUBIN CRT // CHANNEL 04</div>
+    <div class="tv-speaker" id="tv-speaker">ZENITH CRT // CHANNEL 07</div>
     <div id="tv-line">...</div>
     <div id="tv-choices"></div>
   </div>
@@ -52,33 +55,34 @@
   <!-- ==================== TITLE OVERLAY ==================== -->
   <div class="overlay" id="title-overlay">
     <div class="overlay-panel">
-      <div class="eyebrow">29 SQUARE METERS • FLOOR 4 • APT 29</div>
-      <h1 class="title-main">ODNUSHKA <span>// 29</span></h1>
+      <div class="eyebrow">COUNTY LINE ROAD • MIDWEST WOODS • WINTER</div>
+      <h1 class="title-main">COUNTY LINE <span>// 24</span></h1>
       <p class="desc">
-        It is 23:14 on a Tuesday. Your tank just blew up on Prokhorovka, the Minsk-15 refrigerator is humming in the kitchen,
-        and your blood-beer level is dropping fast.<br /><br />
-        Walk to the fridge. Drink cold lager so you don't die. Then talk to the glowing CRT television.<br />
-        <strong>Whatever knocks at 01:47 — do not let the apartment stay dark.</strong>
+        You fled the war in Ukraine and rented a quiet 1924 timber farmhouse deep in the Midwest pine woods by a dark moonlit river.
+        Step out onto the covered <strong>Front Porch</strong>, climb to the unpacked moving boxes in the <strong>Attic</strong>, or descend to the rattling furnace in the <strong>Basement</strong>.<br /><br />
+        Walk through the foyer and dining room to the kitchen Whirlpool for cold lager so panic doesn't take you. Talk to the glowing Zenith CRT television.
+        <strong>When the breaker trips and phantom sirens rise from the river and floorboards — don't turn off your flashlight.</strong>
       </p>
 
       <div class="controls-list">
-        <div><span>Walk Apartment</span><strong>W A S D</strong></div>
-        <div><span>Look Around</span><strong>MOUSE</strong></div>
-        <div><span>Fridge / Beer / TV / Switch</span><strong>E</strong></div>
-        <div><span>Dialogue Replies</span><strong>1 2 3 / CLICK</strong></div>
+        <div><span>Walk (House, Porch &amp; Yard)</span><strong style="white-space:nowrap;">WASD / Arrows</strong></div>
+        <div><span>Handheld Flashlight</span><strong style="white-space:nowrap;">F / RMB</strong></div>
+        <div><span>Inventory &amp; Clue Journal</span><strong style="white-space:nowrap;">I / J</strong></div>
+        <div><span>Inspect / Unlock / Interact</span><strong style="white-space:nowrap;">E</strong></div>
       </div>
 
-      <button class="btn-main" id="btn-start">STAND UP FROM THE SOFA</button>
+      <button class="btn-main" id="btn-continue" style="display:none;margin-bottom:10px;background:#1e3a28;border-color:#5ce68a;">CONTINUE NIGHT</button>
+      <button class="btn-main" id="btn-start">NEW NIGHT — STAND UP FROM SOFA</button>
     </div>
   </div>
 
   <!-- ==================== PAUSE OVERLAY ==================== -->
   <div class="overlay hidden" id="pause-overlay">
     <div class="overlay-panel">
-      <div class="eyebrow">PAUSE // APT 29</div>
+      <div class="eyebrow">PAUSE // COUNTY LINE HOUSE</div>
       <h2 class="title-main" style="font-size: 30px; margin-bottom: 18px;">PAUSED</h2>
       <p class="desc" style="margin-bottom: 22px;">
-        The Minsk-15 compressor waits patiently in the dark kitchen.
+        Snow beats softly against the frosted storm windows. Something creaks upstairs in the attic.
       </p>
       <button class="btn-main" id="btn-resume">RESUME NIGHT</button>
       <button class="btn-sec" id="btn-restart-pause">RESTART FROM 23:14</button>
@@ -89,10 +93,10 @@
   <div class="overlay hidden" id="ending-overlay">
     <div class="overlay-panel">
       <div id="ending-badge">ENDING</div>
-      <h2 class="title-main" id="ending-title" style="font-size: 30px;">TERMINAL SOBRIETY</h2>
+      <h2 class="title-main" id="ending-title" style="font-size: 30px;">OVERWHELMED</h2>
       <p class="desc" id="ending-text">...</p>
       <div style="margin-bottom: 22px; font-size: 11px; letter-spacing: 0.2em; color: var(--amber);" id="ending-stats">
-        BEERS CONSUMED: 0
+        COLD LAGERS DRUNK: 0
       </div>
       <button class="btn-main" id="btn-replay">WAKE UP AT 23:14 AGAIN</button>
     </div>
@@ -102,7 +106,19 @@
   <script src="js/textures.js"></script>
   <script src="js/postfx.js"></script>
   <script src="js/audio.js"></script>
-  <script src="js/apartment.js"></script>
+  <script src="js/puzzle_data.js"></script>
+  <script src="js/puzzle_state.js"></script>
+  <script src="js/house_core.js"></script>
+  <script src="js/house_world.js"></script>
+  <script src="js/house_furniture.js"></script>
+  <script src="js/house_ground.js"></script>
+  <script src="js/house_cellar_attic.js"></script>
+  <script src="js/house_fx_stalker.js"></script>
+  <script src="js/puzzle_props.js"></script>
+  <script src="js/puzzle_modals.js"></script>
+  <script src="js/puzzle_controller.js"></script>
+  <script src="js/story.js"></script>
+  <script src="js/horror_ai.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
