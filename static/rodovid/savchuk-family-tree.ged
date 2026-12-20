@@ -160,58 +160,59 @@
 2 CONT Raion (adjacent to Otynia). Daughter of Oleksii (@I12@); maiden
 2 CONT surname to be confirmed.
 0 @I6@ INDI
-1 NAME Mikail /Izatov/
-2 GIVN Mikail
+1 NAME Mikail Izziat ogly /Izatov/
+2 GIVN Mikail Izziat ogly
 2 SURN Izatov
-1 NAME Микаїл /Ізатов/
+1 NAME Микаіл Іззят огли /Ізатов/
 2 TYPE aka
-2 GIVN Микаїл
+2 GIVN Микаіл Іззят огли
 2 SURN Ізатов
-1 NAME Микаил /Изатов/
+1 NAME Микаил Иззят оглы /Изатов/
 2 TYPE aka
-2 GIVN Микаил
+2 GIVN Микаил Иззят оглы
 2 SURN Изатов
-1 NAME Mikhail /Izatov/
-2 TYPE aka
-2 GIVN Mikhail
-2 SURN Izatov
 1 SEX M
 1 BIRT
-2 PLAC Azerbaijan
+2 DATE 1921
+2 PLAC Baku, Azerbaijan
 1 RESI
 2 PLAC Baku, Azerbaijan
 1 RESI
 2 PLAC Belarus
+1 FAMC @F7@
 1 FAMS @F3@
-1 NOTE Maternal grandfather: Mikail (Mikhail) Izatov (Ізатов Микаїл /
-2 CONT Изатов Микаил). From Azerbaijan; lived in Baku, Azerbaijan and
+1 NOTE Maternal grandfather: Микаіл Іззят огли (Ізатов) / Микаил Иззят
+2 CONT оглы, born 1921 in Baku, Azerbaijan (м. Баку). Lived in Baku and
 2 CONT later in Belarus.
 0 @I7@ INDI
-1 NAME Maria /Pugatch/
-2 GIVN Maria
+1 NAME Maria Fedorivna /Pugatch/
+2 GIVN Maria Fedorivna
 2 SURN Pugatch
-1 NAME Maria /Izatova/
+1 NAME Maria Fedorivna /Izatova/
 2 TYPE married
-2 GIVN Maria
+2 GIVN Maria Fedorivna
 2 SURN Izatova
-1 NAME Марія /Пугач/
+1 NAME Марія Федорівна /Пугач/
 2 TYPE aka
-2 GIVN Марія
+2 GIVN Марія Федорівна
 2 SURN Пугач
-1 NAME Марія /Ізатова/
+1 NAME Марія Федорівна /Ізатова/
 2 TYPE married
-2 GIVN Марія
+2 GIVN Марія Федорівна
 2 SURN Ізатова
 1 SEX F
+1 BIRT
+2 PLAC Nyzhnii Rohachyk, Verkhnorohachytskyi Raion, Kherson Oblast, Ukraine
 1 RESI
 2 PLAC Baku, Azerbaijan
 1 RESI
 2 PLAC Belarus
 1 FAMC @F4@
 1 FAMS @F3@
-1 NOTE Maternal grandmother. Maiden surname: Pugatch (Пугач). Married
-2 CONT Mikail (Mikhail) Izatov; lived in Baku, Azerbaijan and later in
-2 CONT Belarus.
+1 NOTE Maternal grandmother: Пугач Марія Федорівна (married surname:
+2 CONT Ізатова). Born in s. Nyzhnii Rohachyk, Verkhnorohachytskyi Raion,
+2 CONT Kherson Oblast, Ukraine (с. Нижній Рогачик, Верхньорогачицький р-н,
+2 CONT Херсонська обл.). Daughter of Fedir Pugatch (@I10@).
 0 @I8@ INDI
 1 NAME Taras Yosypovych /Savchuk/
 2 GIVN Taras Yosypovych
@@ -238,15 +239,24 @@
 2 CONT Savchuk). Listed in Ukrainian business registries in Ivano-Frankivsk
 2 CONT Oblast (KVED 55.30).
 0 @I10@ INDI
-1 NAME Unknown /Pugatch/
+1 NAME Fedir /Pugatch/
+2 GIVN Fedir
 2 SURN Pugatch
-1 NAME Невідомо /Пугач/
+1 NAME Федір /Пугач/
 2 TYPE aka
+2 GIVN Федір
+2 SURN Пугач
+1 NAME Федор /Пугач/
+2 TYPE aka
+2 GIVN Федор
 2 SURN Пугач
 1 SEX M
+1 RESI
+2 PLAC Nyzhnii Rohachyk, Verkhnorohachytskyi Raion, Kherson Oblast, Ukraine
 1 FAMS @F4@
-1 NOTE Maternal great-grandfather (father of Maria née Pugatch / Пугач).
-2 CONT First name equals Maria Pugatch's patronymic.
+1 NOTE Maternal great-grandfather: Пугач Федір (Fedir Pugatch), father of
+2 CONT Пугач Марія Федорівна (@I7@), associated with s. Nyzhnii Rohachyk,
+2 CONT Verkhnorohachytskyi Raion, Kherson Oblast, Ukraine.
 0 @I11@ INDI
 1 NAME Mykola /Savchuk/
 2 GIVN Mykola
@@ -274,6 +284,19 @@
 1 NOTE Paternal great-grandfather: Oleksii (Олексій), father of Maria
 2 CONT Oleksiivna Savchuk (@I5@). His surname equals Maria Oleksiivna's
 2 CONT maiden surname.
+0 @I13@ INDI
+1 NAME Izziat //
+2 GIVN Izziat
+1 NAME Іззят //
+2 TYPE aka
+2 GIVN Іззят
+1 NAME İzzət //
+2 TYPE aka
+2 GIVN İzzət
+1 SEX M
+1 FAMS @F7@
+1 NOTE Maternal great-grandfather: Іззят (İzzət / Иззят), father of
+2 CONT Микаіл Іззят огли (@I6@, b. 1921, Baku).
 0 @F1@ FAM
 1 HUSB @I2@
 1 WIFE @I3@
@@ -302,4 +325,8 @@
 1 HUSB @I12@
 1 CHIL @I5@
 1 NOTE Paternal great-grandparents' family (Maria Oleksiivna's parents).
+0 @F7@ FAM
+1 HUSB @I13@
+1 CHIL @I6@
+1 NOTE Maternal great-grandparents' family (parents of Mikail Izziat ogly).
 0 TRLR
