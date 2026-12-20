@@ -68,7 +68,7 @@
 1 FAMS @F1@
 1 NOTE Born 21.11.1952 in Kolomyia (parents taught in Uhornyky, Kolomyia
 2 CONT Raion, 3 km from Otynia). Exact DOB and spelling confirmed via
-2 CONT Civil Birth Act No. 591. Brothers: Taras and Roman Savchuk.
+2 CONT Civil Birth Act No. 591. Brothers: Taras and Mykhailo Savchuk.
 0 @I3@ INDI
 1 NAME Sevil Mykailivna /Izatova/
 2 GIVN Sevil Mykailivna
@@ -251,18 +251,20 @@
 1 NOTE Paternal uncle (son of Yosyp Mykolaiovych and Maria Oleksiivna
 2 CONT Savchuk).
 0 @I9@ INDI
-1 NAME Roman Yosypovych /Savchuk/
-2 GIVN Roman Yosypovych
+1 NAME Mykhailo Yosypovych /Savchuk/
+2 GIVN Mykhailo Yosypovych
 2 SURN Savchuk
-1 NAME Роман Йосипович /Савчук/
+1 NAME Михайло Йосипович /Савчук/
 2 TYPE aka
-2 GIVN Роман Йосипович
+2 GIVN Михайло Йосипович
 2 SURN Савчук
 1 SEX M
 1 FAMC @F2@
 1 NOTE Paternal uncle (son of Yosyp Mykolaiovych and Maria Oleksiivna
-2 CONT Savchuk). Listed in Ukrainian business registries in Ivano-Frankivsk
-2 CONT Oblast (KVED 55.30).
+2 CONT Savchuk; brother of Volodymyr and Taras Savchuk). Documented in
+2 CONT Ukrainian EDR registry as co-founder of TOV SAVCHUK K LTD (EDRPOU
+2 CONT 13650550, Ivano-Frankivsk, vul. Vovchynetska, 184) alongside Sevil
+2 CONT Mykailivna Savchuk and Maria Oleksiivna Savchuk.
 0 @I10@ INDI
 1 NAME Fedir /Pugatch/
 2 GIVN Fedir
