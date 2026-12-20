@@ -1,7 +1,7 @@
 0 HEAD
 1 SOUR SavchukFamilyTree
 2 NAME Savchuk Family Tree Builder
-2 VERS 1.4
+2 VERS 1.5
 1 DEST ANY
 1 DATE 20 DEC 2026
 1 SUBM @SUBM1@
@@ -31,6 +31,14 @@
 1 NOTE Four archival geophysical reports (1954-1957 field seasons) authored
 2 CONT by Иззят Микаил Оглы / МИКАИЛ И.О. for Tuymazy Gas-Logging Parties
 2 CONT No. 19/54, 16/55, and 25/57 in Bashkir ASSR.
+0 @S4@ SOUR
+1 TITL Національний банк репресованих України (ID=103741)
+1 AUTH Реабілітовані історією. Дніпропетровська область
+1 PUBL https://www.reabit.org.ua/nbr/?ID=103741
+1 NOTE ПУГАЧ Федір Леонтійович (1904 р.н., с. Топчине Царичанського р-ну
+2 CONT Дніпропетровської обл.), селянин, хлібороб-одноосібник. Заарешт.
+2 CONT 18.05.1931 р., звинувачений в а/рад. агітації, засланий до
+2 CONT Північного краю на 3 р. Реабілітований 17.01.1990 р.
 0 @I1@ INDI
 1 NAME Oleh Volodymyrovych /Savchuk/
 2 GIVN Oleh Volodymyrovych
@@ -191,6 +199,7 @@
 2 DATE FROM 1954 TO 1958
 2 PLAC Bashkir ASSR, Russia
 2 SOUR @S3@
+1 OCCU Staff / Faculty at Peoples' Friendship University (UDN / RUDN)
 1 RESI
 2 PLAC Baku, Azerbaijan
 1 RESI
@@ -207,8 +216,9 @@
 2 CONT 124827/1956, 471907/1956, 471915/1958) under Иззят Микаил Оглы and
 2 CONT МИКАИЛ И.О. as author of Tuymazy Gas-Logging Party reports (Nos.
 2 CONT 19/54, 16/55, 25/57) at Bashkir Geophysical Trust / Trust
-2 CONT Bashneftegeofizika in Bashkir ASSR (1954-1958). Also lived in Baku
-2 CONT and later in Belarus.
+2 CONT Bashneftegeofizika in Bashkir ASSR (1954-1958). Worked at Peoples'
+2 CONT Friendship University (Університет дружби народів / УДН). Also lived
+2 CONT in Baku and Belarus.
 0 @I7@ INDI
 1 NAME Maria Fedorivna /Pugatch/
 2 GIVN Maria Fedorivna
@@ -237,7 +247,7 @@
 1 NOTE Maternal grandmother: Пугач Марія Федорівна (married surname:
 2 CONT Ізатова). Born in s. Nyzhnii Rohachyk, Verkhnorohachytskyi Raion,
 2 CONT Kherson Oblast, Ukraine (с. Нижній Рогачик, Верхньорогачицький р-н,
-2 CONT Херсонська обл.). Daughter of Fedir Pugatch (@I10@).
+2 CONT Херсонська обл.). Daughter of Fedir Leontiiovych Pugatch (@I10@).
 0 @I8@ INDI
 1 NAME Taras Yosypovych /Savchuk/
 2 GIVN Taras Yosypovych
@@ -266,24 +276,35 @@
 2 CONT 13650550, Ivano-Frankivsk, vul. Vovchynetska, 184) alongside Sevil
 2 CONT Mykailivna Savchuk and Maria Oleksiivna Savchuk.
 0 @I10@ INDI
-1 NAME Fedir /Pugatch/
-2 GIVN Fedir
+1 NAME Fedir Leontiiovych /Pugatch/
+2 GIVN Fedir Leontiiovych
 2 SURN Pugatch
-1 NAME Федір /Пугач/
+1 NAME Федір Леонтійович /Пугач/
 2 TYPE aka
-2 GIVN Федір
+2 GIVN Федір Леонтійович
 2 SURN Пугач
-1 NAME Федор /Пугач/
+1 NAME Федор Леонтьевич /Пугач/
 2 TYPE aka
-2 GIVN Федор
+2 GIVN Федор Леонтьевич
 2 SURN Пугач
 1 SEX M
-1 RESI
-2 PLAC Nyzhnii Rohachyk, Verkhnorohachytskyi Raion, Kherson Oblast, Ukraine
+1 BIRT
+2 DATE 1904
+2 PLAC Topchyne, Tsarychanka Raion, Dnipropetrovsk Oblast, Ukraine
+2 SOUR @S4@
+1 EVEN Arrested and exiled to Northern Krai for 3 years
+2 TYPE Political Repression
+2 DATE 18 MAY 1931
+2 PLAC Topchyne, Tsarychanka Raion, Dnipropetrovsk Oblast, Ukraine
+2 SOUR @S4@
+1 FAMC @F8@
 1 FAMS @F4@
-1 NOTE Maternal great-grandfather: Пугач Федір (Fedir Pugatch), father of
-2 CONT Пугач Марія Федорівна (@I7@), associated with s. Nyzhnii Rohachyk,
-2 CONT Verkhnorohachytskyi Raion, Kherson Oblast, Ukraine.
+1 NOTE Maternal great-grandfather: Пугач Федір Леонтійович (b. 1904 in s.
+2 CONT Topchyne, Tsarychanka Raion, Dnipropetrovsk Oblast). Independent
+2 CONT farmer (хлібороб-одноосібник), arrested 18.05.1931 on anti-Soviet
+2 CONT agitation charges and exiled to Northern Krai for 3 years;
+2 CONT rehabilitated 17.01.1990 (reabit.org.ua ID=103741). Son of Leontii
+2 CONT Pugatch (@I14@), father of Maria Fedorivna Pugatch (@I7@).
 0 @I11@ INDI
 1 NAME Mykola /Savchuk/
 2 GIVN Mykola
@@ -324,6 +345,27 @@
 1 FAMS @F7@
 1 NOTE Maternal great-grandfather: Іззят (İzzət / Иззят), father of
 2 CONT Микаіл Іззят огли (@I6@, b. 28.04.1921, Baku).
+0 @I14@ INDI
+1 NAME Leontii /Pugatch/
+2 GIVN Leontii
+2 SURN Pugatch
+1 NAME Леонтій /Пугач/
+2 TYPE aka
+2 GIVN Леонтій
+2 SURN Пугач
+1 NAME Леонтий /Пугач/
+2 TYPE aka
+2 GIVN Леонтий
+2 SURN Пугач
+1 SEX M
+1 RESI
+2 PLAC Topchyne, Novomoskovsk Uyezd / Tsarychanka Raion, Dnipropetrovsk Oblast
+1 FAMS @F8@
+1 NOTE Maternal great-great-grandfather (5th generation): Пугач Леонтій
+2 CONT (Leontii Pugatch), father of Пугач Федір Леонтійович (@I10@, b.
+2 CONT 1904, s. Topchyne). Digitized parish metrical books of Uspenska
+2 CONT Church, s. Topchyne (1893-1923) are preserved in DADnO, Fond 193,
+2 CONT Opys 4, Spravy 205, 747, 748.
 0 @F1@ FAM
 1 HUSB @I2@
 1 WIFE @I3@
@@ -356,4 +398,9 @@
 1 HUSB @I13@
 1 CHIL @I6@
 1 NOTE Maternal great-grandparents' family (parents of Mikail Izziat ogly).
+0 @F8@ FAM
+1 HUSB @I14@
+1 CHIL @I10@
+1 NOTE Maternal great-great-grandparents' family (parents of Fedir
+2 CONT Leontiiovych Pugatch).
 0 TRLR
