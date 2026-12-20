@@ -61,38 +61,37 @@
 2 CONT Raion, 3 km from Otynia). Exact DOB and spelling confirmed via
 2 CONT Civil Birth Act No. 591. Brothers: Taras and Roman Savchuk.
 0 @I3@ INDI
-1 NAME Sevil Mykhailivna /Iziatova/
-2 GIVN Sevil Mykhailivna
-2 SURN Iziatova
+1 NAME Sevil Mykailivna /Izatova/
+2 GIVN Sevil Mykailivna
+2 SURN Izatova
 1 NAME Sevil Mykhailivna /Savchuk/
 2 TYPE married
 2 GIVN Sevil Mykhailivna
 2 SURN Savchuk
+1 NAME Севіль Микаїлівна /Ізатова/
+2 TYPE aka
+2 GIVN Севіль Микаїлівна
+2 SURN Ізатова
 1 NAME Севіль Михаїлівна /Савчук/
 2 TYPE married
 2 GIVN Севіль Михаїлівна
 2 SURN Савчук
 1 NAME Севіль Микаїлівна /Савчук/
-2 TYPE aka
+2 TYPE married
 2 GIVN Севіль Микаїлівна
 2 SURN Савчук
-1 NAME Севіль Михаїлівна /Ізятова/
-2 TYPE aka
-2 GIVN Севіль Михаїлівна
-2 SURN Ізятова
 1 SEX F
 1 BIRT
 2 DATE 24 JUL 1954
-2 PLAC Oktiabrsk (unconfirmed)
+2 PLAC Belebey, Bashkir ASSR, Russia
 2 SOUR @S1@
 1 FAMC @F3@
 1 FAMS @F1@
-1 NOTE Born 24.07.1954 (verified via Civil Birth Act No. 591; also listed
-2 CONT in Ukrainian EDR company ТОВ "САВЧУК К" ЛТД, EDRPOU 13650550, as
-2 CONT Савчук Севіль Микаїлівна). Maiden surname: Iziatova (Ізятова /
-2 CONT Изятова), daughter of Mikhail (Mikayil) Iziatov and Maria née
-2 CONT Pugatch. Birthplace reported by family memory as "Oktiabrsk" (exact
-2 CONT city/republic unconfirmed).
+1 NOTE Born 24.07.1954 in Belebey, Bashkir ASSR (м. Белебей, Башкирська
+2 CONT АРСР / г. Белебей, Башкирская АССР). Maiden name: Ізатова Севіль
+2 CONT Микаїлівна (Изатова Севиль Микаиловна). Recorded in Civil Birth Act
+2 CONT No. 591 as Савчук Севіль Михаїлівна and in EDRPOU 13650550 as
+2 CONT Савчук Севіль Микаїлівна.
 0 @I4@ INDI
 1 NAME Yosyp Mykolaiovych /Savchuk/
 2 GIVN Yosyp Mykolaiovych
@@ -161,21 +160,21 @@
 2 CONT Raion (adjacent to Otynia). Daughter of Oleksii (@I12@); maiden
 2 CONT surname to be confirmed.
 0 @I6@ INDI
-1 NAME Mikhail /Iziatov/
+1 NAME Mikail /Izatov/
+2 GIVN Mikail
+2 SURN Izatov
+1 NAME Микаїл /Ізатов/
+2 TYPE aka
+2 GIVN Микаїл
+2 SURN Ізатов
+1 NAME Микаил /Изатов/
+2 TYPE aka
+2 GIVN Микаил
+2 SURN Изатов
+1 NAME Mikhail /Izatov/
+2 TYPE aka
 2 GIVN Mikhail
-2 SURN Iziatov
-1 NAME Михаил /Изятов/
-2 TYPE aka
-2 GIVN Михаил
-2 SURN Изятов
-1 NAME Михаїл /Ізятов/
-2 TYPE aka
-2 GIVN Михаїл
-2 SURN Ізятов
-1 NAME Mikayil /Izyatov/
-2 TYPE aka
-2 GIVN Mikayil
-2 SURN Izyatov
+2 SURN Izatov
 1 SEX M
 1 BIRT
 2 PLAC Azerbaijan
@@ -184,25 +183,25 @@
 1 RESI
 2 PLAC Belarus
 1 FAMS @F3@
-1 NOTE Maternal grandfather: Mikhail (Mikayil) Iziatov (Михаил / Микаил
-2 CONT Изятов). From Azerbaijan; lived in Baku, Azerbaijan and later in
-2 CONT Belarus (town reported in family memory as "Gostemel").
+1 NOTE Maternal grandfather: Mikail (Mikhail) Izatov (Ізатов Микаїл /
+2 CONT Изатов Микаил). From Azerbaijan; lived in Baku, Azerbaijan and
+2 CONT later in Belarus.
 0 @I7@ INDI
 1 NAME Maria /Pugatch/
 2 GIVN Maria
 2 SURN Pugatch
-1 NAME Maria /Iziatova/
+1 NAME Maria /Izatova/
 2 TYPE married
 2 GIVN Maria
-2 SURN Iziatova
+2 SURN Izatova
 1 NAME Марія /Пугач/
 2 TYPE aka
 2 GIVN Марія
 2 SURN Пугач
-1 NAME Мария /Изятова/
+1 NAME Марія /Ізатова/
 2 TYPE married
-2 GIVN Мария
-2 SURN Изятова
+2 GIVN Марія
+2 SURN Ізатова
 1 SEX F
 1 RESI
 2 PLAC Baku, Azerbaijan
@@ -211,7 +210,8 @@
 1 FAMC @F4@
 1 FAMS @F3@
 1 NOTE Maternal grandmother. Maiden surname: Pugatch (Пугач). Married
-2 CONT Mikhail Iziatov; lived in Baku, Azerbaijan and later in Belarus.
+2 CONT Mikail (Mikhail) Izatov; lived in Baku, Azerbaijan and later in
+2 CONT Belarus.
 0 @I8@ INDI
 1 NAME Taras Yosypovych /Savchuk/
 2 GIVN Taras Yosypovych
@@ -289,7 +289,7 @@
 1 HUSB @I6@
 1 WIFE @I7@
 1 CHIL @I3@
-1 NOTE Maternal grandparents' family (Iziatov - Pugatch).
+1 NOTE Maternal grandparents' family (Izatov - Pugatch).
 0 @F4@ FAM
 1 HUSB @I10@
 1 CHIL @I7@
