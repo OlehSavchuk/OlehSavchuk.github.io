@@ -1,0 +1,24 @@
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var path = '/' + 'rodovid' + '/';
+  // Keyboard shortcut: Alt + Shift + R
+  document.addEventListener('keydown', function (e) {
+    if (e.altKey && e.shiftKey && (e.code === 'KeyR' || e.key === 'R' || e.key === 'r')) {
+      window.location.href = path;
+    }
+  });
+  // Subtle hidden dot in the page footer (no <a href> so crawlers never discover it)
+  var footer = document.querySelector('footer');
+  if (footer) {
+    var dot = document.createElement('span');
+    dot.textContent = '·';
+    dot.setAttribute('aria-hidden', 'true');
+    dot.style.cssText = 'display:inline-block;margin-left:6px;opacity:0.22;cursor:pointer;user-select:none;font-size:14px;transition:opacity .2s;';
+    dot.addEventListener('mouseenter', function () { dot.style.opacity = '0.7'; });
+    dot.addEventListener('mouseleave', function () { dot.style.opacity = '0.22'; });
+    dot.addEventListener('click', function () { window.location.href = path; });
+    var target = footer.querySelector('p') || footer;
+    target.appendChild(dot);
+  }
+});
+</script>

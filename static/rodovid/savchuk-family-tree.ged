@@ -1,0 +1,296 @@
+0 HEAD
+1 SOUR SavchukFamilyTree
+2 NAME Savchuk Family Tree Builder
+2 VERS 1.3
+1 DEST ANY
+1 DATE 20 DEC 2026
+1 SUBM @SUBM1@
+1 FILE savchuk-family-tree.ged
+1 GEDC
+2 VERS 5.5.1
+2 FORM LINEAGE-LINKED
+1 CHAR UTF-8
+0 @SUBM1@ SUBM
+1 NAME Oleh Volodymyrovych Savchuk
+0 @S1@ SOUR
+1 TITL Актовий запис про народження № 591 від 10.04.1997 (Дія / ДРАЦС)
+1 AUTH Відділ ДРАЦС Івано-Франківського міського управління юстиції
+1 PUBL Свідоцтво про народження І-НМ 083061, видане 10.04.1997
+1 NOTE Official Ukrainian civil birth record digital extract via Diia
+2 CONT (20.12.2026). National tax IDs (РНОКПП) intentionally omitted.
+0 @S2@ SOUR
+1 TITL Історія Угорницької школи (список вчителів та архів 1980 р.)
+1 AUTH Мирослав Дубей (numizmat.org.ua) / Вікіпедія: Угорники
+1 NOTE Documents Yosyp Mykolaiovych Savchuk (Russian language & literature
+2 CONT teacher, union committee chair in 1980 photo) and Maria Oleksiivna
+2 CONT Savchuk (primary school teacher) at Uhornyky school, Kolomyia Raion.
+0 @I1@ INDI
+1 NAME Oleh Volodymyrovych /Savchuk/
+2 GIVN Oleh Volodymyrovych
+2 SURN Savchuk
+1 NAME Олег Володимирович /Савчук/
+2 TYPE aka
+2 GIVN Олег Володимирович
+2 SURN Савчук
+1 SEX M
+1 BIRT
+2 DATE 7 APR 1997
+2 PLAC Ivano-Frankivsk, Ivano-Frankivsk Oblast, Ukraine
+2 SOUR @S1@
+1 FAMC @F1@
+1 NOTE Primary subject. Born 07.04.1997 in Ivano-Frankivsk, Ukraine.
+2 CONT Verified by Civil Birth Act No. 591 (10.04.1997), Certificate
+2 CONT І-НМ 083061.
+0 @I2@ INDI
+1 NAME Volodymyr Yosypovych /Savchuk/
+2 GIVN Volodymyr Yosypovych
+2 SURN Savchuk
+1 NAME Володимир Йосипович /Савчук/
+2 TYPE aka
+2 GIVN Володимир Йосипович
+2 SURN Савчук
+1 SEX M
+1 BIRT
+2 DATE 21 NOV 1952
+2 PLAC Kolomyia, Ivano-Frankivsk Oblast, Ukraine
+2 SOUR @S1@
+1 DEAT Y
+1 FAMC @F2@
+1 FAMS @F1@
+1 NOTE Born 21.11.1952 in Kolomyia (parents taught in Uhornyky, Kolomyia
+2 CONT Raion, 3 km from Otynia). Exact DOB and spelling confirmed via
+2 CONT Civil Birth Act No. 591. Brothers: Taras and Roman Savchuk.
+0 @I3@ INDI
+1 NAME Sevil Mykhailivna /Iziatova/
+2 GIVN Sevil Mykhailivna
+2 SURN Iziatova
+1 NAME Sevil Mykhailivna /Savchuk/
+2 TYPE married
+2 GIVN Sevil Mykhailivna
+2 SURN Savchuk
+1 NAME Севіль Михаїлівна /Савчук/
+2 TYPE married
+2 GIVN Севіль Михаїлівна
+2 SURN Савчук
+1 NAME Севіль Микаїлівна /Савчук/
+2 TYPE aka
+2 GIVN Севіль Микаїлівна
+2 SURN Савчук
+1 NAME Севіль Михаїлівна /Ізятова/
+2 TYPE aka
+2 GIVN Севіль Михаїлівна
+2 SURN Ізятова
+1 SEX F
+1 BIRT
+2 DATE 24 JUL 1954
+2 PLAC Oktyabrsky, Bashkortostan, Russia
+2 SOUR @S1@
+1 FAMC @F3@
+1 FAMS @F1@
+1 NOTE Born 24.07.1954 (verified via Civil Birth Act No. 591; also listed
+2 CONT in Ukrainian EDR company ТОВ "САВЧУК К" ЛТД, EDRPOU 13650550, as
+2 CONT Савчук Севіль Микаїлівна). Maiden surname: Iziatova (Ізятова /
+2 CONT Изятова), daughter of Mikhail (Mikayil) Iziatov and Maria née
+2 CONT Pugatch. Probable birthplace: Oktyabrsky, Bashkortostan, Russia
+2 CONT (founded 1946) or Aktyubinsk (Aktobe), Kazakhstan.
+0 @I4@ INDI
+1 NAME Yosyp Mykolaiovych /Savchuk/
+2 GIVN Yosyp Mykolaiovych
+2 SURN Savchuk
+1 NAME Йосип Миколайович /Савчук/
+2 TYPE aka
+2 GIVN Йосип Миколайович
+2 SURN Савчук
+1 NAME Józef /Sawczuk/
+2 TYPE aka
+2 GIVN Józef
+2 SURN Sawczuk
+1 SEX M
+1 OCCU Teacher of Russian language and literature; school union chair
+2 PLAC Uhornyky, Kolomyia Raion, Ivano-Frankivsk Oblast, Ukraine
+2 SOUR @S2@
+1 RESI
+2 PLAC Uhornyky, Kolomyia Raion, Ivano-Frankivsk Oblast, Ukraine
+2 SOUR @S2@
+1 DEAT Y
+1 OBJE
+2 FORM webp
+2 TITL Савчук Йосип Миколайович — Portrait (Uhornyky School Archive)
+2 FILE https://numizmat.org.ua/wp-content/uploads/2026/08/savchuk_y_m.webp
+1 OBJE
+2 FORM webp
+2 TITL Батьківські збори, 1980 рік — Савчук Й.М. за трибуною
+2 FILE https://numizmat.org.ua/wp-content/uploads/2022/09/1980.png.webp
+1 FAMC @F5@
+1 FAMS @F2@
+1 NOTE Paternal grandfather: Yosyp Mykolaiovych Savchuk (Савчук Йосип
+2 CONT Миколайович). Taught post-war in Strupkiv (near Otynia) alongside
+2 CONT Mykhailo Smoliak (facing attempted Soviet prosecution over that
+2 CONT friendship), then taught Russian language & literature at Uhornyky
+2 CONT school from at least 1963 through 1980+ and chaired the school
+2 CONT trade union committee. Built a house in Uhornyky before passing
+2 CONT away prematurely from severe illness. Remembered in village memoirs
+2 CONT (numizmat.org.ua/photos/ugornyky-nkvs/) as "a calm, balanced, kind
+2 CONT person who treated students like a father while being demanding."
+0 @I5@ INDI
+1 NAME Maria Oleksiivna //
+2 GIVN Maria Oleksiivna
+1 NAME Maria Oleksiivna /Savchuk/
+2 TYPE married
+2 GIVN Maria Oleksiivna
+2 SURN Savchuk
+1 NAME Марія Олексіївна /Савчук/
+2 TYPE married
+2 GIVN Марія Олексіївна
+2 SURN Савчук
+1 SEX F
+1 OCCU Primary school teacher
+2 PLAC Uhornyky, Kolomyia Raion, Ivano-Frankivsk Oblast, Ukraine
+2 SOUR @S2@
+1 RESI
+2 PLAC Uhornyky, Kolomyia Raion, Ivano-Frankivsk Oblast, Ukraine
+2 SOUR @S2@
+1 OBJE
+2 FORM webp
+2 TITL Савчук Марія Олексіївна — Portrait (Uhornyky School Archive)
+2 FILE https://numizmat.org.ua/wp-content/uploads/2026/08/savchuk_m_o.webp
+1 FAMC @F6@
+1 FAMS @F2@
+1 NOTE Paternal grandmother: Maria Oleksiivna Savchuk (Савчук Марія
+2 CONT Олексіївна). Primary school teacher at Uhornyky school, Kolomyia
+2 CONT Raion (adjacent to Otynia). Daughter of Oleksii (@I12@); maiden
+2 CONT surname to be confirmed.
+0 @I6@ INDI
+1 NAME Mikhail /Iziatov/
+2 GIVN Mikhail
+2 SURN Iziatov
+1 NAME Михаил /Изятов/
+2 TYPE aka
+2 GIVN Михаил
+2 SURN Изятов
+1 NAME Михаїл /Ізятов/
+2 TYPE aka
+2 GIVN Михаїл
+2 SURN Ізятов
+1 NAME Mikayil /Izyatov/
+2 TYPE aka
+2 GIVN Mikayil
+2 SURN Izyatov
+1 SEX M
+1 FAMS @F3@
+1 NOTE Maternal grandfather: Mikhail (Mikayil) Iziatov (Михаил / Микаил
+2 CONT Изятов; Ukrainian: Михаїл / Микаїл Ізятов). Daughter Sevil's
+2 CONT patronymic appears as "Михаїлівна" in Civil Birth Act No. 591 and
+2 CONT "Микаїлівна" in EDRPOU 13650550.
+0 @I7@ INDI
+1 NAME Maria /Pugatch/
+2 GIVN Maria
+2 SURN Pugatch
+1 NAME Maria /Iziatova/
+2 TYPE married
+2 GIVN Maria
+2 SURN Iziatova
+1 NAME Марія /Пугач/
+2 TYPE aka
+2 GIVN Марія
+2 SURN Пугач
+1 NAME Мария /Изятова/
+2 TYPE married
+2 GIVN Мария
+2 SURN Изятова
+1 SEX F
+1 FAMC @F4@
+1 FAMS @F3@
+1 NOTE Maternal grandmother. Confirmed maiden surname: Pugatch (Пугач /
+2 CONT Puhach). Married Mikhail Iziatov.
+0 @I8@ INDI
+1 NAME Taras Yosypovych /Savchuk/
+2 GIVN Taras Yosypovych
+2 SURN Savchuk
+1 NAME Тарас Йосипович /Савчук/
+2 TYPE aka
+2 GIVN Тарас Йосипович
+2 SURN Савчук
+1 SEX M
+1 FAMC @F2@
+1 NOTE Paternal uncle (son of Yosyp Mykolaiovych and Maria Oleksiivna
+2 CONT Savchuk).
+0 @I9@ INDI
+1 NAME Roman Yosypovych /Savchuk/
+2 GIVN Roman Yosypovych
+2 SURN Savchuk
+1 NAME Роман Йосипович /Савчук/
+2 TYPE aka
+2 GIVN Роман Йосипович
+2 SURN Савчук
+1 SEX M
+1 FAMC @F2@
+1 NOTE Paternal uncle (son of Yosyp Mykolaiovych and Maria Oleksiivna
+2 CONT Savchuk). Listed in Ukrainian business registries in Ivano-Frankivsk
+2 CONT Oblast (KVED 55.30).
+0 @I10@ INDI
+1 NAME Unknown /Pugatch/
+2 SURN Pugatch
+1 NAME Невідомо /Пугач/
+2 TYPE aka
+2 SURN Пугач
+1 SEX M
+1 FAMS @F4@
+1 NOTE Maternal great-grandfather (father of Maria née Pugatch / Пугач).
+2 CONT First name equals Maria Pugatch's patronymic.
+0 @I11@ INDI
+1 NAME Mykola /Savchuk/
+2 GIVN Mykola
+2 SURN Savchuk
+1 NAME Микола /Савчук/
+2 TYPE aka
+2 GIVN Микола
+2 SURN Савчук
+1 NAME Mikołaj /Sawczuk/
+2 TYPE aka
+2 GIVN Mikołaj
+2 SURN Sawczuk
+1 SEX M
+1 FAMS @F5@
+1 NOTE Paternal great-grandfather: Mykola Savchuk (Савчук Микола), father
+2 CONT of Yosyp Mykolaiovych Savchuk (@I4@).
+0 @I12@ INDI
+1 NAME Oleksii //
+2 GIVN Oleksii
+1 NAME Олексій //
+2 TYPE aka
+2 GIVN Олексій
+1 SEX M
+1 FAMS @F6@
+1 NOTE Paternal great-grandfather: Oleksii (Олексій), father of Maria
+2 CONT Oleksiivna Savchuk (@I5@). His surname equals Maria Oleksiivna's
+2 CONT maiden surname.
+0 @F1@ FAM
+1 HUSB @I2@
+1 WIFE @I3@
+1 CHIL @I1@
+0 @F2@ FAM
+1 HUSB @I4@
+1 WIFE @I5@
+1 CHIL @I2@
+1 CHIL @I8@
+1 CHIL @I9@
+1 NOTE Paternal grandparents' family (teachers in Uhornyky, Kolomyia Raion).
+0 @F3@ FAM
+1 HUSB @I6@
+1 WIFE @I7@
+1 CHIL @I3@
+1 NOTE Maternal grandparents' family (Iziatov - Pugatch).
+0 @F4@ FAM
+1 HUSB @I10@
+1 CHIL @I7@
+1 NOTE Maternal great-grandparents' family (Pugatch / Пугач line).
+0 @F5@ FAM
+1 HUSB @I11@
+1 CHIL @I4@
+1 NOTE Paternal great-grandparents' family (Savchuk line).
+0 @F6@ FAM
+1 HUSB @I12@
+1 CHIL @I5@
+1 NOTE Paternal great-grandparents' family (Maria Oleksiivna's parents).
+0 TRLR

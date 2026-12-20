@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>Родинне дерево Савчуків — Інтерактивний родовід</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-subtle: #131c31;
+      --panel: #1e293b;
+      --panel-hover: #263449;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --paternal: #60a5fa;
+      --maternal: #f472b6;
+      --verified: #34d399;
+      --verified-soft: rgba(52, 211, 153, 0.14);
+      --lead: #fbbf24;
+      --lead-soft: rgba(251, 191, 36, 0.14);
+      --danger: #f87171;
+      --line: #475569;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+    }
+    html.light {
+      --bg: #f8fafc;
+      --bg-subtle: #f1f5f9;
+      --panel: #ffffff;
+      --panel-hover: #f8fafc;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.1);
+      --paternal: #2563eb;
+      --maternal: #db2777;
+      --verified: #059669;
+      --verified-soft: rgba(5, 150, 105, 0.1);
+      --lead: #d97706;
+      --lead-soft: rgba(217, 119, 6, 0.1);
+      --danger: #dc2626;
+      --line: #94a3b8;
+      --shadow: 0 8px 20px -6px rgba(15, 23, 42, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 20px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      z-index: 20;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 17px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    button, .btn-label {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    button:hover, .btn-label:hover {
+      background: var(--panel-hover);
+      border-color: var(--accent);
+    }
+    button.primary {
+      background: var(--accent);
+      color: #082f49;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    html.light button.primary { color: #ffffff; }
+    button.primary:hover { filter: brightness(1.07); }
+    button.tab-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    button.danger {
+      color: var(--danger);
+      border-color: rgba(248, 113, 113, 0.35);
+    }
+    main {
+      flex: 1;
+      display: flex;
+      overflow: hidden;
+      position: relative;
+    }
+    #tree-view {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      background-image: radial-gradient(var(--border) 1px, transparent 1px);
+      background-size: 24px 24px;
+      cursor: grab;
+    }
+    #tree-view.grabbing { cursor: grabbing; }
+    #viewport {
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform-origin: 0 0;
+    }
+    svg#edges {
+      position: absolute;
+      top: 0;
+      left: 0;
+      overflow: visible;
+      pointer-events: none;
+    }
+    .person-card {
+      position: absolute;
+      width: 236px;
+      background: var(--panel);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.12s, border-color 0.15s;
+      user-select: none;
+    }
+    .person-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .person-card.selected {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft), var(--shadow);
+    }
+    .card-header-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 6px;
+    }
+    .avatar-thumb {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      background: var(--bg-subtle);
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .role-tag {
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .badge {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .badge-verified { background: var(--verified-soft); color: var(--verified); }
+    .badge-confirmed { background: var(--accent-soft); color: var(--accent); }
+    .person-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 2px;
+    }
+    .person-sub {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .person-meta {
+      font-size: 11px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 6px;
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+    .person-meta strong { color: var(--text); font-weight: 600; }
+    .branch-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 4px;
+      border-radius: 12px 0 0 12px;
+    }
+    .zoom-controls {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      display: flex;
+      gap: 6px;
+      background: var(--panel);
+      padding: 6px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      z-index: 10;
+    }
+    .legend {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--panel);
+      padding: 7px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--muted);
+      z-index: 10;
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    aside#inspector {
+      width: 380px;
+      background: var(--panel);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      padding: 18px;
+      gap: 14px;
+    }
+    aside h2 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .portrait-preview {
+      display: none;
+      align-items: center;
+      gap: 12px;
+      padding: 10px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+    .portrait-preview img {
+      width: 64px;
+      height: 64px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+    }
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .field.full { grid-column: 1 / -1; }
+    .field label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .field input, .field select, .field textarea {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 7px;
+      padding: 7px 9px;
+      font-size: 12.5px;
+      font-family: inherit;
+    }
+    .field textarea { resize: vertical; min-height: 82px; line-height: 1.45; }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .rel-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+    .section-divider {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+    #dossier-view {
+      display: none;
+      flex: 1;
+      overflow-y: auto;
+      padding: 28px 32px;
+      background: var(--bg);
+    }
+    .dossier-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      gap: 18px;
+    }
+    .dossier-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+    }
+    .dossier-card h3 {
+      margin: 0 0 10px;
+      font-size: 15.5px;
+    }
+    .dossier-card p, .dossier-card li, .dossier-card blockquote {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--text);
+    }
+    .dossier-card blockquote {
+      margin: 10px 0;
+      padding: 10px 14px;
+      border-left: 3px solid var(--accent);
+      background: var(--bg-subtle);
+      border-radius: 0 8px 8px 0;
+      font-style: italic;
+    }
+    .dossier-card ul { margin: 8px 0 0; padding-left: 20px; }
+    .dossier-card a { color: var(--accent); text-decoration: none; }
+    .dossier-card a:hover { text-decoration: underline; }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--panel);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 50;
+    }
+    .toast.show { opacity: 1; }
+    @media (max-width: 900px) {
+      main { flex-direction: column; }
+      aside#inspector { width: 100%; height: 42vh; border-left: none; border-top: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body data-pagefind-ignore="all">
+  <header>
+    <div class="brand">
+      <div class="brand-icon">С</div>
+      <div>
+        <h1>Родинне дерево Савчуків, Ізятових та Пугачів</h1>
+        <p id="stats-line">12 підтверджених родичів &bull; 4 покоління &bull; GEDCOM 5.5.1</p>
+      </div>
+    </div>
+    <div class="toolbar">
+      <button class="tab-btn active" id="tab-tree" onclick="switchTab('tree')">Родинне дерево</button>
+      <button class="tab-btn" id="tab-dossier" onclick="switchTab('dossier')">Історія роду та архіви</button>
+      <button class="primary" onclick="exportGEDCOM()">Завантажити .ged</button>
+      <label class="btn-label">
+        Імпорт .ged
+        <input type="file" accept=".ged,.txt" style="display:none" onchange="importGEDCOM(event)" />
+      </label>
+      <button onclick="toggleTheme()" id="theme-btn">Світла тема</button>
+      <button onclick="resetDefaultData()" title="Відновити початкові дані дерева">Скинути</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="tree-view">
+      <div class="legend">
+        <span><i class="dot" style="background:var(--paternal)"></i> Батьківська лінія (Савчуки &middot; Коломийщина)</span>
+        <span><i class="dot" style="background:var(--maternal)"></i> Материнська лінія (Ізятови / Пугачі)</span>
+        <span><i class="dot" style="background:var(--verified)"></i> Підтверджено документально / архівом</span>
+      </div>
+
+      <div id="viewport">
+        <svg id="edges"></svg>
+        <div id="nodes"></div>
+      </div>
+
+      <div class="zoom-controls">
+        <button onclick="zoomBy(1.18)">+ Збільшити</button>
+        <button onclick="zoomBy(0.85)">&minus; Зменшити</button>
+        <button onclick="fitToScreen()">Вмістити все</button>
+      </div>
+    </div>
+
+    <div id="dossier-view">
+      <div class="dossier-wrap">
+        <div class="dossier-card">
+          <h3>1. Спогади про дідуся Йосипа Миколайовича Савчука та бабусю Марію Олексіївну</h3>
+          <p>В історико-краєзнавчому архіві села <strong>Угорники</strong> Коломийського району (<a href="https://numizmat.org.ua/ugornyky-teachers-1862-now/" target="_blank" rel="noopener">numizmat.org.ua</a>) збережено портрети, 13 шкільних світлин (1963&ndash;1980 рр.) та спогади односельців про вчителів <strong>Савчука Йосипа Миколайовича</strong> і <strong>Савчук Марію Олексіївну</strong>:</p>
+          <blockquote>
+            &laquo;Смоляк Михайло, брат Смоляк Анни, закінчив вчительські курси в Отинії, вчився в Коломиї, це після війни. Вчителював у Струпкові. З ним вчителював <strong>Савчук Йосип</strong>... За зв’язки з Михайлом Смоляком намагалися притягнути до відповідальності <strong>Йосипа Савчука</strong>, який у 60-ті роки працював вчителем Угорницької школи. <strong>Спокійна, врівноважена, добра людина. До учнів ставився по-батьківськи, у той же час був вимогливим. Побудував в Угорниках будинок, але важка хвороба передчасно забрала його з життя.</strong>&raquo;
+          </blockquote>
+          <ul>
+            <li><a href="https://numizmat.org.ua/ugornyky-techers/teacher-14797/" target="_blank" rel="noopener">Профіль та архівні фото дідуся — Савчук Йосип Миколайович (1963&ndash;1980)</a></li>
+            <li><a href="https://numizmat.org.ua/ugornyky-techers/teacher-14798/" target="_blank" rel="noopener">Профіль та архівні фото бабусі — Савчук Марія Олексіївна (1968&ndash;1977)</a></li>
+          </ul>
+        </div>
+
+        <div class="dossier-card">
+          <h3>2. Походження роду Савчуків на Покутті (Коломия &mdash; Угорники &mdash; Отинія &mdash; Струпків)</h3>
+          <p>Прізвище <strong>Савчук</strong> утворене від імені <em>Сава</em> (з арамейської &mdash; &laquo;мудрець, старійшина&raquo;) із традиційним західноукраїнським патронімічним суфіксом <em>-чук</em> (&laquo;нащадок Сави&raquo;). У метричних книгах Галичини до 1939 року записувалося як <strong>Sawczuk</strong>.</p>
+          <ul>
+            <li>Оцифровані метричні книги регіону доступні онлайн: <strong>с. Струпків</strong> (<code>ДАІФО, ф. 631, оп. 5, спр. 18</code>, 1886&ndash;1935 рр., лише 45 аркушів на FamilySearch), <strong>смт Отинія</strong> (<code>ДАІФО, ф. 631, оп. 1, спр. 292&ndash;295</code> та РК <code>оп. 7, спр. 45&ndash;47</code>), <strong>м. Коломия</strong> (<code>ДАІФО, ф. 631, оп. 1, спр. 768&ndash;772</code> та <code>оп. 2</code>), <strong>с. Угорники біля Отинії</strong> (парафія Св. Параскеви на <code>numizmat.org.ua</code> та <code>ДАІФО, ф. 631, оп. 13&ndash;16</code>).</li>
+            <li>Колега дідуся по Струпківській школі ідентифікований у томі &laquo;Реабілітовані історією&raquo;: <strong>Смоляк Михайло Дмитрович</strong> (1928 р.н., уродженець с. Угорники, заарештований 03.03.1951, <strong>Архів УСБУ в Івано-Франківській обл., справа № 8314-П</strong> &mdash; безкоштовний запит за законом про доступ до архівів), що вказує на орієнтовний рік народження дідуся Йосипа Миколайовича ~1925&ndash;1930 рр.</li>
+            <li>Точні дати й місця народження обох дідуся і бабусі гарантовано містяться в <strong>Погосподарських книгах с. Угорники (1950&ndash;1985 рр.)</strong> та <strong>особових справах вчителів Угорницької школи</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="dossier-card">
+          <h3>3. Материнська гілка: роди Ізятових та Пугачів</h3>
+          <p>По лінії мами &mdash; <strong>Савчук (дівоче Ізятова) Севіль Михаїлівни</strong> (нар. <code>24.07.1954</code>) &mdash; поєднуються дві родинні лінії:</p>
+          <ul>
+            <li><strong>Ізятови (дідусь Михайло / Микаїл Ізятов):</strong> рідкісне прізвище (лише ~20&ndash;25 носіїв у відкритих реєстрах колишнього СРСР), що виникло як запис азербайджанського прізвища <em>İzzətov</em> у Дербентському районі Південного Дагестану.</li>
+            <li><strong>Пугачі (бабуся Марія Ізятова, з дому Пугач, донька прадіда Пугача):</strong> давнє українське прізвище.</li>
+          </ul>
+        </div>
+
+        <div class="dossier-card">
+          <h3>4. Знайдені в архівах кандидати в родичі (потребують родинного підтвердження)</h3>
+          <ul>
+            <li><strong>Савчук Михайло Йосипович (Івано-Франківськ):</strong> офіційно зафіксований у ЄДР як співзасновник родинного підприємства <strong>ТОВ &laquo;САВЧУК К&raquo; ЛТД (ЄДРПОУ 13650550)</strong> разом із Севіль Микаїлівною Савчук та бабусею Марією Олексіївною Савчук (імовірно ще один брат батька або близький родич).</li>
+            <li><strong>Архівне фото &laquo;Володимир Савчук&raquo; (Угорники, 8 березня 1976 р.):</strong> на світлині Угорницького будинку культури (<a href="https://numizmat.org.ua/photos/ugorniczkij-budinok-kulturi-8-bereznya-1976-rik/" target="_blank" rel="noopener">переглянути фото 1976 р.</a>) крайній праворуч зафіксований 23-річний <em>Володимир Савчук</em>, учасник драматичного гуртка разом із вчителями Угорницької школи.</li>
+            <li><strong>Ізятова Гюльшен Микаїлівна (м. Махачкала / Дербентський р-н):</strong> єдина інша жінка в усіх відкритих реєстрах із рідкісним прізвищем <em>Изятова</em> та точно таким самим по батькові <em>Микаиловна</em> (можлива сестра, зведена сестра або двоюрідна родичка мами).</li>
+            <li><strong>Ізятов Олександр Павлович (нар. 1997 р., м. Щастя, Україна):</strong> старший сержант ЗСУ, кавалер ордена &laquo;За мужність&raquo; ІІІ ст. (2023), магістр ЛНУ ім. Т. Шевченка &mdash; фактично єдина інша родина з прізвищем <em>Ізятов</em> в Україні (разом із <em>Ізятовою Аллою Володимирівною</em> та <em>Ізятовим Євгеном</em>).</li>
+            <li><strong>Пугач Харитон Іванович (нар. 1887 р., с. Наталине Харківської обл. &rarr; Мартуцький р-н Актюбінської обл.):</strong> етнічний українець в Актюбінській області, репресований у 1938 р. та реабілітований і звільнений у червні 1939 р. &mdash; кандидат на батька або діда бабусі Марії Пугач (перевірити, чи була вона <em>Марією Харитонівною</em>).</li>
+            <li><strong>Савчук Микола Іванович (нар. 27.08.1901, с. Угорники, буд. 240):</strong> син <em>Івана Савчука</em> та <em>Євдокії Іванівни Цібій</em> (доньки <em>Івана Цібія</em> та <em>Анни Чорноокої</em>), чоловік <em>Олени Михайлівни Ідзі</em> &mdash; кандидат на прадіда Миколу Савчука в метричній книзі Угорників (перевірити за рідним селом дідуся Йосипа).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <aside id="inspector">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <h2 id="insp-title">Деталі особи</h2>
+        <span class="badge badge-confirmed" id="insp-id">@I1@</span>
+      </div>
+
+      <div class="portrait-preview" id="portrait-box">
+        <img id="portrait-img" src="" alt="Архівний портрет" />
+        <div style="font-size:12px;line-height:1.4;">
+          <strong id="portrait-caption">Архівна світлина</strong><br/>
+          <a id="portrait-link" href="#" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none;">Відкрити в архіві Угорників &rarr;</a>
+        </div>
+      </div>
+
+      <div class="field-grid">
+        <div class="field full">
+          <label>Повне ім'я українською (ПІБ)</label>
+          <input type="text" id="f-uk" oninput="saveCurrentPerson()" />
+        </div>
+        <div class="field">
+          <label>Ім'я та по батькові (лат./GEDCOM)</label>
+          <input type="text" id="f-givn" oninput="saveCurrentPerson()" />
+        </div>
+        <div class="field">
+          <label>Прізвище</label>
+          <input type="text" id="f-surn" placeholder="Невідомо, якщо порожньо" oninput="saveCurrentPerson()" />
+        </div>
+        <div class="field">
+          <label>Дівоче прізвище</label>
+          <input type="text" id="f-maiden" placeholder="напр. Пугач / Ізятова" oninput="saveCurrentPerson()" />
+        </div>
+        <div class="field">
+          <label>Стать</label>
+          <select id="f-sex" onchange="saveCurrentPerson()">
+            <option value="M">Чоловіча (M)</option>
+            <option value="F">Жіноча (F)</option>
+            <option value="U">Невідомо (U)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Дата народження</label>
+          <input type="text" id="f-bdate" placeholder="напр. 07.04.1997" oninput="saveCurrentPerson()" />
+        </div>
+        <div class="field">
+          <label>Дата / статус смерті</label>
+          <input type="text" id="f-ddate" placeholder="за потреби" oninput="saveCurrentPerson()" />
+        </div>
+        <div class="field full">
+          <label>Місце народження / проживання</label>
+          <input type="text" id="f-bplac" oninput="saveCurrentPerson()" />
+        </div>
+        <div class="field">
+          <label>Гілка роду</label>
+          <select id="f-branch" onchange="saveCurrentPerson()">
+            <option value="self">Основна</option>
+            <option value="paternal">Батьківська (Савчуки)</option>
+            <option value="maternal">Материнська (Ізятови/Пугачі)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Статус даних</label>
+          <select id="f-status" onchange="saveCurrentPerson()">
+            <option value="verified">Документ / Архів</option>
+            <option value="confirmed">Підтверджено родиною</option>
+            <option value="inferred">За по батькові / прізвищем</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label>Біографічні нотатки та джерела</label>
+          <textarea id="f-note" oninput="saveCurrentPerson()"></textarea>
+        </div>
+      </div>
+
+      <div class="section-divider">
+        <label style="font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;display:block;margin-bottom:8px;">Додати родича до обраної особи</label>
+        <div class="rel-actions">
+          <button onclick="addRelative('parent')">+ Батько / Мати</button>
+          <button onclick="addRelative('sibling')">+ Брат / Сестра</button>
+          <button onclick="addRelative('spouse')">+ Чоловік / Дружина</button>
+          <button onclick="addRelative('child')">+ Дитина</button>
+        </div>
+        <div style="margin-top:10px;display:flex;justify-content:flex-end;">
+          <button class="danger" id="btn-delete" onclick="deleteSelectedPerson()">Видалити особу</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'savchuk_rodovid_uk_v1_1';
+
+    const INITIAL_DATA = {
+      people: [
+        {
+          id: 'I1',
+          uk: 'Савчук Олег Володимирович',
+          givn: 'Oleh Volodymyrovych',
+          surn: 'Savchuk',
+          maiden: '',
+          sex: 'M',
+          bdate: '07.04.1997',
+          gdDate: '7 APR 1997',
+          ddate: '',
+          bplac: 'м. Івано-Франківськ, Україна',
+          role: 'Ви',
+          gen: 0,
+          branch: 'self',
+          status: 'verified',
+          famc: 'F1',
+          fams: [],
+          note: 'Народився 07.04.1997 у м. Івано-Франківськ. Підтверджено актовим записом про народження № 591 від 10.04.1997 (свідоцтво І-НМ 083061).'
+        },
+        {
+          id: 'I2',
+          uk: 'Савчук Володимир Йосипович',
+          givn: 'Volodymyr Yosypovych',
+          surn: 'Savchuk',
+          maiden: '',
+          sex: 'M',
+          bdate: '21.11.1952',
+          gdDate: '21 NOV 1952',
+          ddate: 'Помер',
+          bplac: 'м. Коломия, Івано-Франківська обл.',
+          role: 'Батько',
+          gen: 1,
+          branch: 'paternal',
+          status: 'verified',
+          famc: 'F2',
+          fams: ['F1'],
+          note: 'Народився 21.11.1952 у м. Коломия (батьки вчителювали в с. Угорники Коломийського району, поблизу Отинії). Точна дата народження підтверджена актовим записом № 591. Брати: Тарас і Роман Савчуки.'
+        },
+        {
+          id: 'I3',
+          uk: 'Савчук Севіль Михаїлівна',
+          givn: 'Sevil Mykhailivna',
+          surn: 'Savchuk',
+          maiden: 'Ізятова (Iziatova)',
+          sex: 'F',
+          bdate: '24.07.1954',
+          gdDate: '24 JUL 1954',
+          ddate: '',
+          bplac: 'м. Октябрський, Башкортостан (або Актюбінськ)',
+          role: 'Мати',
+          gen: 1,
+          branch: 'maternal',
+          status: 'verified',
+          famc: 'F3',
+          fams: ['F1'],
+          note: 'Народилася 24.07.1954 (підтверджено актовим записом № 591). Дівоче прізвище: Ізятова (донька Михайла/Микаїла Ізятова та Марії Пугач). Керівниця науково-дослідного ТОВ «САВЧУК К» ЛТД в Івано-Франківську.'
+        },
+        {
+          id: 'I8',
+          uk: 'Савчук Тарас Йосипович',
+          givn: 'Taras Yosypovych',
+          surn: 'Savchuk',
+          maiden: '',
+          sex: 'M',
+          bdate: '',
+          gdDate: '',
+          ddate: '',
+          bplac: 'Коломийський р-н, Івано-Франківська обл.',
+          role: 'Дядько (брат батька)',
+          gen: 1,
+          branch: 'paternal',
+          status: 'confirmed',
+          famc: 'F2',
+          fams: [],
+          note: 'Рідний брат Володимира Йосиповича Савчука, син Йосипа Миколайовича та Марії Олексіївни Савчуків.'
+        },
+        {
+          id: 'I9',
+          uk: 'Савчук Роман Йосипович',
+          givn: 'Roman Yosypovych',
+          surn: 'Savchuk',
+          maiden: '',
+          sex: 'M',
+          bdate: '',
+          gdDate: '',
+          ddate: '',
+          bplac: 'Коломийський р-н / Івано-Франківська обл.',
+          role: 'Дядько (брат батька)',
+          gen: 1,
+          branch: 'paternal',
+          status: 'confirmed',
+          famc: 'F2',
+          fams: [],
+          note: 'Рідний брат Володимира Йосиповича Савчука, син Йосипа Миколайовича та Марії Олексіївни Савчуків.'
+        },
+        {
+          id: 'I4',
+          uk: 'Савчук Йосип Миколайович',
+          givn: 'Yosyp Mykolaiovych',
+          surn: 'Savchuk',
+          maiden: '',
+          sex: 'M',
+          bdate: '',
+          gdDate: '',
+          ddate: 'Помер',
+          bplac: 'с. Угорники / с. Струпків, Коломийський р-н',
+          role: 'Дідусь (по батькові)',
+          gen: 2,
+          branch: 'paternal',
+          status: 'verified',
+          famc: 'F5',
+          fams: ['F2'],
+          photo: './img/savchuk_y_m.webp',
+          archiveUrl: 'https://numizmat.org.ua/ugornyky-techers/teacher-14797/',
+          note: 'Вчителював після війни у с. Струпків біля Отинії, а з 1960-х до 1980-х рр. — вчитель російської мови та літератури й голова профкому Угорницької школи. Побудував будинок в Угорниках. У спогадах односельців: «Спокійна, врівноважена, добра людина. До учнів ставився по-батьківськи, у той же час був вимогливим».'
+        },
+        {
+          id: 'I5',
+          uk: 'Савчук Марія Олексіївна',
+          givn: 'Maria Oleksiivna',
+          surn: 'Savchuk',
+          maiden: '',
+          sex: 'F',
+          bdate: '',
+          gdDate: '',
+          ddate: '',
+          bplac: 'с. Угорники, Коломийський р-н',
+          role: 'Бабуся (по батькові)',
+          gen: 2,
+          branch: 'paternal',
+          status: 'verified',
+          famc: 'F6',
+          fams: ['F2'],
+          photo: './img/savchuk_m_o.webp',
+          archiveUrl: 'https://numizmat.org.ua/ugornyky-techers/teacher-14798/',
+          note: 'Вчителька початкових класів Угорницької школи Коломийського району (збереглися портрет та шкільні фотографії 1968 і 1977 рр. в архіві с. Угорники). Донька Олексія.'
+        },
+        {
+          id: 'I6',
+          uk: 'Ізятов Михайло (Микаїл)',
+          givn: 'Mikhail (Mikayil)',
+          surn: 'Iziatov',
+          maiden: '',
+          sex: 'M',
+          bdate: '',
+          gdDate: '',
+          ddate: '',
+          bplac: '',
+          role: 'Дідусь (по матері)',
+          gen: 2,
+          branch: 'maternal',
+          status: 'confirmed',
+          famc: '',
+          fams: ['F3'],
+          note: 'Дідусь по материнській лінії — Михайло (Микаїл) Ізятов (Изятов).'
+        },
+        {
+          id: 'I7',
+          uk: 'Ізятова (Пугач) Марія',
+          givn: 'Maria',
+          surn: 'Iziatova',
+          maiden: 'Пугач (Pugatch)',
+          sex: 'F',
+          bdate: '',
+          gdDate: '',
+          ddate: '',
+          bplac: '',
+          role: 'Бабуся (по матері)',
+          gen: 2,
+          branch: 'maternal',
+          status: 'confirmed',
+          famc: 'F4',
+          fams: ['F3'],
+          note: 'Бабуся по материнській лінії. Дівоче прізвище — Пугач (Pugatch), у шлюбі з Михайлом Ізятовим — Ізятова.'
+        },
+        {
+          id: 'I11',
+          uk: 'Савчук Микола',
+          givn: 'Mykola',
+          surn: 'Savchuk',
+          maiden: '',
+          sex: 'M',
+          bdate: '',
+          gdDate: '',
+          ddate: '',
+          bplac: 'Коломийщина, Івано-Франківська обл.',
+          role: 'Прадід (батько Йосипа)',
+          gen: 3,
+          branch: 'paternal',
+          status: 'inferred',
+          famc: '',
+          fams: ['F5'],
+          note: 'Прадід по батьківській лінії (4-те покоління), батько Йосипа Миколайовича Савчука.'
+        },
+        {
+          id: 'I12',
+          uk: 'Олексій (прізвище уточнюється)',
+          givn: 'Oleksii',
+          surn: '',
+          maiden: '',
+          sex: 'M',
+          bdate: '',
+          gdDate: '',
+          ddate: '',
+          bplac: 'Івано-Франківська обл.',
+          role: 'Прадід (батько Марії)',
+          gen: 3,
+          branch: 'paternal',
+          status: 'inferred',
+          famc: '',
+          fams: ['F6'],
+          note: 'Прадід по батьківській лінії (4-те покоління), батько Марії Олексіївни Савчук. Його прізвище збігається з дівочим прізвищем бабусі Марії Олексіївни.'
+        },
+        {
+          id: 'I10',
+          uk: 'Пугач (ім’я уточнюється)',
+          givn: 'Unknown',
+          surn: 'Pugatch',
+          maiden: '',
+          sex: 'M',
+          bdate: '',
+          gdDate: '',
+          ddate: '',
+          bplac: '',
+          role: 'Прадід (батько Марії Пугач)',
+          gen: 3,
+          branch: 'maternal',
+          status: 'inferred',
+          famc: '',
+          fams: ['F4'],
+          note: 'Прадід по материнській лінії (4-те покоління), батько Марії з дому Пугач. Його ім’я збігається з по батькові бабусі Марії.'
+        }
+      ],
+      families: [
+        { id: 'F1', husb: 'I2', wife: 'I3', children: ['I1'] },
+        { id: 'F2', husb: 'I4', wife: 'I5', children: ['I8', 'I9', 'I2'] },
+        { id: 'F3', husb: 'I6', wife: 'I7', children: ['I3'] },
+        { id: 'F4', husb: 'I10', wife: '', children: ['I7'] },
+        { id: 'F5', husb: 'I11', wife: '', children: ['I4'] },
+        { id: 'F6', husb: 'I12', wife: '', children: ['I5'] }
+      ]
+    };
+
+    let state = loadState();
+    let selectedId = 'I1';
+    let panX = 40, panY = 40, scale = 1;
+    let isDragging = false, dragStartX = 0, dragStartY = 0;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(INITIAL_DATA));
+    }
+
+    function persistState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function computeLayout(data) {
+      const CARD_W = 236;
+      const CARD_H = 126;
+      const GAP_X = 34;
+      const GAP_Y = 175;
+
+      const gens = {};
+      data.people.forEach(p => {
+        const g = typeof p.gen === 'number' ? p.gen : 0;
+        if (!gens[g]) gens[g] = [];
+        gens[g].push(p);
+      });
+
+      const sortedGenKeys = Object.keys(gens).map(Number).sort((a, b) => b - a);
+      const positions = {};
+
+      sortedGenKeys.forEach((g, rowIdx) => {
+        const row = gens[g];
+        const ordered = [];
+        const visited = new Set();
+        const branchOrder = { paternal: 0, self: 1, maternal: 2 };
+        row.sort((a, b) => (branchOrder[a.branch] ?? 1) - (branchOrder[b.branch] ?? 1));
+
+        row.forEach(p => {
+          if (visited.has(p.id)) return;
+          visited.add(p.id);
+          ordered.push(p);
+          (p.fams || []).forEach(fid => {
+            const fam = data.families.find(f => f.id === fid);
+            if (!fam) return;
+            const spouseId = fam.husb === p.id ? fam.wife : fam.husb;
+            const spouse = row.find(x => x.id === spouseId);
+            if (spouse && !visited.has(spouse.id)) {
+              visited.add(spouse.id);
+              ordered.push(spouse);
+            }
+          });
+        });
+
+        const totalW = ordered.length * CARD_W + (ordered.length - 1) * GAP_X;
+        const startX = -totalW / 2;
+        const y = rowIdx * (CARD_H + GAP_Y);
+
+        ordered.forEach((p, idx) => {
+          positions[p.id] = {
+            x: startX + idx * (CARD_W + GAP_X),
+            y: y,
+            w: CARD_W,
+            h: CARD_H
+          };
+        });
+      });
+
+      data.families.forEach(fam => {
+        if (fam.id === 'F1' && positions[fam.husb] && positions[fam.wife] && fam.children.length === 1) {
+          const cId = fam.children[0];
+          if (positions[cId]) {
+            positions[cId].x = (positions[fam.husb].x + positions[fam.wife].x) / 2;
+          }
+        }
+      });
+
+      return { positions, CARD_W, CARD_H };
+    }
+
+    function escapeHtml(s) {
+      return String(s || '').replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    function renderTree() {
+      const data = state;
+      const { positions, CARD_W, CARD_H } = computeLayout(data);
+      const nodesEl = document.getElementById('nodes');
+      const svgEl = document.getElementById('edges');
+
+      nodesEl.innerHTML = '';
+      let svgPaths = '';
+
+      data.families.forEach(fam => {
+        const hPos = fam.husb ? positions[fam.husb] : null;
+        const wPos = fam.wife ? positions[fam.wife] : null;
+        let unionX = null, unionY = null;
+
+        if (hPos && wPos) {
+          const left = hPos.x < wPos.x ? hPos : wPos;
+          const right = hPos.x < wPos.x ? wPos : hPos;
+          const yMid = left.y + CARD_H / 2;
+          const x1 = left.x + CARD_W;
+          const x2 = right.x;
+          unionX = (x1 + x2) / 2;
+          unionY = yMid;
+          svgPaths += `<line x1="${x1}" y1="${yMid}" x2="${x2}" y2="${yMid}" stroke="var(--line)" stroke-width="2" />`;
+          svgPaths += `<circle cx="${unionX}" cy="${unionY}" r="4" fill="var(--accent)" />`;
+        } else if (hPos || wPos) {
+          const p = hPos || wPos;
+          unionX = p.x + CARD_W / 2;
+          unionY = p.y + CARD_H;
+        }
+
+        const kids = (fam.children || []).filter(cid => positions[cid]);
+        if (unionX !== null && kids.length > 0) {
+          const railY = Math.min(...kids.map(cid => positions[cid].y)) - 38;
+          svgPaths += `<line x1="${unionX}" y1="${unionY}" x2="${unionX}" y2="${railY}" stroke="var(--line)" stroke-width="2" />`;
+          const kidXs = kids.map(cid => positions[cid].x + CARD_W / 2);
+          const minKX = Math.min(unionX, ...kidXs);
+          const maxKX = Math.max(unionX, ...kidXs);
+          svgPaths += `<line x1="${minKX}" y1="${railY}" x2="${maxKX}" y2="${railY}" stroke="var(--line)" stroke-width="2" />`;
+
+          kids.forEach(cid => {
+            const kp = positions[cid];
+            const kx = kp.x + CARD_W / 2;
+            svgPaths += `<line x1="${kx}" y1="${railY}" x2="${kx}" y2="${kp.y}" stroke="var(--line)" stroke-width="2" />`;
+          });
+        }
+      });
+
+      svgEl.innerHTML = svgPaths;
+
+      data.people.forEach(p => {
+        const pos = positions[p.id];
+        if (!pos) return;
+        const card = document.createElement('div');
+        card.className = 'person-card' + (p.id === selectedId ? ' selected' : '');
+        card.style.left = pos.x + 'px';
+        card.style.top = pos.y + 'px';
+
+        const branchColor = p.branch === 'paternal' ? 'var(--paternal)'
+          : p.branch === 'maternal' ? 'var(--maternal)' : 'var(--verified)';
+
+        const badgeInfo = p.status === 'verified'
+          ? { cls: 'badge-verified', txt: 'Архів / ДРАЦС' }
+          : p.status === 'inferred'
+          ? { cls: 'badge-confirmed', txt: '4-те пок.' }
+          : { cls: 'badge-confirmed', txt: 'Підтверджено' };
+
+        const displayTitle = p.uk || [p.surn, p.givn].filter(Boolean).join(' ') || 'Без імені';
+        const subLine = p.maiden ? `дівоче: ${p.maiden}` : ([p.givn, p.surn].filter(Boolean).join(' '));
+        const dates = p.bdate
+          ? `нар. <strong>${escapeHtml(p.bdate)}</strong>` + (p.ddate ? ` &bull; ${escapeHtml(p.ddate)}` : '')
+          : (p.ddate ? `${escapeHtml(p.ddate)}` : 'Дати уточнюються');
+        const placeShort = p.bplac ? escapeHtml(p.bplac.split(',')[0]) : 'Місце уточнюється';
+
+        const thumbHtml = p.photo
+          ? `<img class="avatar-thumb" src="${escapeHtml(p.photo)}" alt="${escapeHtml(displayTitle)}" loading="lazy" />`
+          : '';
+
+        card.innerHTML = `
+          <div class="branch-bar" style="background:${branchColor}"></div>
+          <div class="card-top">
+            <span class="role-tag">${escapeHtml(p.role || 'Родич')}</span>
+            <span class="badge ${badgeInfo.cls}">${badgeInfo.txt}</span>
+          </div>
+          <div class="card-header-row">
+            ${thumbHtml}
+            <div style="min-width:0;flex:1;">
+              <div class="person-name">${escapeHtml(displayTitle)}</div>
+              <div class="person-sub">${escapeHtml(subLine)}</div>
+            </div>
+          </div>
+          <div class="person-meta">
+            <div>${dates}</div>
+            <div>${placeShort}</div>
+          </div>
+        `;
+        card.onclick = (e) => {
+          e.stopPropagation();
+          selectPerson(p.id);
+        };
+        nodesEl.appendChild(card);
+      });
+
+      const confirmedCount = state.people.length;
+      const gensCount = new Set(state.people.map(p => p.gen)).size;
+      document.getElementById('stats-line').textContent =
+        `${confirmedCount} підтверджених родичів • ${gensCount} покоління • GEDCOM 5.5.1`;
+
+      applyTransform();
+    }
+
+    function applyTransform() {
+      document.getElementById('viewport').style.transform =
+        `translate(${panX}px, ${panY}px) scale(${scale})`;
+    }
+
+    function fitToScreen() {
+      const { positions, CARD_W, CARD_H } = computeLayout(state);
+      const pts = Object.values(positions);
+      if (!pts.length) return;
+      const minX = Math.min(...pts.map(p => p.x));
+      const maxX = Math.max(...pts.map(p => p.x + CARD_W));
+      const minY = Math.min(...pts.map(p => p.y));
+      const maxY = Math.max(...pts.map(p => p.y + CARD_H));
+
+      const view = document.getElementById('tree-view');
+      const vw = view.clientWidth || 800;
+      const vh = view.clientHeight || 600;
+      const pad = 68;
+
+      scale = Math.min(1.05, Math.max(0.42, Math.min((vw - pad * 2) / (maxX - minX), (vh - pad * 2) / (maxY - minY))));
+      panX = vw / 2 - ((minX + maxX) / 2) * scale;
+      panY = pad + 18 - minY * scale;
+      applyTransform();
+    }
+
+    function zoomBy(factor) {
+      const view = document.getElementById('tree-view');
+      const cx = view.clientWidth / 2;
+      const cy = view.clientHeight / 2;
+      const prev = scale;
+      scale = Math.min(2.0, Math.max(0.35, scale * factor));
+      panX = cx - (cx - panX) * (scale / prev);
+      panY = cy - (cy - panY) * (scale / prev);
+      applyTransform();
+    }
+
+    function selectPerson(id) {
+      selectedId = id;
+      const p = state.people.find(x => x.id === id) || state.people[0];
+      if (!p) return;
+
+      document.getElementById('insp-title').textContent = p.uk || p.givn || 'Деталі особи';
+      document.getElementById('insp-id').textContent = `@${p.id}@`;
+
+      const pBox = document.getElementById('portrait-box');
+      if (p.photo) {
+        pBox.style.display = 'flex';
+        document.getElementById('portrait-img').src = p.photo;
+        document.getElementById('portrait-caption').textContent = p.uk;
+        document.getElementById('portrait-link').href = p.archiveUrl || p.photo;
+      } else {
+        pBox.style.display = 'none';
+      }
+
+      document.getElementById('f-uk').value = p.uk || '';
+      document.getElementById('f-givn').value = p.givn || '';
+      document.getElementById('f-surn').value = p.surn || '';
+      document.getElementById('f-maiden').value = p.maiden || '';
+      document.getElementById('f-sex').value = p.sex || 'U';
+      document.getElementById('f-bdate').value = p.bdate || '';
+      document.getElementById('f-ddate').value = p.ddate || '';
+      document.getElementById('f-bplac').value = p.bplac || '';
+      document.getElementById('f-branch').value = p.branch || 'self';
+      document.getElementById('f-status').value = p.status || 'confirmed';
+      document.getElementById('f-note').value = p.note || '';
+
+      document.getElementById('btn-delete').style.display = p.id === 'I1' ? 'none' : 'inline-flex';
+      renderTree();
+    }
+
+    function saveCurrentPerson() {
+      const p = state.people.find(x => x.id === selectedId);
+      if (!p) return;
+      p.uk = document.getElementById('f-uk').value;
+      p.givn = document.getElementById('f-givn').value;
+      p.surn = document.getElementById('f-surn').value;
+      p.maiden = document.getElementById('f-maiden').value;
+      p.sex = document.getElementById('f-sex').value;
+      p.bdate = document.getElementById('f-bdate').value;
+      p.ddate = document.getElementById('f-ddate').value;
+      p.bplac = document.getElementById('f-bplac').value;
+      p.branch = document.getElementById('f-branch').value;
+      p.status = document.getElementById('f-status').value;
+      p.note = document.getElementById('f-note').value;
+      document.getElementById('insp-title').textContent = p.uk || p.givn || 'Деталі особи';
+      persistState();
+      renderTree();
+    }
+
+    function nextId(prefix, arr) {
+      let max = 0;
+      arr.forEach(item => {
+        const m = String(item.id).match(/\d+/);
+        if (m) max = Math.max(max, parseInt(m[0], 10));
+      });
+      return prefix + (max + 1);
+    }
+
+    function addRelative(kind) {
+      const anchor = state.people.find(x => x.id === selectedId);
+      if (!anchor) return;
+      const newId = nextId('I', state.people);
+      const roleLabels = { parent: 'Батько / Мати', sibling: 'Брат / Сестра', spouse: 'Подружжя', child: 'Дитина' };
+      const newPerson = {
+        id: newId,
+        uk: 'Новий родич',
+        givn: '',
+        surn: anchor.surn || '',
+        maiden: '',
+        sex: 'U',
+        bdate: '',
+        ddate: '',
+        bplac: anchor.bplac || '',
+        role: roleLabels[kind] || 'Родич',
+        gen: anchor.gen,
+        branch: anchor.branch,
+        status: 'confirmed',
+        famc: '',
+        fams: [],
+        note: ''
+      };
+
+      if (kind === 'sibling') {
+        if (!anchor.famc) {
+          const fid = nextId('F', state.families);
+          state.families.push({ id: fid, husb: '', wife: '', children: [anchor.id] });
+          anchor.famc = fid;
+        }
+        const fam = state.families.find(f => f.id === anchor.famc);
+        fam.children.push(newId);
+        newPerson.famc = fam.id;
+      } else if (kind === 'parent') {
+        let fam = anchor.famc ? state.families.find(f => f.id === anchor.famc) : null;
+        if (!fam) {
+          const fid = nextId('F', state.families);
+          fam = { id: fid, husb: '', wife: '', children: [anchor.id] };
+          state.families.push(fam);
+          anchor.famc = fid;
+        }
+        if (!fam.husb) { fam.husb = newId; newPerson.sex = 'M'; }
+        else if (!fam.wife) { fam.wife = newId; newPerson.sex = 'F'; }
+        else { notify('У цієї особи вже вказано обох батьків.'); return; }
+        newPerson.fams = [fam.id];
+        newPerson.gen = anchor.gen + 1;
+      } else if (kind === 'spouse') {
+        const fid = nextId('F', state.families);
+        const isAnchorMale = anchor.sex !== 'F';
+        newPerson.sex = isAnchorMale ? 'F' : 'M';
+        state.families.push({
+          id: fid,
+          husb: isAnchorMale ? anchor.id : newId,
+          wife: isAnchorMale ? newId : anchor.id,
+          children: []
+        });
+        anchor.fams = anchor.fams || [];
+        anchor.fams.push(fid);
+        newPerson.fams = [fid];
+      } else if (kind === 'child') {
+        let fid = (anchor.fams || [])[0];
+        let fam = fid ? state.families.find(f => f.id === fid) : null;
+        if (!fam) {
+          fid = nextId('F', state.families);
+          fam = { id: fid, husb: anchor.sex !== 'F' ? anchor.id : '', wife: anchor.sex === 'F' ? anchor.id : '', children: [] };
+          state.families.push(fam);
+          anchor.fams = anchor.fams || [];
+          anchor.fams.push(fid);
+        }
+        fam.children.push(newId);
+        newPerson.famc = fam.id;
+        newPerson.gen = anchor.gen - 1;
+      }
+
+      state.people.push(newPerson);
+      persistState();
+      selectPerson(newId);
+      fitToScreen();
+      notify(`Додано: ${newPerson.role} (@${newId}@)`);
+    }
+
+    function deleteSelectedPerson() {
+      if (selectedId === 'I1') return;
+      state.people = state.people.filter(p => p.id !== selectedId);
+      state.families.forEach(f => {
+        if (f.husb === selectedId) f.husb = '';
+        if (f.wife === selectedId) f.wife = '';
+        f.children = (f.children || []).filter(c => c !== selectedId);
+      });
+      persistState();
+      selectPerson('I1');
+      notify('Особу видалено з дерева');
+    }
+
+    function wrapGedcomNote(text) {
+      const lines = [];
+      String(text || '').split(/\r?\n/).forEach((para, pIdx) => {
+        const words = para.split(/\s+/).filter(Boolean);
+        let cur = '';
+        words.forEach(w => {
+          if ((cur + ' ' + w).trim().length > 62) { lines.push(cur); cur = w; }
+          else { cur = (cur ? cur + ' ' : '') + w; }
+        });
+        if (cur || pIdx > 0) lines.push(cur);
+      });
+      return lines.map((ln, idx) => `${idx === 0 ? '1 NOTE' : '2 CONT'} ${ln}`).join('\n');
+    }
+
+    function exportGEDCOM() {
+      const out = [
+        '0 HEAD',
+        '1 SOUR SavchukRodovidUA',
+        '2 NAME Родинне дерево Савчуків',
+        '2 VERS 1.3',
+        '1 DEST ANY',
+        '1 GEDC',
+        '2 VERS 5.5.1',
+        '2 FORM LINEAGE-LINKED',
+        '1 CHAR UTF-8'
+      ];
+      state.people.forEach(p => {
+        out.push(`0 @${p.id}@ INDI`);
+        const birthSurn = p.maiden ? p.maiden.split(' ')[0] : (p.surn || '');
+        const givn = p.givn || p.uk || 'Unknown';
+        out.push(`1 NAME ${givn} /${birthSurn}/`);
+        if (p.uk) { out.push(`1 NAME ${p.uk} /${p.surn || ''}/`); out.push('2 TYPE aka'); }
+        out.push(`1 SEX ${p.sex || 'U'}`);
+        if (p.bdate || p.bplac) {
+          out.push('1 BIRT');
+          if (p.gdDate || p.bdate) out.push(`2 DATE ${p.gdDate || p.bdate}`);
+          if (p.bplac) out.push(`2 PLAC ${p.bplac}`);
+        }
+        if (p.ddate) {
+          if (p.ddate === 'Помер' || p.ddate === 'Померла' || p.ddate === 'Deceased') out.push('1 DEAT Y');
+          else { out.push('1 DEAT'); out.push(`2 DATE ${p.ddate}`); }
+        }
+        if (p.famc) out.push(`1 FAMC @${p.famc}@`);
+        (p.fams || []).forEach(fid => out.push(`1 FAMS @${fid}@`));
+        if (p.note) out.push(wrapGedcomNote(p.note));
+      });
+      state.families.forEach(f => {
+        if (!f.husb && !f.wife && (!f.children || !f.children.length)) return;
+        out.push(`0 @${f.id}@ FAM`);
+        if (f.husb) out.push(`1 HUSB @${f.husb}@`);
+        if (f.wife) out.push(`1 WIFE @${f.wife}@`);
+        (f.children || []).forEach(cid => out.push(`1 CHIL @${cid}@`));
+      });
+      out.push('0 TRLR');
+      const blob = new Blob([out.join('\n') + '\n'], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'savchuk-rodovid.ged';
+      a.click();
+      URL.revokeObjectURL(url);
+      notify('Завантажено файл savchuk-rodovid.ged');
+    }
+
+    function importGEDCOM(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const lines = reader.result.split(/\r?\n/);
+          const people = [], families = [];
+          let cur = null, curType = '', subTag = '';
+          lines.forEach(raw => {
+            const m = raw.match(/^(\d+)\s+(@[^@]+@|\S+)(?:\s+(.*))?$/);
+            if (!m) return;
+            const lvl = parseInt(m[1], 10), tok = m[2], val = (m[3] || '').trim();
+            if (lvl === 0) {
+              subTag = '';
+              if (val === 'INDI') {
+                curType = 'INDI';
+                cur = { id: tok.replace(/@/g,''), uk:'', givn:'', surn:'', maiden:'', sex:'U', bdate:'', ddate:'', bplac:'', role:'Родич', gen:0, branch:'paternal', status:'confirmed', famc:'', fams:[], note:'' };
+                people.push(cur);
+              } else if (val === 'FAM') {
+                curType = 'FAM';
+                cur = { id: tok.replace(/@/g,''), husb:'', wife:'', children:[] };
+                families.push(cur);
+              } else { cur = null; curType = ''; }
+            } else if (cur && curType === 'INDI') {
+              if (lvl === 1) {
+                subTag = tok;
+                if (tok === 'NAME' && !cur.givn) {
+                  const nm = val.match(/^(.*?)\s*\/(.*?)\//);
+                  cur.givn = nm ? nm[1].trim() : val;
+                  cur.surn = nm ? nm[2].trim() : '';
+                  cur.uk = [cur.surn, cur.givn].filter(Boolean).join(' ');
+                } else if (tok === 'NAME' && /[А-ЯІЇЄҐа-яіїєґ]/.test(val)) {
+                  cur.uk = val.replace(/\//g, '').trim();
+                } else if (tok === 'SEX') cur.sex = val;
+                else if (tok === 'DEAT' && val === 'Y') cur.ddate = 'Помер(ла)';
+                else if (tok === 'FAMC') cur.famc = val.replace(/@/g,'');
+                else if (tok === 'FAMS') cur.fams.push(val.replace(/@/g,''));
+                else if (tok === 'NOTE') cur.note = val;
+              } else if (lvl === 2) {
+                if (subTag === 'BIRT' && tok === 'DATE') cur.bdate = val;
+                else if (subTag === 'BIRT' && tok === 'PLAC') cur.bplac = val;
+                else if (subTag === 'RESI' && tok === 'PLAC' && !cur.bplac) cur.bplac = val;
+                else if (subTag === 'DEAT' && tok === 'DATE') cur.ddate = val;
+                else if (subTag === 'NOTE' && (tok === 'CONT' || tok === 'CONC')) cur.note += (tok === 'CONT' ? '\n' : '') + val;
+              }
+            } else if (cur && curType === 'FAM' && lvl === 1) {
+              if (tok === 'HUSB') cur.husb = val.replace(/@/g,'');
+              else if (tok === 'WIFE') cur.wife = val.replace(/@/g,'');
+              else if (tok === 'CHIL') cur.children.push(val.replace(/@/g,''));
+            }
+          });
+          if (!people.length) throw new Error('Записів INDI не знайдено');
+          const byId = Object.fromEntries(people.map(p => [p.id, p]));
+          const famById = Object.fromEntries(families.map(f => [f.id, f]));
+          people[0].gen = 0; people[0].branch = 'self';
+          const q = [people[0].id], seen = new Set([people[0].id]);
+          while (q.length) {
+            const p = byId[q.shift()];
+            if (p.famc && famById[p.famc]) {
+              const pf = famById[p.famc];
+              [pf.husb, pf.wife].filter(Boolean).forEach(id => { if (byId[id] && !seen.has(id)) { seen.add(id); byId[id].gen = p.gen + 1; q.push(id); }});
+              pf.children.forEach(id => { if (byId[id] && !seen.has(id)) { seen.add(id); byId[id].gen = p.gen; q.push(id); }});
+            }
+            (p.fams || []).forEach(fid => {
+              const sf = famById[fid]; if (!sf) return;
+              [sf.husb, sf.wife].filter(Boolean).forEach(id => { if (byId[id] && !seen.has(id)) { seen.add(id); byId[id].gen = p.gen; q.push(id); }});
+              sf.children.forEach(id => { if (byId[id] && !seen.has(id)) { seen.add(id); byId[id].gen = p.gen - 1; q.push(id); }});
+            });
+          }
+          state = { people, families };
+          persistState();
+          selectPerson(people[0].id);
+          fitToScreen();
+          notify(`Імпортовано ${people.length} осіб із ${file.name}`);
+        } catch (err) { notify('Помилка читання GEDCOM: ' + err.message); }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function resetDefaultData() {
+      state = JSON.parse(JSON.stringify(INITIAL_DATA));
+      persistState();
+      selectPerson('I1');
+      fitToScreen();
+      notify('Відновлено початкові дані родинного дерева');
+    }
+
+    function switchTab(tab) {
+      const isTree = tab === 'tree';
+      document.getElementById('tree-view').style.display = isTree ? 'block' : 'none';
+      document.getElementById('inspector').style.display = isTree ? 'flex' : 'none';
+      document.getElementById('dossier-view').style.display = isTree ? 'none' : 'block';
+      document.getElementById('tab-tree').classList.toggle('active', isTree);
+      document.getElementById('tab-dossier').classList.toggle('active', !isTree);
+      if (isTree) fitToScreen();
+    }
+
+    function toggleTheme() {
+      const isLight = document.documentElement.classList.toggle('light');
+      document.getElementById('theme-btn').textContent = isLight ? 'Темна тема' : 'Світла тема';
+    }
+
+    function notify(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(notify._timer);
+      notify._timer = setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    const treeViewEl = document.getElementById('tree-view');
+    treeViewEl.addEventListener('mousedown', (e) => {
+      if (e.target.closest('.person-card') || e.target.closest('.zoom-controls')) return;
+      isDragging = true;
+      dragStartX = e.clientX - panX;
+      dragStartY = e.clientY - panY;
+      treeViewEl.classList.add('grabbing');
+    });
+    window.addEventListener('mousemove', (e) => {
+      if (!isDragging) return;
+      panX = e.clientX - dragStartX;
+      panY = e.clientY - dragStartY;
+      applyTransform();
+    });
+    window.addEventListener('mouseup', () => {
+      isDragging = false;
+      treeViewEl.classList.remove('grabbing');
+    });
+    treeViewEl.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const rect = treeViewEl.getBoundingClientRect();
+      const mx = e.clientX - rect.left, my = e.clientY - rect.top, prev = scale;
+      scale = Math.min(2.0, Math.max(0.35, scale * (e.deltaY < 0 ? 1.1 : 0.91)));
+      panX = mx - (mx - panX) * (scale / prev);
+      panY = my - (my - panY) * (scale / prev);
+      applyTransform();
+    }, { passive: false });
+    window.addEventListener('resize', () => fitToScreen());
+
+    selectPerson('I1');
+    setTimeout(fitToScreen, 30);
+  </script>
+</body>
+</html>
