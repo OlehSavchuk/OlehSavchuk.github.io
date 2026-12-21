@@ -1,6 +1,6 @@
 ---
 title: GPU Ensemble QMD & Cluster Transport
-date: 2026-12-20
+date: 2026-12-21
 featured: true
 links:
   - type: site
@@ -124,6 +124,62 @@ Finally, keeping the exact FOPI 8D $\beta$-equilibrated EoS up to the heavy-ion 
   <img loading="lazy" src="/uploads/cuda-cluster-transport/aps_conformal_softening_cs2_and_mr.png" alt="High-density conformal softening above 2.5 n0 and resulting neutron-star M-R diagram">
 </div>
 <p class="eos-caption"><strong>Fig. 7.</strong> High-density conformal softening above $2.5\,n_0$: (a) $\beta$-equilibrium speed of sound $c_s^2/c^2$ and (b) resulting $M$–$R$ curves. Canonical $1.4\,M_\odot$ stars are invariant to $\Delta R_{1.4} \le 0.05\;\mathrm{km}$; immediate clamping to $c_s^2 \to 1/3$ at $2.5\,n_0$ caps $M_{\mathrm{TOV}}$ at $1.82\,M_\odot$ (ruled out by PSR J0740+6620), whereas a smooth crossover-like peak ($c_{s,\max}^2/c^2 \approx 0.53$ near $3.8\,n_0$ returning to $1/3$ by $6\,n_0$) yields $M_{\mathrm{TOV}} \approx 2.06\,M_\odot$ right on PSR J0740+6620.</p>
+
+#### 4. Self-Consistent Freeze-Out Potential, Unweighted FOPI 8D & S$\pi$RIT $\mathrm{Sn}+\mathrm{Sn}$ ($270\;A\,\mathrm{MeV}$) Joint Inference
+
+Removing the mean-field potential double-counting in the Cooper–Frye HRG inversion (`e_HRG = e_th - 0.5 * v_mf` in `cooper_frye_gpu.cuh`, keeping chemical $T_{\mathrm{hrg}}$ and kinetic exit $T_{\mathrm{eff}}$ self-consistent with standard vacuum cluster binding energies) resolves ${}^4\mathrm{He}$ over-absorption at low beam energies ($270$–$400\;A\,\mathrm{MeV}$) and eliminates the unphysical low-$u_{t0}$ ${}^4\mathrm{He}$ $v_2$ bump at $1.0\;A\,\mathrm{GeV}$. Re-running the full 28-point FOPI 8D campaign ($0.4$–$1.5\;A\,\mathrm{GeV}$, all 168 4D `.cfsf` hypersurfaces saved) with strictly unweighted ($\omega_j = 1$) likelihoods yields an interior high-density MDI saturation $\kappa_{\mathrm{md}} = 0.16 \pm 0.07$ and $\chi\mathrm{EFT}$-consistent saturation parameters:
+
+| FOPI 8D Parameter (Post-Fix) | **Pure Unweighted ($\omega_j = 1$)** | Group-Unweighted | Unweighted Flat Prior |
+| :--- | :---: | :---: | :---: |
+| $K_0\;[\mathrm{MeV}]$ | **$215.4^{+12.0}_{-12.2}$** | $225.3^{+14.9}_{-15.1}$ | $202.6$ |
+| $Q_0\;[\mathrm{MeV}]$ | **$-434^{+67}_{-54}$** | $-447^{+66}_{-49}$ | $-445$ |
+| $m^*_0 / m_N$ | **$0.819^{+0.028}_{-0.022}$** | $0.809^{+0.027}_{-0.023}$ | $0.822$ |
+| $\Lambda_0\;[\mathrm{GeV}]$ | **$0.566^{+0.078}_{-0.102}$** | $0.513^{+0.079}_{-0.068}$ | $0.571$ |
+| $\kappa_{\mathrm{md}}$ | **$0.156^{+0.067}_{-0.071}$** | $0.194^{+0.107}_{-0.099}$ | $0.152$ |
+| $\beta_\Lambda$ | **$+0.068^{+0.078}_{-0.074}$** | $+0.078^{+0.105}_{-0.086}$ | $+0.070$ |
+| $L\;[\mathrm{MeV}]$ | **$57.9^{+6.5}_{-6.3}$** | $57.9^{+7.1}_{-6.9}$ | $54.2$ |
+| $K_{\mathrm{sym}}\;[\mathrm{MeV}]$ | **$-116^{+76}_{-60}$** | $-108^{+56}_{-54}$ | $-115$ |
+| **$P_{\mathrm{SNM}}(2\,n_0)\;[\mathrm{MeV\,fm^{-3}}]$** | **$12.44^{+1.13}_{-1.01}$** | **$12.72^{+1.17}_{-0.91}$** | — |
+
+<div class="eos-card">
+  <img loading="lazy" src="/uploads/cuda-cluster-transport/fopi_unweighted_8d_corner_potfix.png" alt="Updated unweighted 8D FOPI Bayesian corner plot after freeze-out potential fix">
+</div>
+<p class="eos-caption"><strong>Fig. 8.</strong> Updated unweighted ($\omega_j = 1$) 8D FOPI Bayesian corner plot after the self-consistent freeze-out potential fix, showing the interior $\kappa_{\mathrm{md}} = 0.16 \pm 0.07$ peak and tight constraints on $K_0, m^*_0/m_N$, and $L$.</p>
+
+<div class="eos-card">
+  <img loading="lazy" src="/uploads/cuda-cluster-transport/fopi_unweighted_eos_and_flow_potfix.png" alt="Updated unweighted FOPI 8D EoS, effective mass, symmetry energy, and excitation functions">
+</div>
+<p class="eos-caption"><strong>Fig. 9.</strong> Updated FOPI 8D extraction: (a) $P_{\mathrm{SNM}}(n_B)$ running through the center of the Danielewicz (2002) band, (b) smoothly monotonic $m^*(n_B, p_F)/m_N$ and $E_{\mathrm{sym}}(n_B)$, and (c–d) multi-species $dv_1/dy_0$ and $\langle v_2 \rangle$ excitation functions across $0.4$–$1.5\;A\,\mathrm{GeV}$.</p>
+
+<div class="eos-card">
+  <img loading="lazy" src="/uploads/cuda-cluster-transport/fopi_unweighted_v2_profiles_potfix.png" alt="Updated unweighted FOPI 8D differential v2(ut0) profiles across 0.4 to 1.5 A GeV">
+</div>
+<p class="eos-caption"><strong>Fig. 10.</strong> Updated differential elliptic flow $v_2(u_{t0})$ ($|y_0| < 0.4$) for $p, d, t$ across all six FOPI beam energies.</p>
+
+We further extended the unweighted Bayesian analysis to **S$\pi$RIT ${}^{132}\mathrm{Sn}+{}^{124}\mathrm{Sn}$ and ${}^{108}\mathrm{Sn}+{}^{112}\mathrm{Sn}$ collisions at $270\;A\,\mathrm{MeV}$**, combining central ($b_0 < 0.15$) $\mathrm{d}N/\mathrm{d}y_0$ and cluster double ratios $\mathrm{DR}_{d/p}, \mathrm{DR}_{t/p}$ (Kaneko *et al.*, *PLB* 822, 136681 (2021)), mid-central ($0.15 \le b_0 \le 0.35$) collective flow $v_1(y_0), v_2(y_0), v_{11}, v_{20}$ for $p, d, t, {}^3\mathrm{He}, {}^4\mathrm{He}$ (Kurata-Nishimura *et al.*, *PLB* 871, 139970 (2025)), and high-$p_T$ charged-pion spectral ratios $\mathrm{SR}(\pi^-/\pi^+), \mathrm{DR}(\pi^-/\pi^+)$ (Estee *et al.*, *PRL* 126, 162701 (2021)):
+
+| S$\pi$RIT 5D Parameter (Unweighted, Post-Fix) | Protons + Clusters | Flow-Only | **Joint (+ Charged Pions)** |
+| :--- | :---: | :---: | :---: |
+| $m^*_0 / m_N$ | $0.903^{+0.031}_{-0.033}$ | $0.947^{+0.009}_{-0.022}$ | **$0.909^{+0.031}_{-0.039}$** |
+| $E_{\mathrm{sym},0}\;[\mathrm{MeV}]$ | $30.97^{+0.94}_{-0.81}$ | $31.48^{+1.28}_{-1.06}$ | **$30.74^{+0.58}_{-0.57}$** |
+| $L\;[\mathrm{MeV}]$ | $35.2^{+5.0}_{-2.4}$ | $36.7^{+6.8}_{-3.6}$ | **$34.5^{+3.8}_{-1.9}$** |
+| $K_{\mathrm{sym}}\;[\mathrm{MeV}]$ | $-78^{+70}_{-72}$ | $-64^{+85}_{-100}$ | **$-207^{+32}_{-26}$** |
+| $\Delta m^*_{np}/\delta$ | $-0.044^{+0.124}_{-0.122}$ | $-0.101^{+0.142}_{-0.126}$ | **$+0.096^{+0.058}_{-0.058}$** |
+
+<div class="eos-card">
+  <img loading="lazy" src="/uploads/cuda-cluster-transport/spirit_5d_joint_unweighted_corner_potfix.png" alt="SπRIT 5D unweighted joint Bayesian corner plot">
+</div>
+<p class="eos-caption"><strong>Fig. 11.</strong> Unweighted 5D S$\pi$RIT Bayesian corner plot comparing Protons + Clusters (dashed green), Flow-Only (dotted orange), and the Joint fit including charged-pion spectral ratios (filled blue).</p>
+
+<div class="eos-card">
+  <img loading="lazy" src="/uploads/cuda-cluster-transport/spirit_clusters_dndy_and_dr_potfix.png" alt="SπRIT central dN/dy0 spectra, normalized stopping, and cluster double ratios">
+</div>
+<p class="eos-caption"><strong>Fig. 12.</strong> Central ($b_0 < 0.15$) S$\pi$RIT $\mathrm{d}N/\mathrm{d}y_0$ spectra for $p, d, t$, normalized stopping profiles, and cluster double ratios $\mathrm{DR}_{d/p}(y_0)$ and $\mathrm{DR}_{t/p}(y_0)$ with standard vacuum binding energies vs. Kaneko <em>et al.</em> (2021).</p>
+
+<div class="eos-card">
+  <img loading="lazy" src="/uploads/cuda-cluster-transport/spirit_protons_clusters_flow_y0_potfix.png" alt="SπRIT mid-central directed and elliptic flow for protons and light clusters">
+</div>
+<p class="eos-caption"><strong>Fig. 13.</strong> Mid-central ($0.15 \le b_0 \le 0.35$) S$\pi$RIT directed flow $v_1(y_0)$, elliptic flow $v_2(y_0)$, and mass-hierarchy slopes $v_{11}$ and $v_{20}$ across $p, d, t, {}^3\mathrm{He}, {}^4\mathrm{He}$ vs. Kurata-Nishimura <em>et al.</em> (2025).</p>
 
 ---
 
