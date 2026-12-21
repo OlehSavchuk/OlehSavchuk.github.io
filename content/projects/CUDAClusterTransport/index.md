@@ -181,6 +181,34 @@ We further extended the unweighted Bayesian analysis to **S$\pi$RIT ${}^{132}\ma
 </div>
 <p class="eos-caption"><strong>Fig. 13.</strong> Mid-central ($0.15 \le b_0 \le 0.35$) S$\pi$RIT directed flow $v_1(y_0)$, elliptic flow $v_2(y_0)$, and mass-hierarchy slopes $v_{11}$ and $v_{20}$ across $p, d, t, {}^3\mathrm{He}, {}^4\mathrm{He}$ vs. Kurata-Nishimura <em>et al.</em> (2025).</p>
 
+#### 5. Final Unweighted FOPI 8D Comparison: Protons + Clusters vs. Clusters-Only & Reduced $v_1$ Weight
+
+Excluding free protons ($p$) and reducing the $v_1$ slope weight ($15\%$ systematic uncertainty) on the exact event-by-event $\langle v \rangle$ (`v_bar`) + self-consistent freeze-out 168-run FOPI dataset lowers the Birge calibration factor from $s^2 = 8.40 \to 5.27$ while preserving soft saturation stiffness ($K_0 = 216\;\mathrm{MeV}$) and stiffening the high-density suprasaturation EoS ($Q_0 = -314\;\mathrm{MeV}$, $P_{\mathrm{SNM}}(2\,n_0) = 14.2^{+1.4}_{-1.3}\;\mathrm{MeV\,fm^{-3}}$, $P_{\mathrm{SNM}}(3\,n_0) = 68.5^{+10.0}_{-11.2}\;\mathrm{MeV\,fm^{-3}}$):
+
+| Parameter / Pressure | **Full ($p+$clust)** | **Full (red. $v_1$ 15%)** | **Clusters-Only** | **Clusters-Only (red. $v_1$ 15%)** | **Clusters $v_2$-Only** |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Birge $s^2$ | $8.40$ | $7.87$ | $6.02$ | **$5.27$** | $5.84$ |
+| $K_0\;[\mathrm{MeV}]$ | $215.2^{+12.6}_{-12.6}$ | $214.0^{+12.7}_{-12.9}$ | $222.1^{+14.8}_{-15.2}$ | **$216.0^{+14.7}_{-14.4}$** | $216.4^{+14.0}_{-14.9}$ |
+| $Q_0\;[\mathrm{MeV}]$ | $-435^{+71}_{-53}$ | $-418^{+79}_{-63}$ | $-349^{+71}_{-66}$ | **$-314^{+78}_{-73}$** | $-286^{+85}_{-81}$ |
+| $m^*_0 / m_N$ | $0.820^{+0.027}_{-0.022}$ | $0.833^{+0.029}_{-0.027}$ | $0.804^{+0.022}_{-0.021}$ | **$0.808^{+0.022}_{-0.022}$** | $0.816^{+0.024}_{-0.024}$ |
+| $\Lambda_0\;[\mathrm{GeV}]$ | $0.563^{+0.082}_{-0.097}$ | $0.608^{+0.069}_{-0.113}$ | $0.452^{+0.070}_{-0.037}$ | **$0.452^{+0.080}_{-0.038}$** | $0.481^{+0.103}_{-0.060}$ |
+| $\kappa_{\mathrm{md}}$ | $0.154^{+0.067}_{-0.070}$ | $0.136^{+0.074}_{-0.070}$ | $0.110^{+0.068}_{-0.059}$ | **$0.107^{+0.062}_{-0.058}$** | $0.109^{+0.069}_{-0.061}$ |
+| $\beta_\Lambda$ | $+0.068^{+0.078}_{-0.077}$ | $+0.054^{+0.081}_{-0.070}$ | $+0.052^{+0.088}_{-0.066}$ | **$+0.051^{+0.084}_{-0.068}$** | $+0.054^{+0.087}_{-0.069}$ |
+| $L\;[\mathrm{MeV}]$ | $57.7^{+6.3}_{-6.1}$ | $57.3^{+6.6}_{-6.3}$ | $55.8^{+6.6}_{-6.1}$ | **$56.5^{+6.6}_{-6.5}$** | $57.4^{+6.8}_{-6.5}$ |
+| $K_{\mathrm{sym}}\;[\mathrm{MeV}]$ | $-120^{+80}_{-58}$ | $-122^{+82}_{-58}$ | $-174^{+48}_{-32}$ | **$-182^{+41}_{-28}$** | $-179^{+44}_{-30}$ |
+| **$P_{\mathrm{SNM}}(2\,n_0)\;[\mathrm{MeV\,fm^{-3}}]$** | $12.6 \pm 1.2$ | $12.5^{+1.6}_{-1.0}$ | $13.8^{+1.4}_{-1.1}$ | **$14.2^{+1.4}_{-1.3}$** | $14.7^{+1.7}_{-1.3}$ |
+| **$P_{\mathrm{SNM}}(3\,n_0)\;[\mathrm{MeV\,fm^{-3}}]$** | $53.6^{+9.6}_{-7.5}$ | $53.6^{+11.3}_{-6.6}$ | $63.1^{+9.8}_{-8.7}$ | **$68.5^{+10.0}_{-11.2}$** | $71.5^{+13.5}_{-10.4}$ |
+
+<div class="eos-card">
+  <img loading="lazy" src="/uploads/cuda-cluster-transport/fopi_8d_clusters_only_potfix_corner.png" alt="Final unweighted 8D FOPI Clusters-Only vs Full Bayesian corner plot">
+</div>
+<p class="eos-caption"><strong>Fig. 14.</strong> Final unweighted 8D FOPI corner plot comparing Clusters-Only ($d, t, A=3, {}^4\mathrm{He}$, filled green), Full Protons + Clusters (dashed blue), and Clusters $v_2$-Only (dotted red).</p>
+
+<div class="eos-card">
+  <img loading="lazy" src="/uploads/cuda-cluster-transport/fopi_8d_clusters_only_potfix_eos_and_v2.png" alt="Final Clusters-Only extracted SNM pressure, Landau effective mass, and 6-energy cluster v2 profiles">
+</div>
+<p class="eos-caption"><strong>Fig. 15.</strong> Final Clusters-Only extraction: (a) cold SNM pressure $P_{\mathrm{SNM}}(n_B)$ stiffening cleanly at $2$–$3\,n_0$ within Danielewicz (2002), (e) smoothly monotonic Landau effective mass $m^*(n_B, p_F)/m_N$, and (b–d, f–h) differential deuteron and triton $v_2(u_{t0})$ profiles across $0.4$–$1.5\;A\,\mathrm{GeV}$.</p>
+
 ---
 
 ### Measured GPU vs. CPU Performance (`RTX 3060 12 GB` vs. `Ryzen 5 5600X`, Native `FP32`)
