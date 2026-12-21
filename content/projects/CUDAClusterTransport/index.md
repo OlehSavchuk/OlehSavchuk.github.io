@@ -100,30 +100,30 @@ Training heteroscedastic anisotropic Matérn-$5/2$ Gaussian Process emulators ac
 
 #### 3. Speed of Sound ($c_s^2/c^2$), Neutron-Star $M$–$R$ Relation & High-Density Conformal Softening
 
-Propagating the 8D heavy-ion posterior out of sample into charge-neutral $\beta$-equilibrated ($n, p, e, \mu$) matter matched thermodynamically to a Baym–Pethick–Sutherland (BPS) outer crust and Douchin–Haensel SLy4 inner crust yields $P_{\mathrm{PNM}}(2\,n_0) = 20.7^{+6.3}_{-5.9}\;\mathrm{MeV\,fm^{-3}}$ (LIGO/Virgo GW170817: $21.8^{+16.9}_{-10.6}\;\mathrm{MeV\,fm^{-3}}$), a conformal sound-speed crossing $c_s^2/c^2 = 1/3$ at $n_B \approx 2.54\,n_0$, canonical radius **$R_{1.4} = 12.11^{+0.46}_{-0.61}\;\mathrm{km}$**, quadrupole tidal deformability **$\Lambda_{1.4} = 355^{+92}_{-101}$**, and maximum mass **$M_{\mathrm{TOV}} = 2.30^{+0.13}_{-0.34}\,M_\odot$** ($84.0\%$ of pure heavy-ion draws satisfy $M_{\mathrm{TOV}} \ge 1.95\,M_\odot$ with zero astrophysical prior).
+Propagating our latest self-consistent unweighted FOPI 8D + $\mathrm{N^3LO}\;\chi\mathrm{EFT}$ posterior out of sample into charge-neutral $\beta$-equilibrated ($n, p, e, \mu$) matter matched thermodynamically to a Baym–Pethick–Sutherland (BPS) outer crust and Douchin–Haensel SLy4 inner crust yields $P_{\mathrm{PNM}}(2\,n_0) = 20.7^{+10.2}_{-6.9}\;\mathrm{MeV\,fm^{-3}}$ (LIGO/Virgo GW170817: $21.8^{+16.9}_{-10.6}\;\mathrm{MeV\,fm^{-3}}$), canonical radius **$R_{1.4} = 11.94^{+0.66}_{-0.90}\;\mathrm{km}$**, quadrupole tidal deformability **$\Lambda_{1.4} = 307^{+162}_{-123}$**, and maximum mass **$M_{\mathrm{TOV}} = 2.16^{+0.13}_{-0.49}\,M_\odot$** ($68.0\%$ of pure heavy-ion + $\chi\mathrm{EFT}$ draws satisfy $M_{\mathrm{TOV}} \ge 2.01\,M_\odot$ with zero astrophysical prior).
 
 <div class="eos-card">
   <img loading="lazy" src="/uploads/cuda-cluster-transport/aps_fig5_speed_of_sound.png" alt="Adiabatic speed of sound squared and pressure in SNM and PNM">
 </div>
-<p class="eos-caption"><strong>Fig. 5.</strong> (a) Squared adiabatic speed of sound $c_s^2/c^2 = dP/d\varepsilon$ and (b) cold pressure $P(n_B)$ in symmetric nuclear matter ($\delta = 0$, solid red) and exact pure neutron matter ($\delta = 1$, dashed blue) up to $3\,n_0$, compared with $\mathrm{N^3LO}\;\chi\mathrm{EFT}$ and GW170817.</p>
+<p class="eos-caption"><strong>Fig. 5.</strong> (a) Squared adiabatic speed of sound $c_s^2/c^2 = dP/d\varepsilon$ and (b) cold pressure $P(n_B)$ in symmetric nuclear matter ($\delta = 0$, solid red) and exact pure neutron matter ($\delta = 1$, dashed blue) up to $3\,n_0$ from the FOPI 8D + $\mathrm{N^3LO}\;\chi\mathrm{EFT}$ posterior, compared with $\mathrm{N^3LO}\;\chi\mathrm{EFT}$ and GW170817.</p>
 
 <div class="eos-card eos-card-narrow">
   <img loading="lazy" src="/uploads/cuda-cluster-transport/aps_fig6_neutron_star_mr.png" alt="Canonical Neutron-Star Mass-Radius Diagram">
 </div>
-<p class="eos-caption"><strong>Fig. 6.</strong> Out-of-sample neutron-star $M$–$R$ diagram predicted purely from FOPI $0.4$–$1.5\;A\,\mathrm{GeV}$ heavy-ion flow ($68\%$ and $95\%$ credible regions + posterior median EoS curve; dashed: clusters-only median EoS) vs. LIGO/Virgo GW170817 and NICER millisecond pulsars (PSR J0030+0451, J0437$-$4715, and J0740+6620).</p>
+<p class="eos-caption"><strong>Fig. 6.</strong> Out-of-sample neutron-star $M$–$R$ diagram predicted from FOPI $0.4$–$1.5\;A\,\mathrm{GeV}$ heavy-ion flow + $\mathrm{N^3LO}\;\chi\mathrm{EFT}$ ($68\%$ and $95\%$ credible regions + Full posterior median EoS curve; dashed: Clusters-only + $\chi\mathrm{EFT}$ median EoS) vs. LIGO/Virgo GW170817 and NICER millisecond pulsars (PSR J0030+0451, J0437$-$4715, and J0740+6620).</p>
 
-Finally, keeping the exact FOPI 8D $\beta$-equilibrated EoS up to the heavy-ion compression reach $n_B = 2.5\,n_0$ and enforcing an asymptotic high-density return to the perturbative-QCD conformal limit $c_s^2/c^2 \to 1/3$ above $2.5\,n_0$ tests the Bedaque–Steiner conformal sound-speed bound directly:
+Finally, keeping the exact FOPI 8D + $\chi\mathrm{EFT}$ $\beta$-equilibrated EoS up to the heavy-ion compression reach $n_B = 2.5\,n_0$ and enforcing an asymptotic high-density return to the perturbative-QCD conformal limit $c_s^2/c^2 \to 1/3$ above $2.5\,n_0$ tests the Bedaque–Steiner conformal sound-speed bound directly:
 
 | High-Density Continuation ($n_B > 2.5\,n_0$) | Peak $c_{s,\max}^2 / c^2$ | $R_{1.4}\;[\mathrm{km}]$ | $\Lambda_{1.4}$ | $M_{\mathrm{TOV}}\;[M_\odot]$ | $P(M_{\mathrm{TOV}} \ge 2.01\,M_\odot)$ |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Stiff causal continuation** ($c_s^2 \le 1$) | $1.00$ | $12.16^{+0.42}_{-0.72}$ | $357^{+76}_{-119}$ | $2.27^{+0.15}_{-0.27}$ | $83.3\%$ |
-| **$C^1$ peak $\to$ conformal** ($c_s^2 \to 1/3$) | $0.53$ (at $\sim 3.8\,n_0$) | $12.16^{+0.42}_{-0.72}$ | $355^{+76}_{-122}$ | $2.03^{+0.18}_{-0.31}$ (median EoS: $2.06$) | $54.0\%$ |
-| **Direct conformal at $2.5\,n_0$** ($c_s^2 \to 1/3$) | $0.33$ | $12.11^{+0.43}_{-0.73}$ | $344^{+83}_{-131}$ | $1.82^{+0.10}_{-0.12}$ | $3.3\%$ |
+| **Stiff causal continuation** ($c_s^2 \le 1$) | $1.00$ | $11.94^{+0.66}_{-0.90}$ | $307^{+162}_{-123}$ | $2.16^{+0.13}_{-0.49}$ | $68.0\%$ |
+| **$C^1$ peak $\to$ conformal** ($c_s^2 \to 1/3$) | $0.53$ (at $\sim 3.8\,n_0$) | $11.93^{+0.66}_{-0.88}$ | $305^{+164}_{-128}$ | $1.92^{+0.18}_{-0.39}$ | $34.0\%$ |
+| **Direct conformal at $2.5\,n_0$** ($c_s^2 \to 1/3$) | $0.33$ | $11.84^{+0.75}_{-0.86}$ | $292^{+175}_{-121}$ | $1.77^{+0.15}_{-0.13}$ | $0.0\%$ |
 
 <div class="eos-card">
   <img loading="lazy" src="/uploads/cuda-cluster-transport/aps_conformal_softening_cs2_and_mr.png" alt="High-density conformal softening above 2.5 n0 and resulting neutron-star M-R diagram">
 </div>
-<p class="eos-caption"><strong>Fig. 7.</strong> High-density conformal softening above $2.5\,n_0$: (a) $\beta$-equilibrium speed of sound $c_s^2/c^2$ and (b) resulting $M$–$R$ curves. Canonical $1.4\,M_\odot$ stars are invariant to $\Delta R_{1.4} \le 0.05\;\mathrm{km}$; immediate clamping to $c_s^2 \to 1/3$ at $2.5\,n_0$ caps $M_{\mathrm{TOV}}$ at $1.82\,M_\odot$ (ruled out by PSR J0740+6620), whereas a smooth crossover-like peak ($c_{s,\max}^2/c^2 \approx 0.53$ near $3.8\,n_0$ returning to $1/3$ by $6\,n_0$) yields $M_{\mathrm{TOV}} \approx 2.06\,M_\odot$ right on PSR J0740+6620.</p>
+<p class="eos-caption"><strong>Fig. 7.</strong> High-density conformal softening above $2.5\,n_0$ for the FOPI 8D + $\mathrm{N^3LO}\;\chi\mathrm{EFT}$ posterior: (a) $\beta$-equilibrium speed of sound $c_s^2/c^2$ and (b) resulting $M$–$R$ curves. Canonical $1.4\,M_\odot$ stars are invariant to $\Delta R_{1.4} \le 0.10\;\mathrm{km}$; immediate clamping to $c_s^2 \to 1/3$ at $2.5\,n_0$ caps $M_{\mathrm{TOV}}$ at $1.77\,M_\odot$ ($0\%$ support for $M_{\mathrm{TOV}} \ge 2.01\,M_\odot$), whereas a stiff hadronic core or smooth non-monotonic crossover peak above $c_s^2/c^2 = 1/3$ is required to reach PSR J0740+6620.</p>
 
 #### 4. Self-Consistent Freeze-Out Potential, Unweighted FOPI 8D & S$\pi$RIT $\mathrm{Sn}+\mathrm{Sn}$ ($270\;A\,\mathrm{MeV}$) Joint Inference
 
@@ -208,6 +208,34 @@ Excluding free protons ($p$) and reducing the $v_1$ slope weight ($15\%$ systema
   <img loading="lazy" src="/uploads/cuda-cluster-transport/fopi_8d_clusters_only_potfix_eos_and_v2.png" alt="Final Clusters-Only extracted SNM pressure, Landau effective mass, and 6-energy cluster v2 profiles">
 </div>
 <p class="eos-caption"><strong>Fig. 15.</strong> Final Clusters-Only extraction: (a) cold SNM pressure $P_{\mathrm{SNM}}(n_B)$ stiffening cleanly at $2$–$3\,n_0$ within Danielewicz (2002), (e) smoothly monotonic Landau effective mass $m^*(n_B, p_F)/m_N$, and (b–d, f–h) differential deuteron and triton $v_2(u_{t0})$ profiles across $0.4$–$1.5\;A\,\mathrm{GeV}$.</p>
+
+#### 6. Low-Density $\mathrm{N^3LO}\;\chi\mathrm{EFT}$ Prior ($n_B \le 1.5\,n_0$) + FOPI 8D Joint Posterior
+
+Imposing an explicit $\mathrm{N^3LO}\;\chi\mathrm{EFT}$ ($n_B \le 1.5\,n_0$ PNM + SNM) low-density prior on top of the unweighted FOPI 8D likelihood confirms zero tension between heavy-ion flow and chiral effective field theory: the flat-prior FOPI Clusters-Only posterior ($L = 53.6^{+11.0}_{-9.4}\;\mathrm{MeV}$, $Q_0 = -274\;\mathrm{MeV}$, $m^*_0/m_N = 0.813$) already sits inside the $\chi\mathrm{EFT}$ band, and adding $\chi\mathrm{EFT}$ tightens $L$ by $3.5\times$ while preserving the suprasaturation pressure extracted from FOPI flow:
+
+| Parameter / Derived Quantity | **Clusters-Only (Flat Prior)** | **Clusters-Only + $\mathrm{N^3LO}\;\chi\mathrm{EFT}$** | **Full ($p+$Clusters) + $\mathrm{N^3LO}\;\chi\mathrm{EFT}$** |
+| :--- | :---: | :---: | :---: |
+| $K_0\;[\mathrm{MeV}]$ | $214.0^{+15.3}_{-14.5}$ | **$212.7^{+14.3}_{-13.6}$** | $208.9^{+12.5}_{-12.0}$ |
+| $Q_0\;[\mathrm{MeV}]$ | $-274^{+97}_{-91}$ | **$-269^{+91}_{-88}$** | $-427^{+87}_{-62}$ |
+| $m^*_0 / m_N$ | $0.813^{+0.024}_{-0.023}$ | **$0.815 \pm 0.022$** | $0.831^{+0.030}_{-0.027}$ |
+| $\Lambda_0\;[\mathrm{GeV}]$ | $0.449^{+0.081}_{-0.036}$ | **$0.445^{+0.077}_{-0.033}$** | $0.588^{+0.073}_{-0.106}$ |
+| $\kappa_{\mathrm{md}}$ | $0.111^{+0.068}_{-0.061}$ | **$0.109^{+0.069}_{-0.058}$** | $0.146^{+0.073}_{-0.072}$ |
+| $\beta_\Lambda$ | $+0.055^{+0.085}_{-0.067}$ | **$+0.053^{+0.084}_{-0.067}$** | $+0.059^{+0.082}_{-0.071}$ |
+| $L\;[\mathrm{MeV}]$ | $53.6^{+11.0}_{-9.4}$ | **$52.8^{+3.1}_{-2.8}$** | $51.2^{+3.3}_{-3.1}$ |
+| $K_{\mathrm{sym}}\;[\mathrm{MeV}]$ | $-183^{+44}_{-27}$ | **$-187^{+38}_{-24}$** | $-106^{+99}_{-71}$ |
+| **$P_{\mathrm{SNM}}(2\,n_0)\;[\mathrm{MeV\,fm^{-3}}]$** | $14.9^{+1.9}_{-1.4}$ | **$14.9^{+1.8}_{-1.3}$** | $12.4^{+1.7}_{-1.3}$ |
+| **$P_{\mathrm{SNM}}(3\,n_0)\;[\mathrm{MeV\,fm^{-3}}]$** | $74.3^{+14.4}_{-12.5}$ | **$74.0^{+13.4}_{-11.5}$** | $52.5^{+11.1}_{-6.4}$ |
+| **$P_{\mathrm{PNM}}(2\,n_0)\;[\mathrm{MeV\,fm^{-3}}]$** | $15.6^{+4.3}_{-3.6}$ | **$15.2^{+4.0}_{-3.3}$** | $20.7^{+10.2}_{-6.9}$ |
+
+<div class="eos-card">
+  <img loading="lazy" src="/uploads/cuda-cluster-transport/fopi_8d_chieft_prior_corner.png" alt="8D FOPI Bayesian corner plot with explicit N3LO chiEFT low-density prior">
+</div>
+<p class="eos-caption"><strong>Fig. 16.</strong> 8D FOPI (reduced $v_1$ $15\%$ sys.) posterior comparing Flat-prior Clusters-Only (dashed gray), Clusters-Only + $\mathrm{N^3LO}\;\chi\mathrm{EFT}$ (filled green), and Full Protons + Clusters + $\mathrm{N^3LO}\;\chi\mathrm{EFT}$ (navy). Adding $\chi\mathrm{EFT}$ tightens $L$ from $\pm 10\;\mathrm{MeV}$ to $\pm 3\;\mathrm{MeV}$ with zero shift in the posterior peak.</p>
+
+<div class="eos-card">
+  <img loading="lazy" src="/uploads/cuda-cluster-transport/fopi_8d_chieft_prior_eos.png" alt="SNM pressure, PNM pressure, symmetry energy, and Landau effective mass with N3LO chiEFT prior">
+</div>
+<p class="eos-caption"><strong>Fig. 17.</strong> Extracted (a) cold SNM pressure $P_{\mathrm{SNM}}(n_B)$, (b) pure neutron matter pressure $P_{\mathrm{PNM}}(n_B)$ vs. $\chi\mathrm{EFT}$ and GW170817, (c) symmetry energy $E_{\mathrm{sym}}(n_B)$, and (d) Landau effective mass $m^*(n_B, p_F)/m_N$ under the $\mathrm{N^3LO}\;\chi\mathrm{EFT}$ + FOPI 8D joint inference.</p>
 
 ---
 
