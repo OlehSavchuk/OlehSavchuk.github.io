@@ -39,6 +39,40 @@
 2 CONT Дніпропетровської обл.), селянин, хлібороб-одноосібник. Заарешт.
 2 CONT 18.05.1931 р., звинувачений в а/рад. агітації, засланий до
 2 CONT Північного краю на 3 р. Реабілітований 17.01.1990 р.
+0 @S5@ SOUR
+1 TITL Національний банк репресованих — систематична перевірка (20.12.2026)
+1 AUTH Реабілітовані історією / Український інститут національної пам'яті
+1 PUBL https://www.reabit.org.ua/nbr/ (371663 записи)
+1 NOTE Searches run 20.12.2026: (a) Savchuk + patronymic Mykolaiovych + born
+2 CONT Ivano-Frankivsk obl. returns exactly 3 records (Taras 1929, Petro 1913,
+2 CONT Dmytro 1910) and NO Yosyp Mykolaiovych Savchuk — consistent with the
+2 CONT village memoir that prosecution was only attempted. (b) Pugach +
+2 CONT patronymic Leont* Ukraine-wide returns 3 records, all Fedir
+2 CONT Leontiiovych: two cards for the Topchyne man (1904) plus a namesake
+2 CONT born 1906 in s. Yavdokymivka, Mahdalynivka raion, fitter at the
+2 CONT Dniprodzerzhynsk works, arrested 28.12.1937, SHOT 30.12.1937,
+2 CONT rehabilitated 25.08.1989 (ID=101921) — a different man. (c) Full-text
+2 CONT "Топчине": 15 people, only one Pugach. (d) Full-text "Рогачик": 44
+2 CONT people, no Pugach at all. (e) Full-text "Угорники": 67 people, the
+2 CONT only Savchuk is Petro Ivanovych (ID=344365).
+0 @S6@ SOUR
+1 TITL AGAD (Warsaw) — digitised metrical books of the Lviv archdiocese
+1 AUTH Archiwum Glowne Akt Dawnych, Warszawa
+1 PUBL https://www.szukajwarchiwach.gov.pl/ ; inventories KLwo301new.xml, KEAH299xx.xml
+1 NOTE Fonds 1/301, Roman Catholic parishes of the Lviv archdiocese (2144
+2 CONT units, 1604-1945): Ottynia parish = units 1053-1058, 1373, 1889, 1891;
+2 CONT village Uhorniki = units 1053-1058, 1401, 1896; Grabicz 1053-1058;
+2 CONT Holoskiv 1054-1058. Unit 1/301/0/-/1058 holds birth, marriage and death
+2 CONT extracts for the town of Ottynia AND the villages Uhorniki, Czeremchow,
+2 CONT Grabicz, Odaje, Strupkow, Holoskow and others (40 leaves; former refs
+2 CONT 146, 751, 1044). Fonds 1/299, Evangelical-Augsburg and Helvetic
+2 CONT congregations (382 units, 1764-1941): Kolomyia-Baginsberg congregation =
+2 CONT units 193-199, 202, 225, 236-238, 244, 253, 254, 269, 362, 391,
+2 CONT 407-421; filials Augustdorf (196-198, 238, 363-364, 411-413) and
+2 CONT Neudorf (367-368, 419-421) — where to test the tradition of German
+2 CONT descent on Maria Oleksiivna's side. Fonds 1/298 is Greek Catholic but
+2 CONT holds only 11 parishes of the Stanislaviv diocese, so the Uhornyky
+2 CONT Greek Catholic books remain a DAIFO f.631 matter. Checked 20.12.2026.
 0 @I1@ INDI
 1 NAME Oleh Volodymyrovych /Savchuk/
 2 GIVN Oleh Volodymyrovych
@@ -148,6 +182,11 @@
 2 CONT away prematurely from severe illness. Remembered in village memoirs
 2 CONT (numizmat.org.ua/photos/ugornyky-nkvs/) as "a calm, balanced, kind
 2 CONT person who treated students like a father while being demanding."
+1 NOTE Absent from the National Bank of the Repressed (checked 20.12.2026):
+2 CONT no Yosyp Mykolaiovych Savchuk in 371663 records, supporting that the
+2 CONT Soviet case over his friendship with Mykhailo Smoliak never led to a
+2 CONT conviction. See @S5@.
+2 SOUR @S5@
 0 @I5@ INDI
 1 NAME Maria Oleksiivna //
 2 GIVN Maria Oleksiivna
@@ -176,6 +215,18 @@
 2 CONT Олексіївна). Primary school teacher at Uhornyky school, Kolomyia
 2 CONT Raion (adjacent to Otynia). Daughter of Oleksii (@I12@); maiden
 2 CONT surname to be confirmed.
+1 NOTE Family tradition (oral, unverified): of German origin, and her family
+2 CONT held property before the Soviet period. Consistent with the documented
+2 CONT German colonies of the Otynia area (Nojdorf, Mikulsdorf) under the
+2 CONT Lutheran Baginsberg congregation near Kolomyia, whose colonists bought
+2 CONT servitude forest land from the manorial estate while Ukrainian peasants
+2 CONT held only use-rights. Decisive missing datum: her MAIDEN SURNAME,
+2 CONT recoverable from the 1952 birth record of her son Volodymyr (@I2@),
+2 CONT from her teacher personnel file, or from the Uhornyky household books.
+2 CONT If German, search AGAD fonds 1/299 (Baginsberg). Caveat: the patronymic
+2 CONT Oleksiivna is Slavic, so any German line likely runs through her mother
+2 CONT or a generation further back. See @S6@.
+2 SOUR @S6@
 0 @I6@ INDI
 1 NAME Mikail Izziat ogly /Izatov/
 2 GIVN Mikail Izziat ogly
@@ -305,6 +356,11 @@
 2 CONT agitation charges and exiled to Northern Krai for 3 years;
 2 CONT rehabilitated 17.01.1990 (reabit.org.ua ID=103741). Son of Leontii
 2 CONT Pugatch (@I14@), father of Maria Fedorivna Pugatch (@I7@).
+1 NOTE Do not confuse with the namesake Pugach Fedir Leontiiovych b. 1906 in
+2 CONT s. Yavdokymivka, Mahdalynivka raion (shot 30.12.1937, reabit ID=101921).
+2 CONT No repressed siblings: the only Pugach among the 15 Topchyne records is
+2 CONT this man, and no Pugach appears in the 44 "Rohachyk" records. See @S5@.
+2 SOUR @S5@
 0 @I11@ INDI
 1 NAME Mykola /Savchuk/
 2 GIVN Mykola
