@@ -1,9 +1,9 @@
 0 HEAD
 1 SOUR SavchukFamilyTree
 2 NAME Savchuk Family Tree Builder
-2 VERS 1.5
+2 VERS 1.6
 1 DEST ANY
-1 DATE 20 DEC 2026
+1 DATE 21 DEC 2026
 1 SUBM @SUBM1@
 1 FILE savchuk-family-tree.ged
 1 GEDC
@@ -39,6 +39,21 @@
 2 CONT Дніпропетровської обл.), селянин, хлібороб-одноосібник. Заарешт.
 2 CONT 18.05.1931 р., звинувачений в а/рад. агітації, засланий до
 2 CONT Північного краю на 3 р. Реабілітований 17.01.1990 р.
+0 @S5@ SOUR
+1 TITL Свидетельство о рождении: Иззятова Севиль Микайловна (акт № 325)
+1 AUTH Белебеевское РБ ЗАГС Башкирской АССР
+1 PUBL Запись № 325 от 31.08.1954 г., г. Белебей БАССР
+1 NOTE Original birth certificate issued 31.08.1954 in Belebey, Bashkir
+2 CONT ASSR. Records father as Иззятов Микаил Оглы (азербайджанец) and
+2 CONT mother as Пугач Мария Федоровна (украинка). Bears passport issuance
+2 CONT stamp of Rechytsa City Police Dept, Gomel Oblast (19.10.1970).
+0 @S6@ SOUR
+1 TITL Свідоцтво про народження: Савчук Володимир Йосипович (акт № 232)
+1 AUTH Отинянський ЗАГС Коломийського району Івано-Франківської обл.
+1 PUBL Запис відновлений № 232 від 09.11.1956 р. (видане 26.02.1988 р.)
+1 NOTE Official repeat birth certificate confirming birth on 21.11.1952 in
+2 CONT Otynia (селище Отинія Коломийського р-ну Івано-Франківської обл.) to
+2 CONT Савчук Йосип Миколайович (українець) and Савчук Марія Олексіївна.
 0 @I1@ INDI
 1 NAME Oleh Volodymyrovych /Savchuk/
 2 GIVN Oleh Volodymyrovych
@@ -67,18 +82,28 @@
 1 SEX M
 1 BIRT
 2 DATE 21 NOV 1952
-2 PLAC Kolomyia, Ivano-Frankivsk Oblast, Ukraine
+2 PLAC Otynia, Kolomyia Raion, Ivano-Frankivsk Oblast, Ukraine
 2 SOUR @S1@
+2 SOUR @S6@
 1 DEAT
 2 DATE 2012
 2 PLAC Ivano-Frankivsk, Ivano-Frankivsk Oblast, Ukraine
 1 FAMC @F2@
 1 FAMS @F1@
-1 NOTE Born 21.11.1952 in Kolomyia (parents taught in Uhornyky, Kolomyia
-2 CONT Raion, 3 km from Otynia). Exact DOB and spelling confirmed via
-2 CONT Civil Birth Act No. 591. Brothers: Taras and Mykhailo Savchuk.
+1 NOTE Born 21.11.1952 in Otynia, Kolomyia Raion, Ivano-Frankivsk Oblast
+2 CONT (confirmed by restored birth act No. 232 of 09.11.1956 at Otynia
+2 CONT ZAGS, repeat certificate issued 26.02.1988). Brothers: Taras and
+2 CONT Mykhailo Savchuk.
 0 @I3@ INDI
+1 NAME Sevil Mikailovna /Izziatova/
+2 GIVN Sevil Mikailovna
+2 SURN Izziatova
+1 NAME Севиль Микайловна /Иззятова/
+2 TYPE birth
+2 GIVN Севиль Микайловна
+2 SURN Иззятова
 1 NAME Sevil Mykailivna /Izatova/
+2 TYPE aka
 2 GIVN Sevil Mykailivna
 2 SURN Izatova
 1 NAME Sevil Mykhailivna /Savchuk/
@@ -100,15 +125,21 @@
 1 SEX F
 1 BIRT
 2 DATE 24 JUL 1954
-2 PLAC Belebey, Bashkir ASSR, Russia
+2 PLAC Belebey, Belebey Raion, Bashkir ASSR, Russia
 2 SOUR @S1@
+2 SOUR @S5@
+1 RESI
+2 DATE 19 OCT 1970
+2 PLAC Rechytsa, Gomel Oblast, Belarus
+2 SOUR @S5@
 1 FAMC @F3@
 1 FAMS @F1@
-1 NOTE Born 24.07.1954 in Belebey, Bashkir ASSR (м. Белебей, Башкирська
-2 CONT АРСР / г. Белебей, Башкирская АССР). Maiden name: Ізатова Севіль
-2 CONT Микаїлівна (Изатова Севиль Микаиловна). Recorded in Civil Birth Act
-2 CONT No. 591 as Савчук Севіль Михаїлівна and in EDRPOU 13650550 as
-2 CONT Савчук Севіль Микаїлівна.
+1 NOTE Born 24.07.1954 in Belebey, Belebey Raion, Bashkir ASSR (registered
+2 CONT 31.08.1954 under Act No. 325 at Belebey RB ZAGS as Иззятова Севиль
+2 CONT Микайловна). Lived in Rechytsa, Gomel Oblast, Belarus in 1970
+2 CONT (stamp of Rechytsa City Police Dept dated 19.10.1970). Recorded in
+2 CONT Ukrainian documents as Ізатова / Савчук Севіль Микаїлівна (EDRPOU
+2 CONT 13650550) and Савчук Севіль Михаїлівна (Act No. 591).
 0 @I4@ INDI
 1 NAME Yosyp Mykolaiovych /Savchuk/
 2 GIVN Yosyp Mykolaiovych
@@ -160,6 +191,8 @@
 2 GIVN Марія Олексіївна
 2 SURN Савчук
 1 SEX F
+1 BIRT
+2 DATE 1924
 1 OCCU Primary school teacher
 2 PLAC Uhornyky, Kolomyia Raion, Ivano-Frankivsk Oblast, Ukraine
 2 SOUR @S2@
@@ -177,16 +210,21 @@
 2 CONT Raion (adjacent to Otynia). Daughter of Oleksii (@I12@); maiden
 2 CONT surname to be confirmed.
 0 @I6@ INDI
-1 NAME Mikail Izziat ogly /Izatov/
+1 NAME Mikail Izziat ogly /Izziatov/
 2 GIVN Mikail Izziat ogly
-2 SURN Izatov
-1 NAME Микаіл Іззят огли /Ізатов/
+2 SURN Izziatov
+1 NAME Микаил Оглы /Иззятов/
+2 TYPE aka
+2 GIVN Микаил Оглы
+2 SURN Иззятов
+1 NAME Микаіл Іззят огли /Іззятов/
 2 TYPE aka
 2 GIVN Микаіл Іззят огли
-2 SURN Ізатов
-1 NAME Микаил Иззят оглы //
+2 SURN Іззятов
+1 NAME Mikayıl İzzət oğlu /İzzətov/
 2 TYPE aka
-2 GIVN Микаил Иззят оглы
+2 GIVN Mikayıl İzzət oğlu
+2 SURN İzzətov
 1 NAME Микаил Оглы /Иззят/
 2 TYPE aka
 2 GIVN Микаил Оглы
@@ -204,50 +242,58 @@
 2 PLAC Baku, Azerbaijan
 1 RESI
 2 DATE FROM 1954 TO 1958
-2 PLAC Bashkir ASSR, Russia
+2 PLAC Belebey / Tuymazy, Bashkir ASSR, Russia
 2 SOUR @S3@
+2 SOUR @S5@
 1 RESI
-2 PLAC Belarus
+2 DATE 1970
+2 PLAC Rechytsa, Gomel Oblast, Belarus
+2 SOUR @S5@
 1 FAMC @F7@
 1 FAMS @F3@
-1 NOTE Maternal grandfather: Микаіл Іззят огли (Ізатов) / Микаил Иззят
-2 CONT оглы, born 28.04.1921 in Baku, Azerbaijan (м. Баку). Documented in
-2 CONT four Soviet Rosgeolfond archival reports (Nos. 126287/1955,
-2 CONT 124827/1956, 471907/1956, 471915/1958) under Иззят Микаил Оглы and
-2 CONT МИКАИЛ И.О. as author of Tuymazy Gas-Logging Party reports (Nos.
-2 CONT 19/54, 16/55, 25/57) at Bashkir Geophysical Trust / Trust
-2 CONT Bashneftegeofizika in Bashkir ASSR (1954-1958). Worked at Peoples'
-2 CONT Friendship University (Університет дружби народів / УДН). Also lived
-2 CONT in Baku and Belarus.
+1 NOTE Maternal grandfather: Иззятов Микаил Оглы (recorded verbatim on his
+2 CONT daughter Sevil's 1954 birth certificate Act No. 325, nationality:
+2 CONT азербайджанец; also Микаіл Іззят огли / İzzətov Mikayıl İzzət oğlu),
+2 CONT born 28.04.1921 in Baku, Azerbaijan. Authored 4 Soviet Rosgeolfond
+2 CONT geophysical reports (Nos. 126287/1955, 124827/1956, 471907/1956,
+2 CONT 471915/1958) under Иззят Микаил Оглы and МИКАИЛ И.О. in Bashkir
+2 CONT ASSR (1954-1958). Lived with family in Baku, Belebey (Bashkir ASSR),
+2 CONT and Rechytsa, Gomel Oblast, Belarus; worked at Peoples' Friendship
+2 CONT University (УДН / РУДН).
 0 @I7@ INDI
 1 NAME Maria Fedorivna /Pugatch/
 2 GIVN Maria Fedorivna
 2 SURN Pugatch
-1 NAME Maria Fedorivna /Izatova/
-2 TYPE married
-2 GIVN Maria Fedorivna
-2 SURN Izatova
 1 NAME Марія Федорівна /Пугач/
 2 TYPE aka
 2 GIVN Марія Федорівна
 2 SURN Пугач
-1 NAME Марія Федорівна /Ізатова/
-2 TYPE married
-2 GIVN Марія Федорівна
-2 SURN Ізатова
+1 NAME Мария Федоровна /Пугач/
+2 TYPE aka
+2 GIVN Мария Федоровна
+2 SURN Пугач
 1 SEX F
 1 BIRT
+2 DATE 1924
 2 PLAC Nyzhnii Rohachyk, Verkhnorohachytskyi Raion, Kherson Oblast, Ukraine
 1 RESI
 2 PLAC Baku, Azerbaijan
 1 RESI
-2 PLAC Belarus
+2 DATE 1954
+2 PLAC Belebey, Bashkir ASSR, Russia
+2 SOUR @S5@
+1 RESI
+2 DATE 1970
+2 PLAC Rechytsa, Gomel Oblast, Belarus
+2 SOUR @S5@
 1 FAMC @F4@
 1 FAMS @F3@
-1 NOTE Maternal grandmother: Пугач Марія Федорівна (married surname:
-2 CONT Ізатова). Born in s. Nyzhnii Rohachyk, Verkhnorohachytskyi Raion,
-2 CONT Kherson Oblast, Ukraine (с. Нижній Рогачик, Верхньорогачицький р-н,
-2 CONT Херсонська обл.). Daughter of Fedir Leontiiovych Pugatch (@I10@).
+1 NOTE Maternal grandmother: Пугач Марія Федорівна (recorded on daughter
+2 CONT Sevil's 31.08.1954 birth certificate under her surname Пугач Мария
+2 CONT Федоровна, nationality: украинка). Born 1924 in s. Nyzhnii Rohachyk,
+2 CONT Verkhnorohachytskyi Raion, Kherson Oblast, Ukraine. Daughter of
+2 CONT Fedir Leontiiovych Pugatch (@I10@). Lived in Baku, Belebey (Bashkir
+2 CONT ASSR), and Rechytsa, Gomel Oblast, Belarus.
 0 @I8@ INDI
 1 NAME Taras Yosypovych /Savchuk/
 2 GIVN Taras Yosypovych
