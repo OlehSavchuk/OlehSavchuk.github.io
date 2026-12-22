@@ -279,6 +279,32 @@ Combining our three dedicated FOPI Bayesian extractions into a single strictly c
 </div>
 <p class="eos-caption"><strong>Fig. 23.</strong> Full 10-energy FOPI rapidity-dependent elliptic flow $v_2(y_0)$ ($u_{t0} > 0.4$ for $E_{\mathrm{lab}} \ge 400\;A\;\mathrm{MeV}$) compared directly against FOPI (Nucl. Phys. A 876, Fig. 23) data for $p, d, ^4\mathrm{He}$.</p>
 
+<div class="eos-card">
+  <img loading="lazy" src="/uploads/cuda-cluster-transport/fopi_cs2peak_unified_cs2_and_mr.png" alt="Neutron-star M-R diagram for Soft-to-Peak-to-Conformal EoS and Unified Best Model">
+</div>
+<p class="eos-caption"><strong>Fig. 24.</strong> $\beta$-equilibrated speed of sound $c_s^2/c^2(n_B)$ and neutron-star $M$–$R$ diagram for the 6D Soft → Peak → Conformal ($c_s^2 = 1/3$ at $u_c \approx 3\,n_0$) posteriors and the Unified Best Model ($R_{1.4} = 11.50\;\mathrm{km}$, $\Lambda_{1.4} = 259$, $M_{\mathrm{TOV}} = 1.86\,M_\odot$ under a hard $3\,n_0$ cutoff).</p>
+
+---
+
+### Low-Energy FOPI ($90$–$400\;A\;\mathrm{MeV}$) & S$\pi$RIT $\mathrm{Sn}+\mathrm{Sn}$ ($270\;A\;\mathrm{MeV}$) Benchmark
+
+A dedicated 5D Bayesian fit on low-energy FOPI (`90`, `150`, `250`, `400 A MeV`) yields a softer low-density EoS ($K_0 = 167^{+17}_{-16}\;\mathrm{MeV}$), weaker MDI repulsion ($m^*_0/m_N = 0.880^{+0.013}_{-0.015}$, $\Lambda_0 = 0.505\;\mathrm{GeV}/c$), and stronger low-$p_{\mathrm{cm}}$ in-medium cross-section suppression ($\nu_{\mathrm{xs}} = 0.785$, $p_{0,\mathrm{G}} = 0.637\;\mathrm{GeV}/c$), which directly improves the out-of-sample **S$\pi$RIT $^{132}\mathrm{Sn}+{}^{124}\mathrm{Sn}$ & $^{108}\mathrm{Sn}+{}^{112}\mathrm{Sn}$ ($270\;A\;\mathrm{MeV}$)** multi-species flow ($v_1, v_2$) while simultaneously reproducing central $dN/dy_0$ and cluster double ratios $\mathrm{DR}_{d/p}, \mathrm{DR}_{t/p}$:
+
+<div class="eos-card">
+  <img loading="lazy" src="/uploads/cuda-cluster-transport/fopi_lowE_5d_flow_and_physics.png" alt="Dedicated 90-400 A MeV 5D FOPI Bayesian fit and comparison to high-energy parameters">
+</div>
+<p class="eos-caption"><strong>Fig. 25.</strong> Dedicated low-energy ($90$–$400\;A\;\mathrm{MeV}$) 5D Bayesian fit: (a) $dv_1/dy_0$, (b) extracted $\sigma_{\mathrm{med}}/\sigma_{\mathrm{vac}}(n_B)$, (c–d) comparison with high-energy ($0.4$–$1.5\;A\;\mathrm{GeV}$) parameters, and (e–h) $v_2(u_{t0})$ across $90$–$400\;A\;\mathrm{MeV}$.</p>
+
+<div class="eos-card">
+  <img loading="lazy" src="/uploads/cuda-cluster-transport/spirit_unified_vs_lowE_flow.png" alt="SπRIT Sn+Sn 270 A MeV directed and elliptic flow vs Unified and Low-E Best models">
+</div>
+<p class="eos-caption"><strong>Fig. 26.</strong> Out-of-sample S$\pi$RIT $^{132}\mathrm{Sn}+{}^{124}\mathrm{Sn}$ (left) and $^{108}\mathrm{Sn}+{}^{112}\mathrm{Sn}$ (right) mid-central ($0.15 \le b_0 \le 0.35$) directed flow $v_1(y_0)$ and elliptic flow $v_2(y_0)$ for $p, d, t, ^3\mathrm{He}, ^4\mathrm{He}$ vs. Kurata-Nishimura et al. (PLB 871, 2025), comparing the Unified Best (solid) and Low-$E$ Best (dashed) models.</p>
+
+<div class="eos-card">
+  <img loading="lazy" src="/uploads/cuda-cluster-transport/spirit_unified_vs_lowE_yields_and_dr.png" alt="SπRIT Sn+Sn 270 A MeV central dN/dy0 and cluster double ratios DR_{d/p}, DR_{t/p}">
+</div>
+<p class="eos-caption"><strong>Fig. 27.</strong> Central ($b_0 < 0.15$) S$\pi$RIT $^{132}\mathrm{Sn}+{}^{124}\mathrm{Sn}$ and $^{108}\mathrm{Sn}+{}^{112}\mathrm{Sn}$ proton, deuteron, and triton rapidity distributions $dN/dy_0$ and cluster double ratios $\mathrm{DR}_{d/p}(y_0), \mathrm{DR}_{t/p}(y_0)$ vs. Kaneko et al. (PLB 822, 2021).</p>
+
 ---
 
 ### Measured GPU vs. CPU Performance (`RTX 3060 12 GB` vs. `Ryzen 5 5600X`, Native `FP32`)
