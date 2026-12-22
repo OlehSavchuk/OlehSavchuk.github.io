@@ -239,6 +239,48 @@ Imposing an explicit $\mathrm{N^3LO}\;\chi\mathrm{EFT}$ ($n_B \le 1.5\,n_0$ PNM 
 
 ---
 
+### Unified Best Extracted Model: Soft → Peak → Conformal ($c_s^2 = 1/3$) EoS + 4D MDI + Density/Momentum In-Medium Cross Sections
+
+Combining our three dedicated FOPI Bayesian extractions into a single strictly causal transport model ($\max c_s^2 = 0.905 < 1$, dropping continuously to the conformal $c_s^2 = 1/3$ plateau above $u_c = 3.01\,n_0$):
+
+| Sector | Extracted Parameters | Key Physics Finding |
+| :--- | :--- | :--- |
+| **Mean Field (6D MAP EoS)** | $K_0 = 225.0\;\mathrm{MeV}$, $Q_0 = -415.1\;\mathrm{MeV}$, $A_{\mathrm{step}} = 12.0\;\mathrm{MeV}$, $u_t = 2.74$, $w_t = 0.106$, $u_c = 3.01$ | Soft up to $2\,n_0$ ($P = 13.3\;\mathrm{MeV\,fm^{-3}}$), sharp $c_s^2$ peak above $2.5\,n_0$ ($P(A_{\mathrm{step}}>5\;\mathrm{MeV}) = 87\%$), conformal $1/3$ above $3\,n_0$ |
+| **Momentum Dependence (4D MDI)** | $m^*_0/m_N = 0.794$, $\Lambda_0 = 0.650\;\mathrm{GeV}/c$, $\kappa_{\mathrm{md}} = 0.558$, $\beta_\Lambda = -0.121$ | Consistent with Hama nucleon–nucleus optical potential ($0.05$–$1.0\;\mathrm{GeV}$) |
+| **In-Medium Cross Sections (4D XS)** | $\nu_{\mathrm{lo}} = 2.15 \to \nu_{\mathrm{hi}} = 3.08$, $p_{0,\nu} = 0.74\;\mathrm{GeV}/c$, $p_{0,\mathrm{G}} = 0.65\;\mathrm{GeV}/c$ | Strong Brueckner $G$-matrix low-$p_{\mathrm{cm}}$ suppression ($96\text{–}99\%$ prob.) recovering smoothly toward vacuum above $p_{\mathrm{cm}} \sim 0.8\;\mathrm{GeV}/c$ |
+
+<div class="eos-card">
+  <img loading="lazy" src="/uploads/cuda-cluster-transport/fopi_6d_cs2peak_nu140_v2heavy_eos_and_flow.png" alt="6D Soft-to-Peak-to-Conformal EoS and FOPI flow bands">
+</div>
+<p class="eos-caption"><strong>Fig. 18.</strong> 6D Soft → Peak → Conformal ($c_s^2 = 1/3$) Bayesian posterior ($v_2$-weighted, $\nu_{\mathrm{xs}} = 1.40$): (a) $P_{\mathrm{SNM}}(n_B)$ vs. Danielewicz (2002), (b) $c_s^2/c^2(n_B)$, (c) $dv_1/dy_0$, and (d–f) $v_2(u_{t0})$ at $0.4, 1.0, 1.5\;A\;\mathrm{GeV}$.</p>
+
+<div class="eos-card">
+  <img loading="lazy" src="/uploads/cuda-cluster-transport/fopi_4d_xs_v2y0_med_ratio_and_flow.png" alt="4D density and momentum dependent in-medium cross-section extraction">
+</div>
+<p class="eos-caption"><strong>Fig. 19.</strong> 4D Bayesian extraction of the in-medium cross-section ratio $\sigma_{\mathrm{med}}/\sigma_{\mathrm{vac}}(n_B, p_{\mathrm{cm}})$ from 169 FOPI observables ($v_2(u_{t0}) + v_2(y_0) + v_1$): (a) density dependence, (b) momentum dependence at $1\,n_0$ and $2\,n_0$, and (c–f) simultaneous flow description.</p>
+
+<div class="eos-card">
+  <img loading="lazy" src="/uploads/cuda-cluster-transport/fopi_qmd_yields_by_energy.png" alt="10-energy FOPI central yields for the unified best model">
+</div>
+<p class="eos-caption"><strong>Fig. 20.</strong> Full 10-energy FOPI central ($b_0 < 0.15$) hadron and light-cluster multiplicities ($90$–$1500\;A\;\mathrm{MeV}$) for the Unified Best Extracted Model.</p>
+
+<div class="eos-card">
+  <img loading="lazy" src="/uploads/cuda-cluster-transport/fopi_qmd_v1_vs_y0_by_energy.png" alt="10-energy FOPI directed flow v1(y0) for the unified best model">
+</div>
+<p class="eos-caption"><strong>Fig. 21.</strong> Full 10-energy FOPI semi-central ($0.25 < b_0 < 0.45$) directed flow $v_1(y_0)$ for $p, d, A=3, ^4\mathrm{He}$.</p>
+
+<div class="eos-card">
+  <img loading="lazy" src="/uploads/cuda-cluster-transport/fopi_qmd_v2_vs_ut0_by_energy.png" alt="10-energy FOPI elliptic flow v2(ut0) for the unified best model">
+</div>
+<p class="eos-caption"><strong>Fig. 22.</strong> Full 10-energy FOPI mid-rapidity ($|y_0| < 0.4$) elliptic flow $v_2(u_{t0})$ for $p, d, t, ^4\mathrm{He}$.</p>
+
+<div class="eos-card">
+  <img loading="lazy" src="/uploads/cuda-cluster-transport/fopi_qmd_v2_vs_y0_by_energy.png" alt="10-energy FOPI elliptic flow v2(y0) vs FOPI Fig. 23 data">
+</div>
+<p class="eos-caption"><strong>Fig. 23.</strong> Full 10-energy FOPI rapidity-dependent elliptic flow $v_2(y_0)$ ($u_{t0} > 0.4$ for $E_{\mathrm{lab}} \ge 400\;A\;\mathrm{MeV}$) compared directly against FOPI (Nucl. Phys. A 876, Fig. 23) data for $p, d, ^4\mathrm{He}$.</p>
+
+---
+
 ### Measured GPU vs. CPU Performance (`RTX 3060 12 GB` vs. `Ryzen 5 5600X`, Native `FP32`)
 
 | Simulation Mode / Campaign | Workload | **1 CPU Core** | **All 6 Cores / 12 Threads** | **Single `RTX 3060` GPU** | **Measured Speed-Up (vs. 1 Core)** |
