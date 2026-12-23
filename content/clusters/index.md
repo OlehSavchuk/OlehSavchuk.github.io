@@ -71,6 +71,11 @@ Full **11D joint Bayesian inference** (`120` causal maximin LHS points × `4` FO
 <p class="eos-caption"><strong>Fig. 3.</strong> Direct comparison of cold pressure $P(n_B)$ in symmetric nuclear matter ($P_{\mathrm{SNM}}$, green) vs. $\beta$-equilibrated neutron-star matter ($P_{\beta\text{-eq}}$, crimson): (a) linear scale up to $3\,n_0$ vs. Danielewicz (2002) and $\mathrm{N^3LO}\;\chi\mathrm{EFT}$; (b) log scale up to $6\,n_0$ vs. GW170817 (90% CI).</p>
 
 <div class="eos-card">
+  <img loading="lazy" src="/uploads/cuda-cluster-transport/fopi_11d_master_mdi_and_xs.png" alt="11D Master optical potential U_opt(p), Landau effective mass m*(n_B), and in-medium cross sections">
+</div>
+<p class="eos-caption"><strong>Fig. 3b.</strong> Extracted momentum dependence and in-medium cross sections from the 11D Master posterior: (a) single-particle optical potential $U_{\mathrm{opt}}(n_B, p)$ at $1.0\,n_0$ and $2.5\,n_0$ vs. Hama et al. (1990), (b) Landau effective mass $m^*(n_B, p_F)/m_N$, and (c) density- and momentum-dependent cross-section ratio $\sigma_{\mathrm{med}}/\sigma_{\mathrm{vac}}(n_B)$ at $0.4, 1.0, 1.5\;A\;\mathrm{GeV}$.</p>
+
+<div class="eos-card">
   <img loading="lazy" src="/uploads/cuda-cluster-transport/fopi_11d_master_v1_4energies.png" alt="11D Master directed flow slope and 4-energy v1(y0) profiles vs FOPI">
 </div>
 <p class="eos-caption"><strong>Fig. 4.</strong> 11D Master posterior directed flow: (a) $dv_1/dy_0|_{y_0=0}$ excitation function and (b–e) full $v_1(y_0)$ rapidity profiles across $0.4, 0.6, 1.0, 1.5\;A\;\mathrm{GeV}$ for $p, d, A=3, ^4\mathrm{He}$ vs. FOPI.</p>
