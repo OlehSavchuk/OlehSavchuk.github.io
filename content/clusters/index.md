@@ -6,9 +6,7 @@ sitemap:
   disable: true
 ---
 
-*Unlisted working summary of our GPU QMD + energy-conserving 4D Cornelius Cooper–Frye Bayesian extractions across FOPI $\mathrm{Au}+\mathrm{Au}$ ($0.09$–$1.50\;A\;\mathrm{GeV}$), S$\pi$RIT $\mathrm{Sn}+\mathrm{Sn}$ ($270\;A\;\mathrm{MeV}$), and multi-messenger neutron-star observations.*
-
-**Preprint Draft:** [Download 9-Page Two-Column APS PDF](/uploads/cuda-cluster-transport/fopi_8d_eos_and_neutron_stars.pdf)
+*Unlisted working summary of our latest **11D Master Joint Bayesian Extraction** across FOPI $\mathrm{Au}+\mathrm{Au}$ ($0.4$–$1.5\;A\;\mathrm{GeV}$) collective flow and multi-messenger neutron-star observations.*
 
 <style>
   .eos-card {
@@ -35,11 +33,9 @@ sitemap:
   }
 </style>
 
----
+### 11D Master Joint Bayesian Extraction (`0.4`–`1.5 A GeV`, 480 GPU Runs)
 
-### 1. 11D Master Joint Bayesian Extraction (`0.4`–`1.5 A GeV`, 480 GPU Runs)
-
-Full **11D joint Bayesian inference** (`120` causal maximin LHS points × `4` FOPI energies `0.4, 0.6, 1.0, 1.5 A GeV` = **480 GPU runs**, **228 FOPI observables**: $v_2(u_{t0}) + \text{Fig. 23 } v_2(y_0) + dv_1/dy_0$) varying the 5D Peak EoS, 4D saturating Lorentzian MDI, and 2D in-medium cross-section screening simultaneously — with a smooth supraconformal peak in $c_s^2(n_B)$ relaxing back to $c_s^2 \to 1/3$ at super-large density ($n_B \sim 6\text{–}7\,n_0$):
+Full **11D joint Bayesian inference** (`120` causal maximin LHS design points × `4` FOPI beam energies `0.4, 0.6, 1.0, 1.5 A GeV` = **480 GPU runs**, **228 FOPI observables**: $v_2(u_{t0}) + \text{Fig. 23 } v_2(y_0) + dv_1/dy_0$) varying the 5D Peak EoS, 4D saturating Lorentzian momentum-dependent interaction (MDI), and 2D in-medium cross-section screening simultaneously — with a smooth supraconformal peak in $c_s^2(n_B)$ relaxing back to the conformal limit $c_s^2 \to 1/3$ at super-large density ($n_B \sim 6\text{–}7\,n_0$):
 
 | Parameter / Observable | Clusters-Only (`228` obs) | Full $p+$Clusters (`228` obs) | Constraint / Reference |
 | :--- | :---: | :---: | :--- |
@@ -73,62 +69,19 @@ Full **11D joint Bayesian inference** (`120` causal maximin LHS points × `4` FO
 <div class="eos-card">
   <img loading="lazy" src="/uploads/cuda-cluster-transport/fopi_11d_master_mdi_and_xs.png" alt="11D Master optical potential U_opt(p), Landau effective mass m*(n_B), and in-medium cross sections">
 </div>
-<p class="eos-caption"><strong>Fig. 3b.</strong> Extracted momentum dependence and in-medium cross sections from the 11D Master posterior: (a) single-particle optical potential $U_{\mathrm{opt}}(n_B, p)$ at $1.0\,n_0$ and $2.5\,n_0$ vs. Hama et al. (1990), (b) Landau effective mass $m^*(n_B, p_F)/m_N$, and (c) density- and momentum-dependent cross-section ratio $\sigma_{\mathrm{med}}/\sigma_{\mathrm{vac}}(n_B)$ at $0.4, 1.0, 1.5\;A\;\mathrm{GeV}$.</p>
+<p class="eos-caption"><strong>Fig. 4.</strong> Extracted momentum dependence and in-medium cross sections from the 11D Master posterior: (a) single-particle optical potential $U_{\mathrm{opt}}(n_B, p)$ at $1.0\,n_0$ and $2.5\,n_0$ vs. Hama et al. (1990), (b) Landau effective mass $m^*(n_B, p_F)/m_N$, and (c) density- and momentum-dependent cross-section ratio $\sigma_{\mathrm{med}}/\sigma_{\mathrm{vac}}(n_B)$ at $0.4, 1.0, 1.5\;A\;\mathrm{GeV}$.</p>
 
 <div class="eos-card">
   <img loading="lazy" src="/uploads/cuda-cluster-transport/fopi_11d_master_v1_4energies.png" alt="11D Master directed flow slope and 4-energy v1(y0) profiles vs FOPI">
 </div>
-<p class="eos-caption"><strong>Fig. 4.</strong> 11D Master posterior directed flow: (a) $dv_1/dy_0|_{y_0=0}$ excitation function and (b–e) full $v_1(y_0)$ rapidity profiles across $0.4, 0.6, 1.0, 1.5\;A\;\mathrm{GeV}$ for $p, d, A=3, ^4\mathrm{He}$ vs. FOPI.</p>
+<p class="eos-caption"><strong>Fig. 5.</strong> 11D Master posterior directed flow: (a) $dv_1/dy_0|_{y_0=0}$ excitation function and (b–e) full $v_1(y_0)$ rapidity profiles across $0.4, 0.6, 1.0, 1.5\;A\;\mathrm{GeV}$ for $p, d, A=3, ^4\mathrm{He}$ vs. FOPI.</p>
 
 <div class="eos-card">
   <img loading="lazy" src="/uploads/cuda-cluster-transport/fopi_11d_master_v2_ut0_4energies.png" alt="11D Master 4-energy v2(ut0) vs FOPI">
 </div>
-<p class="eos-caption"><strong>Fig. 5.</strong> 11D Master posterior mid-rapidity elliptic flow $v_2(u_{t0})$ ($|y_0|<0.4$) across $0.4, 0.6, 1.0, 1.5\;A\;\mathrm{GeV}$ for $p, d, t$ vs. FOPI.</p>
+<p class="eos-caption"><strong>Fig. 6.</strong> 11D Master posterior mid-rapidity elliptic flow $v_2(u_{t0})$ ($|y_0|<0.4$) across $0.4, 0.6, 1.0, 1.5\;A\;\mathrm{GeV}$ for $p, d, t$ vs. FOPI.</p>
 
 <div class="eos-card">
   <img loading="lazy" src="/uploads/cuda-cluster-transport/fopi_11d_master_v2_y0_4energies.png" alt="11D Master 4-energy v2(y0) vs FOPI Fig. 23">
 </div>
-<p class="eos-caption"><strong>Fig. 6.</strong> 11D Master posterior rapidity-dependent elliptic flow $v_2(y_0)$ ($u_{t0} > 0.4$) across $0.4, 0.6, 1.0, 1.5\;A\;\mathrm{GeV}$ for $p, d, ^4\mathrm{He}$ vs. FOPI (Nucl. Phys. A 876, Fig. 23).</p>
-
----
-
-### 2. Full 10-Energy FOPI $\mathrm{Au}+\mathrm{Au}$ Excitation Scan (`90`–`1500 A MeV`)
-
-<div class="eos-card">
-  <img loading="lazy" src="/uploads/cuda-cluster-transport/fopi_qmd_yields_by_energy.png" alt="10-energy FOPI central yields">
-</div>
-<p class="eos-caption"><strong>Fig. 7.</strong> Full 10-energy FOPI central ($b_0 < 0.15$) hadron and light-cluster multiplicities ($90$–$1500\;A\;\mathrm{MeV}$).</p>
-
-<div class="eos-card">
-  <img loading="lazy" src="/uploads/cuda-cluster-transport/fopi_qmd_v1_vs_y0_by_energy.png" alt="10-energy FOPI directed flow v1(y0)">
-</div>
-<p class="eos-caption"><strong>Fig. 8.</strong> Full 10-energy FOPI semi-central ($0.25 < b_0 < 0.45$) directed flow $v_1(y_0)$ for $p, d, A=3, ^4\mathrm{He}$.</p>
-
-<div class="eos-card">
-  <img loading="lazy" src="/uploads/cuda-cluster-transport/fopi_qmd_v2_vs_ut0_by_energy.png" alt="10-energy FOPI elliptic flow v2(ut0)">
-</div>
-<p class="eos-caption"><strong>Fig. 9.</strong> Full 10-energy FOPI mid-rapidity ($|y_0| < 0.4$) elliptic flow $v_2(u_{t0})$ for $p, d, t, ^4\mathrm{He}$.</p>
-
-<div class="eos-card">
-  <img loading="lazy" src="/uploads/cuda-cluster-transport/fopi_qmd_v2_vs_y0_by_energy.png" alt="10-energy FOPI elliptic flow v2(y0) vs FOPI Fig. 23 data">
-</div>
-<p class="eos-caption"><strong>Fig. 10.</strong> Full 10-energy FOPI rapidity-dependent elliptic flow $v_2(y_0)$ ($u_{t0} > 0.4$ for $E_{\mathrm{lab}} \ge 400\;A\;\mathrm{MeV}$) vs. FOPI (Nucl. Phys. A 876, Fig. 23) for $p, d, ^4\mathrm{He}$.</p>
-
----
-
-### 3. Low-Energy FOPI (`90`–`400 A MeV`) & S$\pi$RIT $\mathrm{Sn}+\mathrm{Sn}$ ($270\;A\;\mathrm{MeV}$)
-
-<div class="eos-card">
-  <img loading="lazy" src="/uploads/cuda-cluster-transport/fopi_lowE_5d_flow_and_physics.png" alt="Dedicated 90-400 A MeV 5D FOPI Bayesian fit">
-</div>
-<p class="eos-caption"><strong>Fig. 11.</strong> Dedicated low-energy ($90$–$400\;A\;\mathrm{MeV}$) 5D Bayesian fit ($K_0 = 167^{+17}_{-16}\;\mathrm{MeV}$, $m^*_0/m_N = 0.880^{+0.013}_{-0.015}$, $\nu_{\mathrm{xs}} = 0.785$, $p_{0,\mathrm{G}} = 0.637\;\mathrm{GeV}/c$).</p>
-
-<div class="eos-card">
-  <img loading="lazy" src="/uploads/cuda-cluster-transport/spirit_unified_vs_lowE_flow.png" alt="SπRIT Sn+Sn 270 A MeV directed and elliptic flow">
-</div>
-<p class="eos-caption"><strong>Fig. 12.</strong> Out-of-sample S$\pi$RIT $^{132}\mathrm{Sn}+{}^{124}\mathrm{Sn}$ and $^{108}\mathrm{Sn}+{}^{112}\mathrm{Sn}$ ($270\;A\;\mathrm{MeV}$) mid-central $v_1(y_0)$ and $v_2(y_0)$ for $p, d, t, ^3\mathrm{He}, ^4\mathrm{He}$ vs. Kurata-Nishimura et al. (PLB 871, 2025).</p>
-
-<div class="eos-card">
-  <img loading="lazy" src="/uploads/cuda-cluster-transport/spirit_unified_vs_lowE_yields_and_dr.png" alt="SπRIT Sn+Sn 270 A MeV central dN/dy0 and cluster double ratios">
-</div>
-<p class="eos-caption"><strong>Fig. 13.</strong> Central ($b_0 < 0.15$) S$\pi$RIT $dN/dy_0$ and cluster double ratios $\mathrm{DR}_{d/p}(y_0), \mathrm{DR}_{t/p}(y_0)$ vs. Kaneko et al. (PLB 822, 2021).</p>
+<p class="eos-caption"><strong>Fig. 7.</strong> 11D Master posterior rapidity-dependent elliptic flow $v_2(y_0)$ ($u_{t0} > 0.4$) across $0.4, 0.6, 1.0, 1.5\;A\;\mathrm{GeV}$ for $p, d, ^4\mathrm{He}$ vs. FOPI (Nucl. Phys. A 876, Fig. 23).</p>
