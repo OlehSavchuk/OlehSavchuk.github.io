@@ -874,9 +874,15 @@
           vec3 col = mix(deepCol, skyRefl, fresnel * 0.82);
 
           vec3 H = normalize(uMoonDir + V);
-          float moonSpec = pow(max(dot(N, H), 0.0), 72.0) * 1.85;
-          float moonShimmer = pow(max(dot(N, H), 0.0), 14.0) * 0.28;
+          float moonSpec = pow(max(dot(N, H), 0.0), 96.0) * 2.15;
+          float moonShimmer = pow(max(dot(N, H), 0.0), 16.0) * 0.34;
           col += vec3(0.76, 0.88, 1.0) * (moonSpec + moonShimmer);
+
+          // Warm amber porch lantern reflection dancing across near-bank dark river ripples!
+          vec3 porchDir = normalize(vec3(0.0, 2.2, 5.1) - vWorldPos);
+          vec3 Hp = normalize(porchDir + V);
+          float porchSpec = pow(max(dot(N, Hp), 0.0), 28.0) * exp(-length(vWorldPos.xz - vec2(0.0, 5.1)) * 0.08);
+          col += vec3(1.0, 0.62, 0.24) * porchSpec * 0.85;
 
           float bankIce = smoothstep(0.39, 0.495, abs(vUv.y - 0.5));
           col = mix(col, vec3(0.32, 0.40, 0.50), bankIce * 0.58);
@@ -890,23 +896,100 @@
     });
   }
 
+  const _texLoader = new THREE.TextureLoader();
+  const _pbrTexCache = new Map();
+
+  function loadImgTex(url, { rx = 1, ry = 1, isColor = true, aniso = 8, clamp = false } = {}) {
+    const key = `${url}|${rx}|${ry}|${isColor}|${clamp}`;
+    if (_pbrTexCache.has(key)) return _pbrTexCache.get(key);
+    const tex = _texLoader.load(url);
+    tex.wrapS = clamp ? THREE.ClampToEdgeWrapping : THREE.RepeatWrapping;
+    tex.wrapT = clamp ? THREE.ClampToEdgeWrapping : THREE.RepeatWrapping;
+    tex.repeat.set(rx, ry);
+    tex.anisotropy = aniso;
+    if (isColor && THREE.SRGBColorSpace) tex.colorSpace = THREE.SRGBColorSpace;
+    _pbrTexCache.set(key, tex);
+    return tex;
+  }
+
+  function createPhotorealPBR(baseName, {
+    rx = 1, ry = 1, aniso = 8, normalScale = 1.0,
+    roughness = 0.92, metalness = 0.04, color = 0xffffff,
+    clamp = false, side = THREE.FrontSide, emissive = 0x000000, emissiveIntensity = 0,
+  } = {}) {
+    const map = loadImgTex(`assets/textures/${baseName}.jpg`, { rx, ry, isColor: true, aniso, clamp });
+    const normalMap = loadImgTex(`assets/textures/${baseName}_normal.jpg`, { rx, ry, isColor: false, aniso, clamp });
+    const roughnessMap = loadImgTex(`assets/textures/${baseName}_rough.jpg`, { rx, ry, isColor: false, aniso, clamp });
+    return new THREE.MeshStandardMaterial({
+      color, map, normalMap,
+      normalScale: new THREE.Vector2(normalScale, normalScale),
+      roughnessMap, roughness, metalness, side,
+      emissive: new THREE.Color(emissive), emissiveIntensity,
+    });
+  }
+
+  function createIconostasisMaterial(aniso = 8) {
+    return createPhotorealPBR('orthodox_iconostasis', {
+      rx: 1, ry: 1, aniso, normalScale: 0.9, roughness: 0.72, metalness: 0.24, clamp: true,
+      emissive: 0x1a1208, emissiveIntensity: 0.22,
+    });
+  }
+
+  function createCrateredMoonMaterial(aniso = 8) {
+    const map = loadImgTex('assets/textures/cratered_full_moon.jpg', { rx: 1, ry: 1, isColor: true, aniso, clamp: true });
+    return new THREE.MeshBasicMaterial({ map, color: new THREE.Color('#f4f8ff').multiplyScalar(1.35), fog: false });
+  }
+
+  function createPineBarkMaterial(aniso = 8, rx = 1, ry = 2.5) {
+    return createPhotorealPBR('pine_bark', { rx, ry, aniso, normalScale: 1.45, roughness: 0.95, metalness: 0.02, color: 0x9c9288 });
+  }
+
+  function createVintageRugMaterial(aniso = 8) {
+    return createPhotorealPBR('vintage_persian_rug', { rx: 1, ry: 1, aniso, normalScale: 0.85, roughness: 0.96, metalness: 0.0, color: 0xd4c8bc, clamp: true });
+  }
+
+  function createSofaFabricMaterial(aniso = 8, rx = 3, ry = 2) {
+    return createPhotorealPBR('vintage_floral_fabric', { rx, ry, aniso, normalScale: 1.15, roughness: 0.95, metalness: 0.01, color: 0xb8b2ac });
+  }
+
+  function createKharkivPhotoMaterial(aniso = 8) {
+    return createPhotorealPBR('kharkiv_family_photo', {
+      rx: 1, ry: 1, aniso, normalScale: 0.35, roughness: 0.42, metalness: 0.04, color: 0xede6dc, clamp: true,
+      emissive: 0x120e0a, emissiveIntensity: 0.14,
+    });
+  }
+
+  function createMonsterShroudMaterial(aniso = 8, rx = 2, ry = 3) {
+    return createPhotorealPBR('monster_shroud_cloth', {
+      rx, ry, aniso, normalScale: 1.55, roughness: 0.96, metalness: 0.02, color: 0x484b52, side: THREE.DoubleSide,
+    });
+  }
+
   window.ODNUSHKA_TEXTURES = {
     createDarkHouseEnvMap,
-    createMidwestParlorWallMaterial,
-    createLandlordCarpetMaterial,
-    createOakFloorMaterial,
-    createKitchenCheckeredMaterial,
-    createBasementFloorMaterial,
-    createCinderblockMaterial,
-    createAtticTimberMaterial,
-    createRushnykMaterial,
+    createPhotorealPBR,
+    createIconostasisMaterial,
+    createCrateredMoonMaterial,
+    createPineBarkMaterial,
+    createVintageRugMaterial,
+    createSofaFabricMaterial,
+    createKharkivPhotoMaterial,
+    createMonsterShroudMaterial,
+    createMidwestParlorWallMaterial: (aniso, rx = 3.5, ry = 1.0) => createPhotorealPBR('landlord_grey_wall', { rx, ry, aniso, normalScale: 0.72, roughness: 0.94, metalness: 0.02, color: 0xcbd0d6 }),
+    createLandlordCarpetMaterial: (aniso, rx = 5, ry = 5) => createPhotorealPBR('rental_carpet', { rx, ry, aniso, normalScale: 0.95, roughness: 0.98, metalness: 0.0, color: 0xc2bcb2 }),
+    createOakFloorMaterial: (aniso, rx = 3, ry = 3) => createPhotorealPBR('dark_oak_wood', { rx, ry, aniso, normalScale: 1.1, roughness: 0.76, metalness: 0.06, color: 0xbca894 }),
+    createKitchenCheckeredMaterial: (aniso, rx = 2.5, ry = 3.0) => createPhotorealPBR('kitchen_checkered_tile', { rx, ry, aniso, normalScale: 0.88, roughness: 0.72, metalness: 0.06, color: 0xbbb4a6 }),
+    createBasementFloorMaterial: (aniso, rx = 3.5, ry = 3.5) => createPhotorealPBR('basement_wet_concrete', { rx, ry, aniso, normalScale: 1.05, roughness: 0.85, metalness: 0.06, color: 0x9aa2aa }),
+    createCinderblockMaterial: (aniso, rx = 4, ry = 2) => createPhotorealPBR('cemetery_mossy_stone', { rx, ry, aniso, normalScale: 1.25, roughness: 0.92, metalness: 0.04, color: 0xa2a8ae }),
+    createAtticTimberMaterial: (aniso, rx = 3, ry = 3) => createPhotorealPBR('church_aged_timber', { rx, ry, aniso, normalScale: 1.15, roughness: 0.92, metalness: 0.04, color: 0xc4b8aa }),
+    createRushnykMaterial: (aniso) => createPhotorealPBR('ukrainian_rushnyk', { rx: 1, ry: 1, aniso, normalScale: 0.65, roughness: 0.94, metalness: 0.0, clamp: true }),
     createMovingBoxMaterial,
     createWhirlpoolFridgeMaterial,
-    createDarkOakMaterial,
-    createBrickMaterial,
-    createClapboardSidingMaterial,
-    createPorchPlankMaterial,
-    createSnowGroundMaterial,
+    createDarkOakMaterial: (aniso, rx = 1.6, ry = 1.6) => createPhotorealPBR('dark_oak_wood', { rx, ry, aniso, normalScale: 1.0, roughness: 0.68, metalness: 0.06, color: 0x9a8470 }),
+    createBrickMaterial: (aniso) => createPhotorealPBR('brick_fireplace', { rx: 2, ry: 3, aniso, normalScale: 1.35, roughness: 0.94, metalness: 0.03, color: 0xd0c2b8 }),
+    createClapboardSidingMaterial: (aniso, rx = 3, ry = 2) => createPhotorealPBR('clapboard_siding', { rx, ry, aniso, normalScale: 1.1, roughness: 0.88, metalness: 0.03, color: 0xbac2ca }),
+    createPorchPlankMaterial: (aniso, rx = 4, ry = 2) => createPhotorealPBR('church_aged_timber', { rx, ry, aniso, normalScale: 1.05, roughness: 0.9, metalness: 0.03, color: 0x9ea0a2 }),
+    createSnowGroundMaterial: (aniso, rx = 18, ry = 18) => createPhotorealPBR('snow_forest_floor', { rx, ry, aniso, normalScale: 0.85, roughness: 0.92, metalness: 0.02, color: 0xb6c8dc }),
     createMoonlitRiverMaterial,
     LiveCRTScreen,
   };

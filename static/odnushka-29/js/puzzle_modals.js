@@ -92,14 +92,16 @@ ${st.radioDecoded.map((bid) => {
             <button class="pm-tab ${tab === 'inv' ? 'active' : ''}" data-tab="inv">INVENTORY (${st.inventory.length})</button>
             <button class="pm-tab ${tab === 'docs' ? 'active' : ''}" data-tab="docs">DOCUMENTS (${st.docsRead.length})</button>
             <button class="pm-tab ${tab === 'clues' ? 'active' : ''}" data-tab="clues">CHAPTER & LEADS</button>
+            <button class="pm-tab ${tab === 'map' ? 'active' : ''}" data-tab="map">MAP [B]</button>
           </div>
-          ${tab === 'inv' ? itemsHtml : tab === 'docs' ? docsHtml : progressHtml}`;
+          ${tab === 'inv' ? itemsHtml : tab === 'docs' ? docsHtml : tab === 'map' ? '<div id="aaa-map-host"></div>' : progressHtml}`;
       };
 
       const mount = (tab) => {
-        this.open('FIELD JOURNAL & INVENTORY', render(tab), (el) => {
+        this.open(tab === 'map' ? '1924 COUNTY LINE PROPERTY SURVEY' : 'FIELD JOURNAL & INVENTORY', render(tab), (el) => {
           el.querySelectorAll('.pm-tab').forEach((b) => b.addEventListener('click', () => mount(b.dataset.tab)));
           el.querySelectorAll('[data-doc]').forEach((c) => c.addEventListener('click', () => this.openDocument(c.dataset.doc)));
+          if (tab === 'map' && this.g.aaaUI) this.g.aaaUI.bindMapContainer(el);
         });
       };
       mount(startTab);

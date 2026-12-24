@@ -163,6 +163,11 @@
         const flagOk = !pk.reqFlag || st.flags[pk.reqFlag];
         pk.mesh.visible = flagOk && !st.hasCollected(pk.id);
       }
+      if (this.church) {
+        if (this.church.chalkMesh) this.church.chalkMesh.visible = !st.hasCollected('silver_chalk');
+        if (this.church.chalkCircleMesh) this.church.chalkCircleMesh.visible = !!st.flags.chalkDrawn;
+        if (this.church.chalkRingLight) this.church.chalkRingLight.intensity = st.flags.chalkDrawn ? 2.4 : 0;
+      }
     };
   }
 })();

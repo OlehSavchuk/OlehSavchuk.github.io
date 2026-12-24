@@ -7,6 +7,7 @@
   <title>COUNTY LINE // 1924 — Midwest Survival Horror Mystery</title>
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/puzzles.css" />
+  <link rel="stylesheet" href="css/aaa_ui.css" />
 </head>
 <body>
   <canvas id="game-canvas"></canvas>
@@ -24,8 +25,8 @@
     </div>
 
     <div class="hud-top-right">
-      <strong>[WASD]</strong> Move &nbsp;•&nbsp; <strong>[E]</strong> Interact &nbsp;•&nbsp; <strong>[F/RMB]</strong> Flashlight<br />
-      <strong>[I / TAB]</strong> Inventory &nbsp;•&nbsp; <strong>[J]</strong> Journal &nbsp;•&nbsp; <strong>[P]</strong> Pause &nbsp;•&nbsp; <strong>[M]</strong> Mute
+      <strong>[WASD]</strong> Move &nbsp;•&nbsp; <strong>[SHIFT]</strong> Sprint &nbsp;•&nbsp; <strong>[C]</strong> Crouch &nbsp;•&nbsp; <strong>[E]</strong> Interact<br />
+      <strong>[F/RMB]</strong> Flashlight &nbsp;•&nbsp; <strong>[B]</strong> Map &nbsp;•&nbsp; <strong>[I/J]</strong> Inv/Journal &nbsp;•&nbsp; <strong>[G]</strong> Rad &nbsp;•&nbsp; <strong>[P]</strong> Pause &nbsp;•&nbsp; <strong>[M]</strong> Mute
     </div>
 
     <div id="reticle"></div>
@@ -59,9 +60,8 @@
       <h1 class="title-main">COUNTY LINE <span>// 24</span></h1>
       <p class="desc">
         You fled the war in Ukraine and rented a quiet 1924 timber farmhouse deep in the Midwest pine woods by a dark moonlit river.
-        Step out onto the covered <strong>Front Porch</strong>, climb to the unpacked moving boxes in the <strong>Attic</strong>, or descend to the rattling furnace in the <strong>Basement</strong>.<br /><br />
-        Walk through the foyer and dining room to the kitchen Whirlpool for cold lager so panic doesn't take you. Talk to the glowing Zenith CRT television.
-        <strong>When the breaker trips and phantom sirens rise from the river and floorboards — don't turn off your flashlight.</strong>
+        Step out onto the covered <strong>Front Porch</strong>, explore the mist-shrouded <strong>1909 Orthodox Cemetery &amp; Timber Church</strong> across the pines, climb to the unpacked boxes in the <strong>Attic</strong>, or descend into the damp <strong>Basement</strong>.<br /><br />
+        Drink cold lager from the Whirlpool to steady your nerves, talk to the Zenith CRT, and endure the <strong>Chalk Circle Midnight Vigil</strong> — <strong>never look away when the iron eyelids lift.</strong>
       </p>
 
       <div class="controls-list">
@@ -106,6 +106,7 @@
   <script src="js/textures.js"></script>
   <script src="js/postfx.js"></script>
   <script src="js/audio.js"></script>
+  <script src="js/soundtrack.js"></script>
   <script src="js/puzzle_data.js"></script>
   <script src="js/puzzle_state.js"></script>
   <script src="js/house_core.js"></script>
@@ -113,12 +114,16 @@
   <script src="js/house_furniture.js"></script>
   <script src="js/house_ground.js"></script>
   <script src="js/house_cellar_attic.js"></script>
+  <script src="js/house_church_cemetery.js"></script>
   <script src="js/house_fx_stalker.js"></script>
+  <script src="js/monsters_gogol.js"></script>
   <script src="js/puzzle_props.js"></script>
   <script src="js/puzzle_modals.js"></script>
   <script src="js/puzzle_controller.js"></script>
   <script src="js/story.js"></script>
   <script src="js/horror_ai.js"></script>
+  <script src="js/aaa_viewmodel_fx.js"></script>
+  <script src="js/aaa_map_ui.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

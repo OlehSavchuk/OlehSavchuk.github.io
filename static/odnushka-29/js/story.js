@@ -47,6 +47,7 @@
           { label: '"YANK THE CORD! I SURVIVED A WAR — THE SIRENS END TONIGHT!"', ending: 'escape' },
           { label: '"...One more cold lager. Turn the broadcast back on."', ending: 'loop' },
           { label: '"[SECRET] Walk back out to the moonlit River Dock as the mist clears."', ending: 'river', reqComplete: true },
+          { label: '"[HOHOL ENDING] The Chalk Circle held — banish Channel 07 in the Parish dawn!"', ending: 'viy_dawn', reqVigil: true },
         ],
       },
     ],
@@ -64,6 +65,12 @@
       good: true,
       title: 'ACROSS COUNTY LINE',
       text: 'Having decoded every Kharkiv shortwave broadcast and watched all three VHS tapes, you walk back down the snowy porch steps to the wooden river dock. The red Fresnel lantern cuts through the river fog. The blinking tower beyond the pines goes still — the long night from 2022 to County Line Road is finally over.',
+    },
+    viy_dawn: {
+      badge: 'HOHOL FOLKLORE ENDING // THE CHALK CIRCLE HELD',
+      good: true,
+      title: 'THE THIRD BELL AT DAWN',
+      text: 'You held the chalk circle inside the 1909 timber parish while Viy shook the cedar boards and the Pannochka circled in the beeswax smoke — and you answered the frozen river tower. As you rip the Zenith plug from the grey wall, the bronze church bell tolls one last time into gold winter sunrise over the pines and river. Nothing followed you into the morning.',
     },
     loop: {
       badge: 'ENDING B // THE LOOP',

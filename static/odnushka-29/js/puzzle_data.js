@@ -43,6 +43,7 @@
     vhs_tape_3: { name: 'VHS Tape #3: "KHARKIV -> IA"', icon: '📼', desc: 'Your own camcorder transfer tape kept inside the locked attic steamer trunk. Plays in the Parlor VCR.' },
     brass_dock_key: { name: 'Brass Lantern Cage Key', icon: '🔑', desc: 'A small tarnished brass key from the attic steamer trunk. Unlocks the glass housing on the River Dock Signal Lantern.' },
     signal_lens: { name: 'Red Fresnel Signal Lens', icon: '🔴', desc: 'A heavy marine glass signal lens found inside the hidden fireplace wall safe. Fits inside the River Dock Lantern.' },
+    silver_chalk: { name: 'Blessed Silver Chalk (Свята Крейда)', icon: '✝', desc: 'Found inside the mossy 1909 cemetery stone crypt. Trace a protective chalk circle around the church lectern before ringing the midnight bell.' },
   };
 
   // Verified Mathematical Puzzle Solutions (100% cross-referenced with DOCUMENTS below)
@@ -130,6 +131,16 @@
       title: 'THE RIVER LIGHTHOUSE LOG (1924)',
       location: 'Hidden Parlor Fireplace Wall Safe',
       text: 'OCTOBER 1924 — COUNTY LINE RIVER WATCH\n\nThis house was never just a farmhouse. Its south gable and wooden river dock served as the winter signal post guiding timber barges past the frozen bend. The Echo is every unfinished siren, every lost voice that never heard the all-clear signal across the dark water.\n\nFit the Red Fresnel Lens and Kerosene into the River Dock Lantern and send LONG — SHORT — LONG toward the blinking pine-ridge tower. Then pull the Zenith cord forever.',
+    },
+    doc_gogol_viy: {
+      title: 'TORN PAGES OF "VIY" (M. HOHOL, 1835)',
+      location: 'Mossy 1909 Cemetery Stone Crypt',
+      text: 'Yellowed Ukrainian paperback pages tucked beside the silver chalk:\n\n"...He drew a circle of blessed chalk around the lectern in the old timber church. The coffin lid groaned open and she floated straight toward the chalk line, unable to cross it... Then heavy footsteps shook the floorboards and a voice like damp earth whispered: LIFT MY EYELIDS — I CANNOT SEE..."\n\nMargin note in shaky ink: "NEVER step outside the chalk circle after you pull the church bell rope. Hold your flashlight steady until the third bell tolls."',
+    },
+    doc_church_chronicle: {
+      title: '1909 PRIEST\'S VIGIL CHRONICLE',
+      location: '1909 Wooden Church Lectern',
+      text: 'ST. NICHOLAS TIMBER PARISH — COUNTY LINE SETTLEMENT (1909)\n\nBuilt by immigrants from Poltava and Kharkiv who cleared these pines a century ago. Whenever winter fog rises off the river and the abandoned coffin shifts on the bier, stand inside the protective chalk circle at this lectern, pull the bronze bell rope, and endure the 18-second Midnight Vigil without breaking the circle.\n\nSurviving the Vigil consecrates the parish and unlocks the True Gogol Folklore Ending when you finally confront Channel 07.',
     },
   };
 

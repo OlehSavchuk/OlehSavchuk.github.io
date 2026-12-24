@@ -66,11 +66,16 @@
         porchPlank: T.createPorchPlankMaterial(maxAniso, 4, 2),
         snowGround: T.createSnowGroundMaterial(maxAniso, 16, 16),
         riverWater: T.createMoonlitRiverMaterial(),
+        crateredMoon: T.createCrateredMoonMaterial(maxAniso),
+        pineBark: T.createPineBarkMaterial(maxAniso, 1, 2.5),
+        vintageRug: T.createVintageRugMaterial(maxAniso),
+        kharkivPhoto: T.createKharkivPhotoMaterial(maxAniso),
+        monsterShroud: T.createMonsterShroudMaterial(maxAniso, 2, 3),
         porchTrim: new THREE.MeshStandardMaterial({ color: 0xb2b8be, roughness: 0.72 }),
 
         plasterCeil: new THREE.MeshStandardMaterial({ color: 0x5c6066, roughness: 0.96 }),
         creamCabinet: new THREE.MeshStandardMaterial({ color: 0x7a7465, roughness: 0.55 }),
-        sofaFabric: new THREE.MeshStandardMaterial({ color: 0x3b352d, roughness: 0.94 }),
+        sofaFabric: T.createSofaFabricMaterial(maxAniso, 3, 2),
         pillowFabric: new THREE.MeshStandardMaterial({ color: 0x5c3626, roughness: 0.94 }),
         fridgeEnamel: new THREE.MeshPhysicalMaterial({ color: 0xbcb39a, roughness: 0.28, clearcoat: 0.65 }),
         fridgeInside: new THREE.MeshStandardMaterial({ color: 0x9aa8a6, roughness: 0.35 }),
@@ -110,6 +115,7 @@
       }
       if (window.ODNUSHKA_BUILD_GROUND) window.ODNUSHKA_BUILD_GROUND(this, makeRoundedBoxGeo, makeCurvedCRTGeo);
       if (window.ODNUSHKA_BUILD_CELLAR_ATTIC) window.ODNUSHKA_BUILD_CELLAR_ATTIC(this, makeRoundedBoxGeo);
+      if (window.ODNUSHKA_BUILD_CHURCH_CEMETERY) window.ODNUSHKA_BUILD_CHURCH_CEMETERY(this, makeRoundedBoxGeo);
       if (window.ODNUSHKA_BUILD_PUZZLE_PROPS) window.ODNUSHKA_BUILD_PUZZLE_PROPS(this, makeRoundedBoxGeo);
       this._populateBeers(5);
     }
@@ -183,25 +189,39 @@
       return 'ground';
     }
 
-    // Rock-solid 3-Floor + Walkable Porch + Snowy Yard + River Dock + Locked Gates Physics!
+    // Rock-solid 3-Floor + Walkable Porch + Snowy Yard + River Dock + Orthodox Cemetery + 1909 Timber Church Physics!
     resolvePlayerMovement(pos, radius = 0.32, flags = null) {
       const levelGuess = this.getFloorZone(pos);
-      if (levelGuess === 'ground' && pos.z > 6.32) {
-        // Walkable Snowy Front Yard & Wooden River Dock outside the porch steps!
+      if (levelGuess === 'ground' && (pos.z > 6.32 || pos.x > 7.8)) {
+        // Walkable Snowy Front Yard, River Dock, Orthodox Cemetery (x:9.6..22.4, z:6.6..17.6), and 1909 Church (x:11.5..20.5, z:-4.5..5.5)!
+        const inEastGrounds = pos.x > 7.8;
         const onDock = pos.x >= -2.55 && pos.x <= -1.05 && pos.z > 10.3;
-        const maxYardZ = onDock ? 12.75 : 11.15;
-        pos.x = THREE.MathUtils.clamp(pos.x, -9.4, 8.4);
-        pos.z = THREE.MathUtils.clamp(pos.z, 6.2, maxYardZ);
+        const inChurch = pos.x >= 11.4 && pos.x <= 20.6 && pos.z <= 5.55 && pos.z >= -4.6;
+        const onChurchSteps = pos.x >= 14.5 && pos.x <= 17.5 && pos.z > 5.5 && pos.z <= 6.5;
+
+        const maxYardZ = inEastGrounds ? 17.5 - radius : (onDock ? 12.75 : 11.15);
+        const minYardZ = inEastGrounds ? (pos.x >= 11.2 && pos.x <= 20.8 ? -4.4 + radius : 6.5) : 6.2;
+        pos.x = THREE.MathUtils.clamp(pos.x, -9.4, 22.3 - radius);
+        pos.z = THREE.MathUtils.clamp(pos.z, minYardZ, maxYardZ);
+
         // Smooth Front Porch Steps ramp (x in [-1.08, 1.08], z: 6.26 -> 7.55)
-        if (pos.z <= 7.55) {
+        if (!inEastGrounds && pos.z <= 7.55) {
           pos.x = THREE.MathUtils.clamp(pos.x, -1.02 + radius, 1.02 - radius);
           const t = THREE.MathUtils.clamp((pos.z - 6.26) / (7.55 - 6.26), 0, 1);
           pos.y = -0.02 + t * (-0.68 - -0.02);
           return { level: 'ground', surface: 'oak', onStairs: true };
         }
-        pos.y = onDock ? -0.64 : -0.68;
+        // Smooth Church Entry Steps ramp (z: 6.5 -> 5.5, y: -0.68 -> -0.50)
+        if (onChurchSteps) {
+          const t = THREE.MathUtils.clamp((6.5 - pos.z) / 1.0, 0, 1);
+          pos.y = -0.68 + t * (-0.50 - -0.68);
+        } else {
+          pos.y = inChurch ? -0.50 : onDock ? -0.64 : -0.68;
+        }
+
+        // Solid outdoor colliders (Shed, Mailbox, Cemetery Fences/Crosses/Crypt, Church Walls & Pews)
         for (const b of this.colliders.ground) {
-          if (b.minZ < 6.4) continue; // Only yard colliders (shed, dock posts, mailbox)
+          if (b.maxX < 7.6 && b.minZ < 6.4) continue;
           if (pos.x + radius > b.minX && pos.x - radius < b.maxX && pos.z + radius > b.minZ && pos.z - radius < b.maxZ) {
             const pL = b.minX - (pos.x + radius), pR = b.maxX - (pos.x - radius);
             const pB = b.minZ - (pos.z + radius), pF = b.maxZ - (pos.z - radius);
@@ -210,13 +230,25 @@
             if (Math.abs(dx) < Math.abs(dz)) pos.x += dx; else pos.z += dz;
           }
         }
-        // Keep Shed door closed until padlock 7408 is unlocked!
+        // Closed Yard Shed door blocker until padlock 7408 is unlocked
         if (!flags || !flags.shedUnlocked) {
           if (pos.x + radius > -8.9 && pos.x - radius < -6.5 && pos.z + radius > 7.5 && pos.z - radius < 9.9) {
             pos.x = -6.5 + radius;
           }
         }
-        return { level: 'ground', surface: onDock ? 'oak' : 'snow', onStairs: false };
+        // Closed Cemetery Iron Gate (x = 9.6, z in [7.8, 10.6]) until opened with [E]
+        if (this.church && !this.church.gateOpen) {
+          if (pos.x + radius > 9.48 && pos.x - radius < 9.74 && pos.z + radius > 7.8 && pos.z - radius < 10.6) {
+            pos.x = pos.x < 9.6 ? 9.48 - radius : 9.74 + radius;
+          }
+        }
+        // Closed 1909 Church Double Doors (x in [14.6, 17.4], z = 5.5) until opened with [E]
+        if (this.church && !this.church.doorsOpen) {
+          if (pos.x + radius > 14.6 && pos.x - radius < 17.4 && pos.z + radius > 5.38 && pos.z - radius < 5.66) {
+            pos.z = pos.z < 5.52 ? 5.38 - radius : 5.66 + radius;
+          }
+        }
+        return { level: 'ground', surface: (inChurch || onChurchSteps || onDock) ? 'oak' : 'snow', onStairs: false };
       }
 
       const onPorch = levelGuess === 'ground' && pos.z > 3.98;

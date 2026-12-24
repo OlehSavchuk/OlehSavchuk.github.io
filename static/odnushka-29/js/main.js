@@ -4,7 +4,10 @@
   'use strict';
 
   const EYE_H = 1.62;
+  const CROUCH_EYE_H = 1.02;
   const WALK_SPEED = 2.85;
+  const SPRINT_SPEED = 4.25;
+  const CROUCH_SPEED = 1.55;
 
   class MidwestHorrorGame {
     constructor() {
@@ -12,7 +15,7 @@
       this.state = 'title'; // 'title' | 'playing' | 'dialogue' | 'paused' | 'ending'
 
       this.renderer = new THREE.WebGLRenderer({ canvas: this.canvas, antialias: true, powerPreference: 'high-performance' });
-      this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+      this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2.0));
       this.renderer.setSize(window.innerWidth, window.innerHeight);
       this.renderer.shadowMap.enabled = true;
       this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -26,19 +29,29 @@
       this.camera.rotation.order = 'YXZ';
 
       this.audio = new window.ODNUSHKA_AUDIO.ApartmentAudio();
+      this.soundtrack = window.ODNUSHKA_SOUNDTRACK ? new window.ODNUSHKA_SOUNDTRACK.HorrorSoundtrack() : null;
       this.postfx = new window.ODNUSHKA_POSTFX.HorrorPostFX(this.renderer);
       this.house = new window.ODNUSHKA_HOUSE.MidwestHouse(this.scene, maxAniso);
       this.puzzles = new window.ODNUSHKA_PUZZLE_STATE.PuzzleState();
       this.modals = new window.ODNUSHKA_PUZZLE_MODALS.PuzzleModals(this);
       this.pCtrl = new window.ODNUSHKA_PUZZLE_CTRL.PuzzleController(this);
       this.horror = new window.ODNUSHKA_HORROR.HorrorDirector(this);
+      this.gogol = window.ODNUSHKA_GOGOL_MONSTERS ? new window.ODNUSHKA_GOGOL_MONSTERS.GogolMonsters(this) : null;
 
       this._initFlashlightAndBottle();
+      this.aaaFX = window.ODNUSHKA_AAA_FX ? new window.ODNUSHKA_AAA_FX.AAAVisualFX(this) : null;
 
       // Player state (starts in West Parlor facing the Zenith CRT TV!)
       this.pos = new THREE.Vector3(-2.1, 0, 1.1);
       this.yaw = 0.24;
       this.pitch = -0.04;
+      this.eyeHeight = EYE_H;
+      this.stamina = 100;
+      this.staminaExhausted = false;
+      this.isSprinting = false;
+      this.isCrouching = false;
+      this.crouchToggled = false;
+      this.lastShownChapter = 0;
       this.floorZone = 'ground';
       this.surface = 'carpet';
       this.keys = Object.create(null);
@@ -59,6 +72,8 @@
       this.glitchFlash = 0;
       this.blackoutFlash = 0;
       this.heartbeatTimer = 0;
+      this.geigerTimer = 0.8;
+      this.radiationMode = 1; // 1 = normal Chernobyl radiation film, 2 = heavy, 0 = subtle off
 
       this.activeDialogue = null;
       this.activeNodeIdx = 0;
@@ -67,6 +82,7 @@
 
       this._cacheDom();
       this._bindEvents();
+      this.aaaUI = window.ODNUSHKA_AAA_UI ? new window.ODNUSHKA_AAA_UI.AAACinematicUI(this) : null;
       this._refreshContinueBtn();
       this.clock = new THREE.Clock();
       this.elapsed = 0;
@@ -75,12 +91,13 @@
 
     _initFlashlightAndBottle() {
       // Real-time shadow-casting handheld flashlight beam cutting through basement & attic darkness!
-      this.flashlight = new THREE.SpotLight(0xfff0d4, 9.0, 18.0, Math.PI * 0.21, 0.72, 1.65);
+      this.flashlight = new THREE.SpotLight(0xfff0d4, 9.6, 20.0, Math.PI * 0.22, 0.72, 1.55);
       this.flashlight.castShadow = true;
-      this.flashlight.shadow.mapSize.set(1024, 1024);
-      this.flashlight.shadow.camera.near = 0.2;
-      this.flashlight.shadow.camera.far = 18;
-      this.flashlight.shadow.bias = -0.0006;
+      this.flashlight.shadow.mapSize.set(2048, 2048);
+      this.flashlight.shadow.camera.near = 0.18;
+      this.flashlight.shadow.camera.far = 20;
+      this.flashlight.shadow.bias = -0.0004;
+      this.flashlight.shadow.normalBias = 0.025;
       this.flashlightTarget = new THREE.Object3D();
       this.scene.add(this.flashlight, this.flashlightTarget);
       this.flashlight.target = this.flashlightTarget;
@@ -134,7 +151,7 @@
         if (c === 'Tab') e.preventDefault();
         if (c === 'KeyM' && this.state !== 'modal') { this.audio.setMuted(!this.audio.muted); this.whisper(this.audio.muted ? 'Audio muted.' : 'Audio restored.', false); return; }
         if (this.state === 'modal') {
-          if (c === 'Escape' || c === 'KeyI' || c === 'KeyJ' || c === 'Tab') this.modals.close();
+          if (c === 'Escape' || c === 'KeyI' || c === 'KeyJ' || c === 'KeyB' || c === 'Tab') this.modals.close();
           return;
         }
         if (this.state === 'dialogue') {
@@ -146,6 +163,14 @@
         if (this.state === 'playing') {
           if (c === 'KeyE') this._interact();
           else if (c === 'KeyF') this._toggleFlashlight();
+          else if (c === 'KeyC') { this.crouchToggled = !this.crouchToggled; }
+          else if (c === 'KeyB') this.modals.openJournal('map');
+          else if (c === 'KeyG') {
+            this.radiationMode = (this.radiationMode + 1) % 3;
+            if (this.aaaUI) { this.aaaUI.settings.radiationMode = this.radiationMode; this.aaaUI._saveSettings(); this.aaaUI._syncSettingsUI(); }
+            const lbl = this.radiationMode === 2 ? 'HEAVY' : this.radiationMode === 1 ? 'NORMAL' : 'OFF';
+            this.whisper(`Radiation film noise filter: ${lbl}`, false);
+          }
           else if (c === 'KeyI' || c === 'Tab') this.modals.openJournal('inv');
           else if (c === 'KeyJ') this.modals.openJournal('clues');
           else if (c === 'KeyP') this.pause();
@@ -160,8 +185,10 @@
       });
       window.addEventListener('mousemove', (e) => {
         if (this.state !== 'playing' || (!this.pointerLocked && !this.dragLooking)) return;
-        this.yaw -= (e.movementX || 0) * 0.0022;
-        this.pitch = THREE.MathUtils.clamp(this.pitch - (e.movementY || 0) * 0.0022, -1.25, 1.25);
+        const sens = (this.aaaUI ? this.aaaUI.settings.sensitivity : 1.0) * 0.0022;
+        const inv = (this.aaaUI && this.aaaUI.settings.invertY) ? -1 : 1;
+        this.yaw -= (e.movementX || 0) * sens;
+        this.pitch = THREE.MathUtils.clamp(this.pitch - (e.movementY || 0) * sens * inv, -1.25, 1.25);
       });
       window.addEventListener('mousedown', (e) => {
         if (this.state !== 'playing') return;
@@ -213,6 +240,9 @@
         fridgePos: this.house.fridgePos, tvPos: this.house.tvPos,
         furnacePos: this.house.furnacePos, radioPos: this.house.radioPos,
       });
+      if (this.soundtrack && this.audio.ctx && this.audio.master) {
+        this.soundtrack.init(this.audio.ctx, this.audio.master);
+      }
       if (loadSave && this.puzzles.load()) {
         // Restored saved chapter, inventory, docs, locks, and position!
       } else {
@@ -227,9 +257,14 @@
       this.camera.rotation.set(this.pitch, this.yaw, 0, 'YXZ');
       this.beer = st.savedBeer || 88; this.beersDrunk = st.savedBeersDrunk || 0; this.drinkAnimTimer = 0;
       this.act = st.chapter;
+      this.stamina = 100; this.staminaExhausted = false; this.isSprinting = false;
+      this.isCrouching = false; this.crouchToggled = false; this.eyeHeight = EYE_H;
+      this.lastShownChapter = 0;
       this.flashlightOn = false; this.flashlightFlicker = 0;
+      if (this.aaaUI) this.aaaUI.applySettings();
       this.glitchFlash = 0; this.blackoutFlash = 0; this.shakeMag = 0;
       this.horror.reset();
+      if (this.gogol) this.gogol.reset();
       this.horror.huntActive = !!(st.flags.safeUnlocked && !st.flags.dockSignaled);
 
       const powerOn = !st.flags.blackoutTriggered || st.flags.breakerSolved;
@@ -271,10 +306,14 @@
       this.el.clockTime.textContent = ch.clock;
       this.el.clockAct.textContent = ch.tag;
       this.el.objective.textContent = ch.objective;
+      if (this.aaaUI && ch.id !== this.lastShownChapter) {
+        this.lastShownChapter = ch.id;
+        this.aaaUI.showChapterCard(ch.id);
+      }
     }
 
     _findLookTarget() {
-      const eye = new THREE.Vector3(this.pos.x, this.pos.y + EYE_H, this.pos.z);
+      const eye = new THREE.Vector3(this.pos.x, this.pos.y + this.eyeHeight, this.pos.z);
       const fwd = new THREE.Vector3(-Math.sin(this.yaw) * Math.cos(this.pitch), Math.sin(this.pitch), -Math.cos(this.yaw) * Math.cos(this.pitch)).normalize();
       const st = this.puzzles;
       const cands = [
@@ -352,7 +391,7 @@
       const n = this.activeDialogue[this.activeNodeIdx];
       const st = this.puzzles;
       const allSolved = st.tapesWatched.length >= 3 && st.radioDecoded.length >= 3;
-      this._visibleChoices = n.choices.filter((ch) => !ch.reqComplete || allSolved);
+      this._visibleChoices = n.choices.filter((ch) => (!ch.reqComplete || allSolved) && (!ch.reqVigil || !!st.flags.churchVigilDone));
       this.house.crt.setMode(n.mode, n.sub); this.audio.playTVVoice(Math.min(1, st.chapter * 0.2));
       this.glitchFlash = Math.max(this.glitchFlash, 0.22 + st.chapter * 0.06);
       this.el.tvDialog.classList.toggle('red', !!n.red);
@@ -384,7 +423,7 @@
     triggerEnding(kind) {
       this.state = 'ending'; this.releaseLock();
       this.house.stalker.visible = false; this.heldBottle.visible = false; this.audio.setAtticRadio(0);
-      if (kind === 'escape' || kind === 'river') { this.house.crt.setMode('off', ''); this.house.setLights(true); this.audio.setTVStatic(0); this.puzzles.clearSave(); this._refreshContinueBtn(); }
+      if (kind === 'escape' || kind === 'river' || kind === 'viy_dawn') { this.house.crt.setMode('off', ''); this.house.setLights(true); this.audio.setTVStatic(0); this.puzzles.clearSave(); this._refreshContinueBtn(); }
       else if (kind === 'loop') { this.house.crt.setMode('broadcast', 'WELCOME HOME, ANDRIY'); this.audio.playDrinkBeer(); }
       else { this.audio.playHorrorSting(true); }
 
@@ -412,18 +451,43 @@
       const rX = Math.cos(this.yaw), rZ = -Math.sin(this.yaw);
       let dx = fwdX * f + rX * r, dz = fwdZ * f + rZ * r;
       const len = Math.hypot(dx, dz);
-      if (len > 0.01) {
-        const spd = WALK_SPEED * (this.beer < 22 ? 0.78 : 1.0);
+      const moving = len > 0.01;
+
+      const wantSprint = !!(this.keys['ShiftLeft'] || this.keys['ShiftRight']) && moving && f > 0;
+      if (wantSprint && this.crouchToggled) this.crouchToggled = false;
+      this.isCrouching = (this.crouchToggled || !!this.keys['ControlLeft']) && !wantSprint;
+      if (this.staminaExhausted && this.stamina >= 22) this.staminaExhausted = false;
+      this.isSprinting = wantSprint && !this.isCrouching && !this.staminaExhausted && this.stamina > 1;
+
+      if (this.isSprinting) {
+        this.stamina = Math.max(0, this.stamina - 24 * dt);
+        if (this.stamina <= 0.5) this.staminaExhausted = true;
+      } else {
+        const regen = moving ? 12.5 : 19.5;
+        this.stamina = Math.min(100, this.stamina + regen * dt);
+      }
+
+      const targetEye = this.isCrouching ? CROUCH_EYE_H : EYE_H;
+      this.eyeHeight = THREE.MathUtils.lerp(this.eyeHeight, targetEye, Math.min(1, dt * 11));
+
+      if (moving) {
+        const baseSpd = this.isSprinting ? SPRINT_SPEED : this.isCrouching ? CROUCH_SPEED : WALK_SPEED;
+        const spd = baseSpd * (this.beer < 22 ? 0.78 : 1.0);
         this.pos.x += (dx / len) * spd * dt; this.pos.z += (dz / len) * spd * dt;
         const res = this.house.resolvePlayerMovement(this.pos, 0.32, this.puzzles.flags);
         this.floorZone = res.level; this.surface = res.surface;
-        this.bobPhase += dt * 9.5; this.stepTimer -= dt;
-        if (this.stepTimer <= 0) { this.stepTimer = 0.43; this.audio.playFootstep(this.surface); }
+        const bobRate = this.isSprinting ? 13.6 : this.isCrouching ? 6.4 : 9.5;
+        this.bobPhase += dt * bobRate; this.stepTimer -= dt;
+        if (this.stepTimer <= 0) {
+          this.stepTimer = this.isSprinting ? 0.30 : this.isCrouching ? 0.62 : 0.43;
+          if (!this.isCrouching || Math.random() < 0.55) this.audio.playFootstep(this.surface);
+        }
       }
 
-      const bobY = len > 0.01 ? Math.sin(this.bobPhase) * 0.036 : 0;
+      const bobAmp = this.isSprinting ? 0.056 : this.isCrouching ? 0.018 : 0.036;
+      const bobY = moving ? Math.sin(this.bobPhase) * bobAmp : 0;
       const sh = this.shakeMag * 0.14 + (this.beer < 26 ? (1 - this.beer / 26) * 0.014 : 0);
-      this.camera.position.set(this.pos.x + (Math.random() - 0.5) * sh, this.pos.y + EYE_H + bobY + (Math.random() - 0.5) * sh, this.pos.z);
+      this.camera.position.set(this.pos.x + (Math.random() - 0.5) * sh, this.pos.y + this.eyeHeight + bobY + (Math.random() - 0.5) * sh, this.pos.z);
       this.camera.rotation.set(this.pitch, this.yaw, 0, 'YXZ');
 
       // Update Handheld Shadow-Casting Flashlight Beam!
@@ -433,6 +497,7 @@
       const flk = this.flashlightFlicker > 0.05 && Math.random() < this.flashlightFlicker * 0.65 ? 0.08 : 1.0;
       this.flashlight.intensity = this.flashlightOn ? 9.2 * flk : 0;
       this.flashlightFlicker = Math.max(0, this.flashlightFlicker - dt * 2.5);
+      this._isMovingFrame = moving;
     }
 
     _updateHUD(dt) {
@@ -472,6 +537,9 @@
 
       const roomName = this.floorZone === 'basement' ? 'BASEMENT (200A BREAKER)'
         : this.floorZone === 'attic' ? 'ATTIC RAFTERS'
+        : this.pos.x >= 11.4 && this.pos.x <= 20.6 && this.pos.z <= 5.6 ? '1909 TIMBER CHURCH (NAVE)'
+        : this.pos.x >= 18.4 && this.pos.z >= 13.0 ? 'MOSSY STONE CRYPT (1909)'
+        : this.pos.x >= 9.6 ? 'ORTHODOX CEMETERY (1909)'
         : this.pos.z > 10.3 && this.pos.x >= -2.6 && this.pos.x <= -1.0 ? 'WOODEN RIVER DOCK'
         : this.pos.z > 7.4 && this.pos.x < -6.3 ? 'YARD TOOL SHED'
         : this.pos.z > 6.4 ? 'SNOWY RIVER YARD'
@@ -517,26 +585,80 @@
         this.flashlight.intensity = 0;
         this.camera.position.set(3.9 + Math.sin(this.elapsed * 0.22) * 0.65, 1.72, 5.55);
         this.camera.lookAt(-3.6, 2.2, 18.0);
-        this.postfx.render(this.scene, this.camera, null, null, { time: this.elapsed, panic: 0, glitch: 0.03, horrorTint: 0.22, blackout: 0 });
+        if (this.aaaFX) this.aaaFX.update(dt, this.elapsed, { yaw: 0, pitch: 0, flashlightOn: false, flashlightIntensity: 0, isOutdoor: true, horrorLevel: 0.22 });
+        if (this.aaaUI) this.aaaUI.update(dt, { stamina: 100, isOutdoor: false });
+        this.postfx.render(this.scene, this.camera, null, null, { time: this.elapsed, panic: 0, glitch: 0.03, horrorTint: 0.24, blackout: 0, radiation: 0.36, ssaoEnabled: this.aaaUI ? this.aaaUI.settings.ssaoEnabled : true });
         return;
       }
 
+      let radLevel = 0.34;
       if (this.state === 'playing') {
         if (this.horror.jumpscareTimer <= 0) {
           this._updateMovementAndFlashlight(dt);
           this._updateHUD(dt);
         }
         this.horror.update(dt, this.elapsed);
+        if (this.gogol) this.gogol.update(dt, this.elapsed);
         this.audio.updateListener(this.camera, this.elapsed);
+
+        // Compute dynamic Ionizing Radiation level (spikes near Zenith CRT, Basement, Church Vigil & Monsters!)
+        const inChurch = this.pos.x >= 11.4 && this.pos.z <= 5.8;
+        const inCem = this.pos.x >= 9.6 && this.pos.z > 5.8;
+        const vigil = !!(this.gogol && this.gogol.vigil && this.gogol.vigil.active);
+        const tvDist = this.pos.distanceTo(this.house.tvPos);
+        const echoDist = this.house.stalker.visible ? this.pos.distanceTo(this.house.stalker.position) : 99;
+        const panDist = (this.gogol && this.gogol.pannochka && this.gogol.pannochka.visible) ? this.pos.distanceTo(this.gogol.pannochka.position) : 99;
+        const viyDist = (this.gogol && this.gogol.viy && this.gogol.viy.visible) ? this.pos.distanceTo(this.gogol.viy.position) : 99;
+        const nearestM = Math.min(echoDist, panDist, viyDist);
+        const monsterRad = nearestM < 12 ? (1 - nearestM / 12) * 0.62 : 0;
+        const envRad = (this.floorZone === 'basement' ? 0.16 : 0) + (inChurch || inCem ? 0.14 : 0) + (tvDist < 3.2 ? (1 - tvDist / 3.2) * 0.22 : 0) + (vigil ? 0.38 : 0);
+        const baseRad = Math.min(1.0, 0.32 + envRad + monsterRad + this.glitchFlash * 0.45);
+        radLevel = this.radiationMode === 0 ? 0.0 : this.radiationMode === 2 ? Math.min(1.0, baseRad * 1.45 + 0.18) : baseRad;
+
+        // Crisp subtle Chernobyl Geiger-counter crackles when radiation rises!
+        if (radLevel > 0.36 && this.audio.playGeigerTick) {
+          this.geigerTimer -= dt;
+          if (this.geigerTimer <= 0) {
+            const rate = Math.max(0.055, 0.72 - radLevel * 0.62);
+            this.geigerTimer = rate * (0.4 + Math.random() * 1.4);
+            this.audio.playGeigerTick(radLevel);
+          }
+        }
+
+        if (this.soundtrack) {
+          const zone = vigil ? 'vigil' : inChurch ? 'church' : inCem ? 'cemetery' : this.pos.z > 4.2 ? 'woods' : 'house';
+          const danger = vigil ? 0.92 : this.house.stalker.userData.stalking ? 0.85 : Math.max(0, (36 - this.beer) / 36) * 0.7;
+          this.soundtrack.update(dt, { zone, danger, vigilActive: vigil });
+        }
       } else if (this.state === 'dialogue') {
         this.camera.position.lerp(new THREE.Vector3(-3.3, 1.3, -2.4), Math.min(1, dt * 6));
         this.camera.lookAt(-3.3, 1.15, -3.88);
+        radLevel = this.radiationMode === 0 ? 0.0 : 0.56;
       }
+      if (this.house.church && this.house.church.update) this.house.church.update(dt, this.elapsed);
 
       this.house.update(dt, this.elapsed, horrorLvl);
+      const isOutdoor = this.floorZone === 'ground' && (this.pos.z > 4.2 || (this.pos.x > 7.6 && !(this.pos.x >= 11.4 && this.pos.x <= 20.6 && this.pos.z <= 5.5)));
+      const vigilNow = !!(this.gogol && this.gogol.vigil && this.gogol.vigil.active);
+      if (this.aaaFX) {
+        this.aaaFX.update(dt, this.elapsed, {
+          yaw: this.yaw, pitch: this.pitch, moving: !!this._isMovingFrame,
+          sprinting: this.isSprinting, crouching: this.isCrouching, bobPhase: this.bobPhase,
+          flashlightOn: this.flashlightOn, flashlightIntensity: this.flashlight.intensity,
+          drinking: this.drinkAnimTimer > 0, isOutdoor, horrorLevel: horrorLvl,
+        });
+      }
+      if (this.aaaUI) {
+        this.aaaUI.update(dt, {
+          stamina: this.stamina, isSprinting: this.isSprinting, isCrouching: this.isCrouching,
+          isOutdoor, vigilActive: vigilNow,
+        });
+      }
       const panic = this.state === 'playing' && this.beer < 34 ? (34 - this.beer) / 34 : 0;
-      this.postfx.render(this.scene, this.camera, this.heldBottle.visible ? this.vmScene : null, this.vmCamera, {
+      const showVM = this.state === 'playing' || this.heldBottle.visible;
+      this.postfx.render(this.scene, this.camera, showVM ? this.vmScene : null, this.vmCamera, {
         time: this.elapsed, panic, glitch: this.glitchFlash, horrorTint: horrorLvl, blackout: this.blackoutFlash,
+        radiation: radLevel, ssaoEnabled: this.aaaUI ? this.aaaUI.settings.ssaoEnabled : true,
       });
     }
   }

@@ -38,6 +38,19 @@
         { id: 'safe', pos: p.safePos, maxD: 2.3, ok: !st.flags.safeUnlocked, label: st.flags.safeRevealed ? '[E] PARLOR WALL SAFE (4-DIGIT TUMBLER)' : '[E] INSPECT UKRAINIAN RUSHNYK ABOVE FIREPLACE' },
         { id: 'dock_lantern', pos: p.dockLanternPos, maxD: 2.5, ok: !st.flags.dockSignaled, label: '[E] RIVER DOCK SIGNAL LANTERN' }
       );
+      // 4. 1909 Orthodox Timber Church & Mist-Shrouded Cemetery (Hohol / Gogol "Viy")
+      if (h.church) {
+        const ch = h.church;
+        list.push(
+          { id: 'church_gate', pos: ch.gatePos, maxD: 2.6, ok: true, label: ch.gateOpen ? '[E] CLOSE CEMETERY IRON GATE' : '[E] PUSH OPEN 1909 CEMETERY IRON GATE' },
+          { id: 'pick:silver_chalk', pos: ch.cryptPos, maxD: 2.4, ok: !st.hasCollected('silver_chalk'), label: '[E] TAKE BLESSED SILVER CHALK (СВЯТА КРЕЙДА)' },
+          { id: 'doc:doc_gogol_viy', pos: ch.viyDocPos || new THREE.Vector3(19.4, -0.15, 15.1), maxD: 2.4, ok: true, label: '[E] READ TORN PAGES OF "VIY" (M. HOHOL)' },
+          { id: 'church_doors', pos: ch.doorPos, maxD: 2.6, ok: true, label: ch.doorsOpen ? '[E] CLOSE 1909 TIMBER CHURCH DOORS' : '[E] OPEN 1909 TIMBER CHURCH DOORS' },
+          { id: 'doc:doc_church_chronicle', pos: new THREE.Vector3(16.0, 0.55, 2.35), maxD: 2.4, ok: true, label: '[E] READ 1909 PRIEST\'S VIGIL CHRONICLE' },
+          { id: 'church_chalk', pos: new THREE.Vector3(16.0, -0.1, 2.35), maxD: 2.5, ok: !st.flags.chalkDrawn, label: st.hasItem('silver_chalk') ? '[E] TRACE PROTECTIVE CHALK CIRCLE AROUND LECTERN' : '[E] LECTERN FLOOR (NEEDS BLESSED SILVER CHALK FROM CRYPT)' },
+          { id: 'church_bell', pos: ch.bellRopePos, maxD: 2.5, ok: true, label: st.flags.churchVigilDone ? '[E] TOLL BRONZE CHURCH BELL' : '[E] PULL BRONZE CHURCH BELL ROPE (BEGIN MIDNIGHT VIGIL!)' }
+        );
+      }
       return list;
     }
 
@@ -237,6 +250,48 @@
           g.whisper('RED BEACON BLAZING ACROSS THE RIVER! The sirens quieted — return to the Parlor Zenith CRT TV [E]!', true);
           g.updateObjective();
         });
+        return true;
+      }
+
+      if (id === 'church_gate' && h.church) {
+        h.church.gateOpen = !h.church.gateOpen;
+        g.audio.playIronGateCreak(h.church.gatePos);
+        g.whisper(h.church.gateOpen ? 'Rusted iron shrieks open into the 1909 Orthodox Cemetery...' : 'The cemetery iron gate clangs shut.', h.church.gateOpen);
+        return true;
+      }
+
+      if (id === 'church_doors' && h.church) {
+        h.church.doorsOpen = !h.church.doorsOpen;
+        g.audio.playCoffinScrape(h.church.doorPos);
+        g.whisper(h.church.doorsOpen ? 'Beeswax smoke and ancient cedar drift from the dark timber nave...' : 'Heavy oak church doors creak shut.', false);
+        return true;
+      }
+
+      if (id === 'church_chalk' && h.church) {
+        if (!st.hasItem('silver_chalk')) {
+          g.audio.playLockClick();
+          g.whisper('Need Blessed Silver Chalk from the mossy Stone Crypt in the SE corner of the Cemetery.', false);
+          return true;
+        }
+        st.consumeItem('silver_chalk');
+        st.flags.chalkDrawn = true;
+        h.syncPuzzleProps(st);
+        g.audio.playChalkDraw();
+        g.audio.playUnlockChime();
+        g.whisper('PROTECTIVE CHALK CIRCLE TRACED! Stand inside the ring and pull the Church Bell Rope [E] to endure the Vigil!', false);
+        return true;
+      }
+
+      if (id === 'church_bell' && h.church) {
+        if (h.church.pullBellRope) h.church.pullBellRope();
+        g.audio.playChurchBellToll(h.church.bellRopePos, 0.55);
+        if (g.soundtrack) g.soundtrack.tollChurchBell(0.35);
+        if (!st.flags.churchVigilDone && g.gogol) {
+          g.gogol.startChurchVigil();
+          g.whisper(st.flags.chalkDrawn ? 'THE BELL TOLLED! GET INSIDE THE CHALK CIRCLE — THE COFFIN IS OPENING!!' : 'NO CHALK CIRCLE DRAWN!! RUN BACK TO THE CRYPT OR SURVIVE THE COFFIN!!', true);
+        } else {
+          g.whisper('A deep bronze Orthodox bell echoes softly across the frozen river and pines.', false);
+        }
         return true;
       }
 

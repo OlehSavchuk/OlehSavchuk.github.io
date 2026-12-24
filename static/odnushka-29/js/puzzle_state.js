@@ -35,6 +35,8 @@
         safeRevealed: false,
         safeUnlocked: false,
         dockSignaled: false,
+        chalkDrawn: false,
+        churchVigilDone: false,
         finalReady: false,
       };
       this.savedPos = null;
